@@ -34,7 +34,7 @@ import { setItem, getItem, removeItem } from '../utils/db';
 import { setActiveWallet } from '../utils/sessionKeyVault';
 import FaceIDModal from '../components/FaceIDModal';
 import StudentCardClean from '../components/StudentCardClean';
-import { SlidingIndicator, AnimatedPage } from '../components/AnimatePrimitives';
+import { AnimatedPage } from '../components/AnimatePrimitives';
 import {
   isCourseEnrolledForQuickCheckIn,
   hasAlreadyCheckedInSession
@@ -378,36 +378,6 @@ export default function StudentWalletPro({
           <span className={credential ? 'w-1.5 h-1.5 rounded-full bg-[#0D9488]' : 'w-1.5 h-1.5 rounded-full bg-red-600'} />
           {walletSubTab === 'HISTORY' ? 'Chữ ký EIP-191' : credential ? 'Đã kích hoạt' : 'Chưa nạp thẻ'}
         </div>
-      </div>
-
-      {/* SEGMENTED PILL TABS (ANIMATE UI SLIDING INDICATOR) */}
-      <div className="grid grid-cols-2 gap-1 p-1 mb-3.5 rounded-xl bg-slate-100 border border-slate-200/80 relative" role="tablist" aria-label="Chế độ xem Ví Sinh Viên">
-        {[
-          { id: 'CARD', label: 'Thẻ Số DID & Bảo Mật' },
-          { id: 'HISTORY', label: 'Lịch Sử Chuyên Cần' }
-        ].map((tab) => {
-          const active = walletSubTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setWalletSubTab(tab.id)}
-              className={`relative min-h-[40px] px-3 py-2 rounded-lg text-xs font-semibold transition-colors border-none cursor-pointer bg-transparent ${
-                active ? 'text-white' : 'text-slate-600 hover:text-[#0F172A]'
-              }`}
-            >
-              {active && (
-                <SlidingIndicator
-                  layoutId="student-wallet-subtab"
-                  className="absolute inset-0 rounded-lg bg-[var(--student-primary,#1E3A5F)] shadow-xs"
-                />
-              )}
-              <span className="relative z-10">{tab.label}</span>
-            </button>
-          );
-        })}
       </div>
 
       {/* TRƯỜNG HỢP 1: LẦN ĐẦU MỞ MÁY CHƯA CÓ THẺ (FIRST-TIME ONBOARDING + WEBAUTHN + RECOVERY PIN) */}
