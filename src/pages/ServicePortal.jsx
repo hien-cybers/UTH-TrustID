@@ -164,7 +164,7 @@ export default function ServicePortal() {
             <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#1E3A5F] flex-shrink-0">
               <Building2 size={18} />
             </div>
-            <h2 className="font-academic text-[16px] font-bold text-[#1E3A5F] m-0 truncate">
+            <h2 className="font-academic text-[16px] font-bold text-[var(--student-primary,#1E3A5F)] m-0 truncate">
               Dịch Vụ Số &amp; Thẩm Tra DID
             </h2>
           </div>
@@ -196,7 +196,7 @@ export default function ServicePortal() {
                 {active && (
                   <SlidingIndicator
                     layoutId="student-service-tab"
-                    className="absolute inset-0 rounded-lg bg-[#1E3A5F] shadow-xs"
+                    className="absolute inset-0 rounded-lg bg-[var(--student-primary,#1E3A5F)] shadow-xs"
                   />
                 )}
                 <Icon size={13} className="relative z-10" />

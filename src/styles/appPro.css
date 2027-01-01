@@ -53,8 +53,17 @@
 /* Light Mode chuẩn Design System (#F4F7FA / #FFFFFF / #0F172A / #2563EB / #10B981 / #F59E0B) */
 html:not(.dark),
 [data-theme="light"] {
-  --bg-page: #F4F7FA;
-  --bg-root: #F4F7FA;
+  --student-primary: #1E3A5F;
+  --student-primary-hover: #162C4A;
+  --student-primary-soft: #EFF6FF;
+  --student-primary-border: #BFDBFE;
+  --student-accent: #0D9488;
+  --student-surface: #F4F7FA;
+  --student-backdrop-start: #EEF3F8;
+  --student-backdrop-end: #F8FAFC;
+
+  --bg-page: var(--student-surface);
+  --bg-root: var(--student-surface);
   --bg-card: #FFFFFF;
   --bg-card-elevated: #F8FAFC;
   --bg-inset: #F8FAFC;
@@ -137,7 +146,7 @@ html:not(.dark) .pro-input::placeholder {
 /* Light Mode: nền xám xanh học thuật dịu mắt & khung điện thoại tinh tế */
 html:not(.dark) #root,
 [data-theme="light"] #root {
-  background: linear-gradient(160deg, #F1F5F9 0%, #EEF4FA 50%, #F8FAFC 100%) !important;
+  background: linear-gradient(160deg, var(--student-backdrop-start, #EEF3F8) 0%, var(--student-surface, #F4F7FA) 50%, var(--student-backdrop-end, #F8FAFC) 100%) !important;
 }
 
 html:not(.dark) .mobile-viewport,

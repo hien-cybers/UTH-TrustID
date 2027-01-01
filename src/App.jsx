@@ -12,6 +12,8 @@ import MobileNavigation from './components/MobileNavigation';
 import LiveClock from './components/LiveClock';
 import StudentAuthEnrollment from './components/StudentAuthEnrollment';
 import FaceIDModal from './components/FaceIDModal';
+import StudentThemeTuner from './components/StudentThemeTuner';
+import { loadStudentTheme, applyStudentTheme } from './utils/studentThemeTuner';
 import { useAutoLock } from './hooks/useAutoLock';
 import { preWarmGPS } from './utils/gpsDriftFilter';
 import { toggleTheme as applyRootTheme } from './utils/theme';
@@ -23,10 +25,12 @@ import { signAuthChallenge } from './services/did';
 import { triggerScanSuccessFeedback, triggerSessionTerminatedFeedback } from './utils/hapticAudioFeedback';
 import './styles/appPro.css';
 
-import { ShieldCheck, Lock, Fingerprint, CheckCircle2, Minimize2, ExternalLink } from 'lucide-react';
+import { ShieldCheck, Lock, Fingerprint, CheckCircle2, Minimize2, ExternalLink, Palette } from 'lucide-react';
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [studentTheme, setStudentTheme] = useState(() => loadStudentTheme());
+  const [showThemeTuner, setShowThemeTuner] = useState(false);
   // Tự động kích hoạt màn hình khóa nếu rời app quá 30 giây (Zero-Trust Session)
   const { isLocked, unlock, lockNow } = useAutoLock(30000);
   // Trạng thái xác thực phiên 2 giai đoạn (Stage 1: Gmail OTP Claim -> Stage 2: Daily FaceID/PIN)
@@ -35,6 +39,7 @@ export default function App() {
 
   useEffect(() => {
     applyRootTheme();
+    applyStudentTheme(loadStudentTheme());
   }, []);
 
   useEffect(() => {
@@ -619,7 +624,7 @@ export default function App() {
                 />
               </div>
               <div style={{ minWidth: 0 }}>
-                <div className="text-[#1E3A5F]" style={{ fontWeight: 700, fontSize: '14px', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
+                <div style={{ fontWeight: 700, fontSize: '14px', letterSpacing: '-0.2px', whiteSpace: 'nowrap', color: 'var(--student-primary, #1E3A5F)' }}>
                   Ví Định Danh
                 </div>
                 <div className="text-slate-500" style={{ fontSize: '10.5px', fontWeight: 500, whiteSpace: 'nowrap' }}>
@@ -628,9 +633,28 @@ export default function App() {
               </div>
             </div>
 
-            {/* Đồng hồ thời gian thực (<LiveClock />) + Khóa phiên + Huy hiệu Holder FIDO2 */}
+            {/* Đồng hồ thời gian thực (<LiveClock />) + Tinh chỉnh màu + Khóa phiên + Huy hiệu FIDO2 */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexShrink: 0 }}>
               <LiveClock />
+
+              <button
+                type="button"
+                onClick={() => setShowThemeTuner(true)}
+                title="Tinh chỉnh màu giao diện"
+                aria-label="Tinh chỉnh màu giao diện"
+                className="btn-press bg-slate-100 hover:bg-slate-200 border border-slate-200"
+                style={{
+                  padding: '5px 8px',
+                  borderRadius: '12px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'var(--student-primary, #1E3A5F)'
+                }}
+              >
+                <Palette size={13} />
+              </button>
 
               <button
                 onClick={handleLockSession}
@@ -707,7 +731,10 @@ export default function App() {
         )}
 
         {/* Vùng Nội Dung Cuộn Bên Trong Khung Điện Thoại */}
-        <main className="mobile-scroll-body bg-[#F4F7FA] text-[#0F172A] transition-colors duration-200">
+        <main
+          className="mobile-scroll-body text-[#0F172A] transition-colors duration-200"
+          style={{ backgroundColor: 'var(--student-surface, #F4F7FA)' }}
+        >
           <Routes>
             {/* 1. VAI TRÒ HOLDER - SINH VIÊN (/student & /wallet) */}
             <Route path="/" element={<Navigate to="/student" replace />} />
@@ -937,6 +964,13 @@ export default function App() {
         studentName={studentIdentityRef.current.fullName}
         studentId={studentIdentityRef.current.studentId}
         reason={`Xác thực lại hiện diện Spot-Check (Còn ${spotCheckState.countdown}s)`}
+      />
+      {/* Bộ tinh chỉnh màu giao diện trực tiếp */}
+      <StudentThemeTuner
+        isOpen={showThemeTuner}
+        onClose={() => setShowThemeTuner(false)}
+        theme={studentTheme}
+        onThemeChange={setStudentTheme}
       />
       </BrowserRouter>
     </div>

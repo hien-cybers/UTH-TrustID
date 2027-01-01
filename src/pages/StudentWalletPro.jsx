@@ -354,7 +354,7 @@ export default function StudentWalletPro({
           <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, letterSpacing: '0.2px' }}>
             Sinh viên • Xác thực không mật khẩu
           </div>
-          <h1 className="font-academic" style={{ fontSize: '21px', fontWeight: 700, margin: '2px 0 0', color: '#1E3A5F' }}>
+          <h1 className="font-academic" style={{ fontSize: '21px', fontWeight: 700, margin: '2px 0 0', color: 'var(--student-primary, #1E3A5F)' }}>
             {walletSubTab === 'HISTORY' ? 'Lịch Sử Chuyên Cần' : 'Ví Sinh Viên'}
           </h1>
         </div>
@@ -396,7 +396,7 @@ export default function StudentWalletPro({
               {active && (
                 <SlidingIndicator
                   layoutId="student-wallet-subtab"
-                  className="absolute inset-0 rounded-lg bg-[#1E3A5F] shadow-xs"
+                  className="absolute inset-0 rounded-lg bg-[var(--student-primary,#1E3A5F)] shadow-xs"
                 />
               )}
               <span className="relative z-10">{tab.label}</span>
@@ -567,7 +567,7 @@ export default function StudentWalletPro({
                     <button
                       type="button"
                       onClick={() => navigate('/scan')}
-                      className="w-full h-12 py-3 rounded-2xl bg-[#1E3A5F] hover:bg-[#162C4A] active:scale-[0.985] text-white font-bold text-[13px] tracking-wide shadow-[0_8px_20px_-6px_rgba(30,58,95,0.4)] transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
+                      className="w-full h-12 py-3 rounded-2xl bg-[var(--student-primary,#1E3A5F)] hover:bg-[var(--student-primary-hover,#162C4A)] active:scale-[0.985] text-white font-bold text-[13px] tracking-wide shadow-[0_8px_20px_-6px_rgba(15,23,42,0.3)] transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
                     >
                       <QrCode size={17} aria-hidden="true" />
                       QUÉT QR ĐIỂM DANH

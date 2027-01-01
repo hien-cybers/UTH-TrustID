@@ -77,21 +77,21 @@ export default function MobileNavigation({ activeCourseSession = null, spotCheck
               to={tab.to}
               className={`relative flex-1 h-[52px] rounded-[18px] flex flex-col items-center justify-center gap-1 no-underline transition-colors ${
                 tab.isActive
-                  ? 'text-[#1E3A5F] font-bold'
+                  ? 'text-[var(--student-primary,#1E3A5F)] font-bold'
                   : 'text-slate-500 hover:text-[#0F172A] font-medium'
               }`}
             >
               {tab.isActive && (
                 <SlidingIndicator
                   layoutId="student-bottom-nav-pill"
-                  className="absolute inset-0 rounded-[18px] bg-[#EFF6FF] border border-[#BFDBFE]/90 shadow-[0_2px_10px_rgba(37,99,235,0.12)]"
+                  className="absolute inset-0 rounded-[18px] bg-[var(--student-primary-soft,#EFF6FF)] border border-[var(--student-primary-border,#BFDBFE)] shadow-[0_2px_10px_rgba(15,23,42,0.08)]"
                 />
               )}
               <span className="relative z-10 inline-flex items-center justify-center">
                 <Icon
                   size={19}
                   strokeWidth={tab.isActive ? 2.4 : 2}
-                  className={tab.isActive ? 'text-[#2563EB]' : ''}
+                  className={tab.isActive ? 'text-[var(--student-primary,#1E3A5F)]' : ''}
                 />
                 {tab.showLive && (
                   <span

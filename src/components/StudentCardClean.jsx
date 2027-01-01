@@ -72,7 +72,7 @@ export default function StudentCardClean({
           style={{ contain: 'layout paint' }}
         >
           {/* Dải đầu thẻ Navy học thuật đồng bộ — không ảnh nền, không chi tiết thừa */}
-          <div className="bg-[#1E3A5F] px-5 py-3.5 text-white flex items-center justify-between gap-3">
+          <div className="bg-[var(--student-primary,#1E3A5F)] px-5 py-3.5 text-white flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[12.5px] font-bold tracking-tight text-white m-0 truncate">
                 ĐH Giao thông Vận tải TP.HCM
@@ -126,7 +126,7 @@ export default function StudentCardClean({
                 <h3 className="text-[18px] font-bold truncate text-[#0F172A] m-0 tracking-tight leading-snug">
                   {student.name}
                 </h3>
-                <p className="text-[13px] font-mono font-bold text-[#1E3A5F] m-0 tabular-nums">
+                <p className="text-[13px] font-mono font-bold text-[var(--student-primary,#1E3A5F)] m-0 tabular-nums">
                   MSSV: {student.studentId}
                 </p>
                 <div className="pt-1 space-y-1 text-[12.5px]">
@@ -170,7 +170,7 @@ export default function StudentCardClean({
           style={{ contain: 'layout paint' }}
         >
           {/* Header mặt sau đồng bộ Navy học thuật */}
-          <div className="bg-[#1E3A5F] px-5 py-3 text-white flex items-center justify-between gap-2">
+          <div className="bg-[var(--student-primary,#1E3A5F)] px-5 py-3 text-white flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <ShieldCheck size={16} className="text-emerald-300 flex-shrink-0" />
               <div className="min-w-0">
@@ -242,7 +242,7 @@ export default function StudentCardClean({
               <button
                 type="button"
                 onClick={handleCopyDidUri}
-                className="px-3 py-1.5 rounded-lg bg-[#1E3A5F] hover:bg-[#162C4A] text-white text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer border-none flex-shrink-0 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-[var(--student-primary,#1E3A5F)] hover:bg-[var(--student-primary-hover,#162C4A)] text-white text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer border-none flex-shrink-0 transition-colors"
               >
                 <Copy size={11} />
                 <span>{copiedDidUri ? 'Đã chép' : 'Chép DID'}</span>
