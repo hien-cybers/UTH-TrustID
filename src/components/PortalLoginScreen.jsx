@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { QRCodeCanvas } from 'qrcode.react';
 import {
   Mail,
@@ -14,7 +15,8 @@ import {
   Headphones,
   X,
   Loader2,
-  MapPin
+  MapPin,
+  ArrowRight
 } from 'lucide-react';
 import { SlidingIndicator, Tilt3DCard, AnimatedModal } from './AnimatePrimitives';
 
@@ -44,6 +46,16 @@ export default function PortalLoginScreen({
   const [showQrModal, setShowQrModal] = useState(false);
   const [qrSessionPayload, setQrSessionPayload] = useState('');
   const [showSupportModal, setShowSupportModal] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  const floatIn = (delay = 0) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 14, scale: 0.97 },
+          animate: { opacity: 1, y: 0, scale: 1 },
+          transition: { duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }
+        };
 
   useEffect(() => {
     if (otpCooldown <= 0) return undefined;
@@ -143,34 +155,34 @@ export default function PortalLoginScreen({
         <div className="absolute -bottom-32 right-[-60px] w-[560px] h-[560px] rounded-full bg-[#C7DDFC]/50 blur-[120px]" />
       </div>
 
-      {/* Header Tối Giản Chuẩn Mockup */}
-      <header className="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 pt-6 pb-2 flex items-center justify-between gap-4">
+      {/* Header Tối Giản Rộng Rãi */}
+      <header className="relative z-20 w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 pt-7 pb-2 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <img
             src="/uth-logo.png"
             alt="UTH - University of Transport Ho Chi Minh City"
-            className="h-9 sm:h-11 w-auto object-contain block"
+            className="h-11 sm:h-[52px] w-auto object-contain block"
           />
         </div>
-        <span className="hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-white text-[#1E3A5F] text-[13px] font-semibold shadow-[0_4px_16px_rgba(15,23,42,0.05)]">
-          <span className="w-2 h-2 rounded-full bg-[#10B981] uth-status-dot" />
-          <span>Học kỳ I • 2026–2027</span>
+        <span className="hidden sm:inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white text-[#1E3A5F] text-[14px] font-semibold shadow-[0_6px_20px_rgba(15,23,42,0.06)]">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] uth-status-dot" />
+          <span>Học kỳ I • 2026–2027 • Khoa Công nghệ Thông tin</span>
         </span>
       </header>
 
-      {/* Main 2-Column Split Grid */}
-      <main className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto px-6 sm:px-10 py-6 lg:py-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 xl:gap-14">
-        {/* Cột Trái (7 cột): Ảnh Giảng đường UTH + 4 Thẻ Kính Mờ Nổi */}
-        <div className="lg:col-span-7 flex items-center justify-center">
-          <div className="relative w-full max-w-[740px] sm:pl-6 sm:pb-6">
+      {/* Main 2-Column Split Grid Lớn & Cân Xứng */}
+      <main className="relative z-10 flex-1 w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 py-6 lg:py-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 xl:gap-16">
+        {/* Cột Trái (7 cột): Ảnh Giảng đường UTH lớn + 4 Thẻ Kính Mờ Nổi */}
+        <motion.div {...floatIn(0.04)} className="lg:col-span-7 flex items-center justify-center">
+          <div className="relative w-full max-w-[840px] sm:pl-7 sm:pb-7">
             {/* Framed Classroom Photo with subtle 3D tilt */}
             <Tilt3DCard
               maxTilt={3}
-              perspective={1100}
-              glareColor="rgba(255, 255, 255, 0.22)"
-              className="rounded-[28px] bg-white/90 backdrop-blur-md p-3 sm:p-3.5 border border-white shadow-[0_28px_70px_-18px_rgba(15,23,42,0.16)]"
+              perspective={1200}
+              glareColor="rgba(255, 255, 255, 0.24)"
+              className="rounded-[32px] bg-white/90 backdrop-blur-md p-3.5 sm:p-4 border border-white shadow-[0_32px_80px_-20px_rgba(15,23,42,0.18)]"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-slate-100">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-slate-100">
                 <img
                   src="/uth-classroom-hero.jpg"
                   alt="Lớp học thông minh UTH-TrustID điểm danh bằng mã QR 35 giây"
@@ -178,48 +190,60 @@ export default function PortalLoginScreen({
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0F172A]/28 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0F172A]/28 via-transparent to-transparent"
                 />
               </div>
             </Tilt3DCard>
 
             {/* Floating Badge 1: Top-Left — FIDO2 Passkey */}
-            <div className="hidden sm:flex items-center gap-3 absolute top-7 -left-1 lg:-left-4 z-30 px-4 py-3 rounded-2xl bg-white/92 backdrop-blur-xl border border-white shadow-[0_16px_40px_-10px_rgba(15,23,42,0.16)]">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0">
-                <ScanFace className="w-5 h-5" />
+            <motion.div
+              {...floatIn(0.16)}
+              className="hidden sm:flex items-center gap-3.5 absolute top-8 -left-1 lg:-left-5 z-30 px-5 py-3.5 rounded-2xl bg-white/94 backdrop-blur-xl border border-white shadow-[0_18px_44px_-10px_rgba(15,23,42,0.18)]"
+            >
+              <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0">
+                <ScanFace className="w-6 h-6" />
               </div>
               <div className="leading-tight">
-                <div className="text-[14px] font-bold text-[#0F172A]">FIDO2 Passkey</div>
-                <div className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-[#059669] text-[11.5px] font-semibold">
+                <div className="text-[15px] font-bold text-[#0F172A]">FIDO2 Passkey</div>
+                <div className="mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#059669] text-xs font-semibold">
                   <span>Đã xác thực</span>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Floating Badge 2: Top-Right — GPS Geofence */}
-            <div className="hidden sm:inline-flex items-center gap-1.5 absolute top-7 right-7 z-30 px-3.5 py-2 rounded-xl bg-white/88 backdrop-blur-xl border border-white/90 text-[#0F172A] text-[13px] font-semibold shadow-[0_12px_28px_-8px_rgba(15,23,42,0.14)]">
-              <MapPin className="w-3.5 h-3.5 text-[#2563EB]" />
+            <motion.div
+              {...floatIn(0.22)}
+              className="hidden sm:inline-flex items-center gap-2 absolute top-8 right-8 z-30 px-4 py-2.5 rounded-xl bg-white/90 backdrop-blur-xl border border-white text-[#0F172A] text-[14px] font-semibold shadow-[0_14px_32px_-8px_rgba(15,23,42,0.15)]"
+            >
+              <MapPin className="w-4 h-4 text-[#2563EB]" />
               <span>GPS Geofence ≤ 35m</span>
-            </div>
+            </motion.div>
 
             {/* Floating Badge 3: Bottom-Left — Checklist Card */}
-            <div className="hidden sm:block absolute -bottom-1 left-0 lg:-left-4 z-30 px-5 py-4 rounded-2xl bg-white/92 backdrop-blur-xl border border-white shadow-[0_20px_46px_-12px_rgba(15,23,42,0.18)] space-y-2">
+            <motion.div
+              {...floatIn(0.28)}
+              className="hidden sm:block absolute -bottom-1 left-0 lg:-left-5 z-30 px-6 py-5 rounded-2xl bg-white/94 backdrop-blur-xl border border-white shadow-[0_22px_50px_-12px_rgba(15,23,42,0.19)] space-y-2.5"
+            >
               {FEATURE_CHECKS.map((text) => (
                 <div
                   key={text}
-                  className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#1E293B]"
+                  className="flex items-center gap-3 text-[14.5px] font-medium text-[#1E293B]"
                 >
-                  <Check className="w-4 h-4 text-[#2563EB] shrink-0 stroke-[2.5]" />
+                  <Check className="w-4.5 h-4.5 text-[#2563EB] shrink-0 stroke-[2.5]" />
                   <span>{text}</span>
                 </div>
               ))}
-            </div>
+            </motion.div>
 
             {/* Floating Badge 4: Bottom-Right — Live Presence Pill */}
-            <div className="hidden sm:inline-flex items-center gap-2 absolute bottom-12 right-7 z-30 px-4 py-2 rounded-full bg-white/92 backdrop-blur-xl border border-white text-[#0F172A] text-[13.5px] font-semibold shadow-[0_14px_32px_-8px_rgba(15,23,42,0.18)]">
+            <motion.div
+              {...floatIn(0.34)}
+              className="hidden sm:inline-flex items-center gap-2.5 absolute bottom-14 right-8 z-30 px-5 py-2.5 rounded-full bg-white/94 backdrop-blur-xl border border-white text-[#0F172A] text-[14.5px] font-semibold shadow-[0_16px_36px_-8px_rgba(15,23,42,0.18)]"
+            >
               <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] uth-status-dot" />
               <span>Hiện diện: 48/50 sinh viên</span>
-            </div>
+            </motion.div>
 
             {/* Compact Mobile Badges (displayed below photo on <640px) */}
             <div className="grid grid-cols-2 gap-2.5 mt-4 sm:hidden">
@@ -233,18 +257,23 @@ export default function PortalLoginScreen({
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Cột Phải (5 cột): Thẻ Đăng Nhập Trắng Thanh Lịch */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end">
-          <div className="w-full max-w-[490px] rounded-[32px] bg-white border border-white shadow-[0_26px_70px_-14px_rgba(15,23,42,0.12)] p-7 sm:p-10 uth-page-enter">
-            {/* Title */}
-            <h1 className="text-2xl sm:text-[27px] font-bold text-[#0F172A] text-center tracking-tight m-0 mb-6">
-              Đăng nhập UTH-TrustID
-            </h1>
+        {/* Cột Phải (5 cột): Thẻ Đăng Nhập Lớn & Sang Trọng */}
+        <motion.div {...floatIn(0.1)} className="lg:col-span-5 flex justify-center lg:justify-end">
+          <div className="w-full max-w-[560px] rounded-[36px] bg-white border border-white ring-1 ring-slate-200/60 shadow-[0_32px_84px_-16px_rgba(15,23,42,0.14)] p-8 sm:p-11 lg:p-12">
+            {/* Title & Subtitle */}
+            <div className="text-center mb-7 space-y-1.5">
+              <h1 className="font-academic text-[28px] sm:text-[32px] font-bold text-[#1E3A5F] tracking-tight m-0 leading-tight">
+                Đăng nhập UTH-TrustID
+              </h1>
+              <p className="text-[14.5px] text-slate-500 m-0">
+                Cổng học vụ &amp; điểm danh số Trường ĐH GTVT TP.HCM
+              </p>
+            </div>
 
             {/* Segmented Role Switcher */}
-            <div className="grid grid-cols-2 p-1 rounded-xl bg-[#F1F5F9] mb-5 relative">
+            <div className="grid grid-cols-2 p-1.5 rounded-2xl bg-[#F1F5F9] mb-6 relative">
               {[
                 { id: 'FACULTY', label: 'Giảng viên' },
                 { id: 'ADMIN', label: 'Quản trị viên' }
@@ -255,14 +284,14 @@ export default function PortalLoginScreen({
                     key={role.id}
                     type="button"
                     onClick={() => handleSelectRole(role.id)}
-                    className={`relative py-2.5 text-[14.5px] font-semibold rounded-lg bg-transparent border-none cursor-pointer transition-colors ${
-                      active ? 'text-[#1E3A8A]' : 'text-slate-500 hover:text-slate-800'
+                    className={`relative py-3 text-[15.5px] font-semibold rounded-xl bg-transparent border-none cursor-pointer transition-colors ${
+                      active ? 'text-[#1E3A5F]' : 'text-slate-500 hover:text-slate-800'
                     }`}
                   >
                     {active && (
                       <SlidingIndicator
                         layoutId="login-role-pill"
-                        className="absolute inset-0 rounded-lg bg-white shadow-[0_2px_8px_rgba(15,23,42,0.08)]"
+                        className="absolute inset-0 rounded-xl bg-white shadow-[0_3px_10px_rgba(15,23,42,0.08)]"
                       />
                     )}
                     <span className="relative z-10">{role.label}</span>
@@ -272,17 +301,17 @@ export default function PortalLoginScreen({
             </div>
 
             {/* 2 Passwordless Pill Buttons */}
-            <div className="grid grid-cols-2 gap-3 mb-5">
+            <div className="grid grid-cols-2 gap-3.5 mb-6">
               <button
                 type="button"
                 onClick={handlePasskeyLogin}
                 disabled={passkeyLoading || loginLoading}
-                className="h-11 px-3 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-[#0F172A] text-[13.5px] sm:text-[14px] font-semibold cursor-pointer inline-flex items-center justify-center gap-2 transition-all active:scale-[0.985] disabled:opacity-60 shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+                className="h-[52px] px-4 rounded-full bg-white hover:bg-[#F8FAFC] hover:-translate-y-0.5 border border-slate-200 hover:border-blue-300 text-[#0F172A] text-[14.5px] sm:text-[15px] font-semibold cursor-pointer inline-flex items-center justify-center gap-2.5 transition-all active:scale-[0.985] disabled:opacity-60 shadow-[0_2px_8px_rgba(15,23,42,0.04)]"
               >
                 {passkeyLoading ? (
-                  <Loader2 className="w-4 h-4 text-[#2563EB] animate-spin" />
+                  <Loader2 className="w-4.5 h-4.5 text-[#2563EB] animate-spin" />
                 ) : (
-                  <KeyRound className="w-4 h-4 text-[#2563EB]" />
+                  <KeyRound className="w-4.5 h-4.5 text-[#2563EB]" />
                 )}
                 <span>Passkey / Face ID</span>
               </button>
@@ -291,31 +320,31 @@ export default function PortalLoginScreen({
                 type="button"
                 onClick={handleOpenQrLogin}
                 disabled={passkeyLoading || loginLoading}
-                className="h-11 px-3 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-[#0F172A] text-[13.5px] sm:text-[14px] font-semibold cursor-pointer inline-flex items-center justify-center gap-2 transition-all active:scale-[0.985] disabled:opacity-60 shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+                className="h-[52px] px-4 rounded-full bg-white hover:bg-[#F8FAFC] hover:-translate-y-0.5 border border-slate-200 hover:border-blue-300 text-[#0F172A] text-[14.5px] sm:text-[15px] font-semibold cursor-pointer inline-flex items-center justify-center gap-2.5 transition-all active:scale-[0.985] disabled:opacity-60 shadow-[0_2px_8px_rgba(15,23,42,0.04)]"
               >
-                <QrCode className="w-4 h-4 text-[#334155]" />
+                <QrCode className="w-4.5 h-4.5 text-[#1E3A5F]" />
                 <span>Quét QR App</span>
               </button>
             </div>
 
             {/* Divider */}
-            <div className="relative flex items-center justify-center my-5">
+            <div className="relative flex items-center justify-center my-6">
               <div className="w-full border-t border-slate-200" />
-              <span className="absolute px-3.5 bg-white text-[13px] font-medium text-slate-500">
+              <span className="absolute px-4 bg-white text-[13.5px] font-medium text-slate-500">
                 Hoặc đăng nhập bằng email trường
               </span>
             </div>
 
             {/* Alerts */}
             {displayError && (
-              <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[13px] font-medium flex items-start gap-2">
-                <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
+              <div className="mb-4 px-4 py-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-[13.5px] font-medium flex items-start gap-2.5">
+                <ShieldAlert className="w-4.5 h-4.5 shrink-0 mt-0.5 text-rose-500" />
                 <span>{displayError}</span>
               </div>
             )}
 
             {notice && !displayError && (
-              <div className="mb-4 px-3.5 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-[#1E3A8A] text-[13px] flex items-start justify-between gap-2">
+              <div className="mb-4 px-4 py-3 rounded-2xl bg-blue-50 border border-blue-200 text-[#1E3A8A] text-[13.5px] flex items-start justify-between gap-2.5">
                 <div className="space-y-1">
                   <span>{notice}</span>
                   {generatedOtp && (
@@ -336,16 +365,16 @@ export default function PortalLoginScreen({
                   className="text-[#2563EB] hover:text-blue-900 bg-transparent border-none cursor-pointer p-0.5 shrink-0"
                   aria-label="Đóng thông báo"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
             )}
 
             {/* Login Form */}
-            <form onSubmit={handleFormSubmit} className="space-y-3.5">
+            <form onSubmit={handleFormSubmit} className="space-y-4">
               {/* Email Input */}
               <div className="relative">
-                <Mail className="w-[18px] h-[18px] text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Mail className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="email"
                   autoComplete="username"
@@ -356,14 +385,14 @@ export default function PortalLoginScreen({
                     if (authError) setAuthError('');
                   }}
                   placeholder={rolePlaceholder}
-                  className="w-full h-12 pl-11 pr-4 rounded-xl bg-white border border-slate-200 hover:border-slate-300 focus:border-[#2563EB] focus:ring-3 focus:ring-blue-500/12 text-[14.5px] text-[#0F172A] placeholder-slate-400 outline-none transition-all"
+                  className="w-full h-[54px] pl-12 pr-4 rounded-2xl bg-[#F8FAFC] focus:bg-white border border-slate-200 hover:border-slate-300 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/12 text-[15.5px] text-[#0F172A] placeholder-slate-400 outline-none transition-all"
                   required
                 />
               </div>
 
               {/* Password / PIN Input */}
               <div className="relative">
-                <Lock className="w-[18px] h-[18px] text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="current-password"
@@ -374,27 +403,27 @@ export default function PortalLoginScreen({
                     if (authError) setAuthError('');
                   }}
                   placeholder="Mật khẩu / Mã PIN"
-                  className="w-full h-12 pl-11 pr-11 rounded-xl bg-white border border-slate-200 hover:border-slate-300 focus:border-[#2563EB] focus:ring-3 focus:ring-blue-500/12 text-[14.5px] text-[#0F172A] placeholder-slate-400 outline-none transition-all"
+                  className="w-full h-[54px] pl-12 pr-12 rounded-2xl bg-[#F8FAFC] focus:bg-white border border-slate-200 hover:border-slate-300 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/12 text-[15.5px] text-[#0F172A] placeholder-slate-400 outline-none transition-all"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 bg-transparent border-none cursor-pointer p-1"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 bg-transparent border-none cursor-pointer p-1"
                   aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                 >
                   {showPassword ? (
-                    <Eye className="w-[18px] h-[18px]" />
+                    <Eye className="w-5 h-5" />
                   ) : (
-                    <EyeOff className="w-[18px] h-[18px]" />
+                    <EyeOff className="w-5 h-5" />
                   )}
                 </button>
               </div>
 
               {/* OTP Row */}
-              <div className="grid grid-cols-12 gap-2.5">
+              <div className="grid grid-cols-12 gap-3">
                 <div className="col-span-8 relative">
-                  <Shield className="w-[18px] h-[18px] text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Shield className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     inputMode="numeric"
@@ -405,14 +434,14 @@ export default function PortalLoginScreen({
                       if (localError) setLocalError('');
                     }}
                     placeholder="Mã xác thực OTP"
-                    className="w-full h-12 pl-11 pr-3 rounded-xl bg-white border border-slate-200 hover:border-slate-300 focus:border-[#2563EB] focus:ring-3 focus:ring-blue-500/12 text-[14.5px] text-[#0F172A] placeholder-slate-400 outline-none transition-all tabular-nums"
+                    className="w-full h-[54px] pl-12 pr-4 rounded-2xl bg-[#F8FAFC] focus:bg-white border border-slate-200 hover:border-slate-300 focus:border-[#2563EB] focus:ring-4 focus:ring-blue-500/12 text-[15.5px] text-[#0F172A] placeholder-slate-400 outline-none transition-all tabular-nums"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={handleSendOtp}
                   disabled={otpCooldown > 0}
-                  className="col-span-4 h-12 rounded-xl bg-[#EEF4FF] hover:bg-[#DFEAFE] disabled:bg-slate-100 text-[#1E3A8A] disabled:text-slate-400 border border-[#DCE7FE] text-[14px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
+                  className="col-span-4 h-[54px] rounded-2xl bg-[#EEF4FF] hover:bg-[#DFEAFE] disabled:bg-slate-100 text-[#1E3A5F] disabled:text-slate-400 border border-[#DCE7FE] text-[15px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
                 >
                   {otpCooldown > 0 ? `${otpCooldown}s` : 'Gửi mã'}
                 </button>
@@ -422,19 +451,22 @@ export default function PortalLoginScreen({
               <button
                 type="submit"
                 disabled={loginLoading || passkeyLoading}
-                className="w-full h-12 mt-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-semibold text-[15px] border-none shadow-[0_8px_20px_-6px_rgba(15,23,42,0.45)] cursor-pointer transition-all active:scale-[0.985] disabled:opacity-70 inline-flex items-center justify-center gap-2"
+                className="group w-full h-[56px] mt-3 rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E3A5F] to-[#0F172A] hover:brightness-110 text-white font-bold text-[16px] border-none shadow-[0_14px_30px_-8px_rgba(15,23,42,0.45)] cursor-pointer transition-all hover:-translate-y-0.5 active:scale-[0.985] disabled:opacity-70 inline-flex items-center justify-center gap-2"
               >
-                {loginLoading && <Loader2 className="w-4 h-4 animate-spin" />}
+                {loginLoading && <Loader2 className="w-4.5 h-4.5 animate-spin" />}
                 <span>{loginLoading ? 'Đang xác thực...' : 'Đăng nhập'}</span>
+                {!loginLoading && (
+                  <ArrowRight className="w-4.5 h-4.5 transition-transform duration-200 group-hover:translate-x-1" />
+                )}
               </button>
             </form>
 
             {/* Footer Note */}
-            <div className="mt-5 text-center space-y-2.5">
-              <p className="text-[12.5px] text-slate-400 m-0">
+            <div className="mt-6 text-center space-y-2.5">
+              <p className="text-[13px] text-slate-400 m-0">
                 Bảo vệ bởi chuẩn W3C DID, FIDO2 &amp; Secure Enclave
               </p>
-              <p className="text-[13.5px] text-slate-600 m-0">
+              <p className="text-[14.5px] text-slate-600 m-0">
                 Cần hỗ trợ truy cập?{' '}
                 <button
                   type="button"
@@ -446,7 +478,7 @@ export default function PortalLoginScreen({
               </p>
             </div>
           </div>
-        </div>
+        </motion.div>
       </main>
 
       {/* Modal: Quét QR App Đăng Nhập */}
