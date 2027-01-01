@@ -31,10 +31,11 @@ import {
 } from 'lucide-react';
 import {
   SlidingIndicator,
-  AnimatedCard,
   AnimatedToast,
   AnimatedModal,
-  AnimatedNumber
+  AnimatedNumber,
+  AnimatedPage,
+  Tilt3DCard
 } from './AnimatePrimitives';
 
 const OVERVIEW_7D_SERIES = [
@@ -529,7 +530,7 @@ export default function AdminPortalView({
                     UTH-TrustID
                   </div>
                   <div className="text-[11.5px] font-medium text-sky-200/85 mt-0.5">
-                    Admin Portal
+                    Cổng Quản trị
                   </div>
                 </div>
               </div>
@@ -574,15 +575,15 @@ export default function AdminPortalView({
           </nav>
         </div>
 
-        {/* Trạng thái Node Blockchain ở chân Sidebar */}
+        {/* Trạng thái mạng Blockchain ở chân Sidebar */}
         {!sidebarCollapsed && (
           <div className="hidden lg:flex relative z-10 mx-3 mb-3 px-3 py-2 rounded-xl bg-white/[0.08] border border-white/15 items-center justify-between text-[11.5px]">
             <span className="text-sky-100 font-medium">
-              Blockchain Node ({directoryCount || 10})
+              Mạng Blockchain ({directoryCount || 10})
             </span>
             <span className="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-400 uth-status-dot" />
-              Active
+              Ổn định
             </span>
           </div>
         )}
@@ -679,112 +680,129 @@ export default function AdminPortalView({
             }}
           />
 
+          <AnimatedPage pageKey={activeMenu} className="flex-1 flex flex-col gap-4">
           {/* =========================================================================
               MÀN HÌNH 1: BẢNG ĐIỀU KHIỂN QUẢN TRỊ HỆ THỐNG (VỪA KHUNG DESKTOP)
              ========================================================================= */}
           {activeMenu === 'HOME' && (
-            <div className="flex flex-col gap-4 uth-page-enter">
+            <div className="flex flex-col gap-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h1 className="text-lg sm:text-[20px] xl:text-[22px] font-bold text-[#0F294E] m-0">
-                    Bảng điều khiển quản trị hệ thống
+                    Tổng quan quản trị hệ thống
                   </h1>
                   <p className="text-[13px] text-slate-500 mt-0.5 mb-0">
-                    Tổng quan hoạt động và trạng thái hệ thống UTH-TrustID
+                    Theo dõi số liệu người dùng, định danh số và trạng thái vận hành toàn trường
                   </p>
                 </div>
 
                 <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 uth-status-dot" />
-                  <span>Hệ thống hoạt động tốt</span>
+                  <span>Hệ thống vận hành ổn định</span>
                 </span>
               </div>
 
-              {/* 4 Thẻ KPI Pastel (Luôn dàn 4 cột trên màn hình máy tính >= 1024px) */}
-              <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 xl:gap-4 uth-stagger">
-                <AnimatedCard
+              {/* 4 Thẻ KPI Nghiêng 3D Mượt Mà (Luôn dàn 4 cột trên màn hình máy tính >= 1024px) */}
+              <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 xl:gap-4 uth-stagger items-stretch">
+                <Tilt3DCard
                   onClick={() => setActiveMenu('USERS')}
-                  className="p-4 rounded-2xl bg-white border border-slate-200/80 uth-card-lift flex items-center gap-3.5 cursor-pointer"
+                  maxTilt={6}
+                  glareColor="rgba(37, 99, 235, 0.13)"
+                  className="h-full p-4 rounded-2xl bg-white border border-slate-200/85 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-[#2563EB] flex items-center justify-center shrink-0">
-                    <Users className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-slate-500">Tổng người dùng</div>
-                    <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
-                      <AnimatedNumber
-                        value={12548 + Math.max(0, usersList.length - INITIAL_USERS.length)}
-                        from={12100}
-                      />
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-[#2563EB] flex items-center justify-center shrink-0">
+                      <Users className="w-5 h-5" />
                     </div>
-                    <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
-                      ↑ 6,2% • {directoryCount} ví lớp
+                    <div>
+                      <div className="text-xs font-semibold text-slate-500">Tổng người dùng</div>
+                      <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                        <AnimatedNumber
+                          value={12548 + Math.max(0, usersList.length - INITIAL_USERS.length)}
+                          from={12100}
+                        />
+                      </div>
+                      <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
+                        ↑ 6,2% • {directoryCount} lớp đồng bộ
+                      </div>
                     </div>
                   </div>
-                </AnimatedCard>
+                </Tilt3DCard>
 
-                <AnimatedCard
+                <Tilt3DCard
                   onClick={() => setActiveMenu('DID')}
-                  className="p-4 rounded-2xl bg-white border border-slate-200/80 uth-card-lift flex items-center gap-3.5 cursor-pointer"
+                  maxTilt={6}
+                  glareColor="rgba(124, 58, 237, 0.13)"
+                  className="h-full p-4 rounded-2xl bg-white border border-slate-200/85 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-violet-50 border border-violet-100 text-[#7C3AED] flex items-center justify-center shrink-0">
-                    <IdCard className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-slate-500">DID đã cấp</div>
-                    <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
-                      <AnimatedNumber
-                        value={12548 + Math.max(0, usersList.length - INITIAL_USERS.length)}
-                        from={12100}
-                      />
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-violet-50 border border-violet-100 text-[#7C3AED] flex items-center justify-center shrink-0">
+                      <IdCard className="w-5 h-5" />
                     </div>
-                    <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
-                      ↑ 5,1% • W3C DID
+                    <div>
+                      <div className="text-xs font-semibold text-slate-500">Định danh số đã cấp</div>
+                      <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                        <AnimatedNumber
+                          value={12548 + Math.max(0, usersList.length - INITIAL_USERS.length)}
+                          from={12100}
+                        />
+                      </div>
+                      <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
+                        ↑ 5,1% • Chuẩn W3C DID
+                      </div>
                     </div>
                   </div>
-                </AnimatedCard>
+                </Tilt3DCard>
 
-                <AnimatedCard
+                <Tilt3DCard
                   onClick={() => setActiveMenu('VC')}
-                  className="p-4 rounded-2xl bg-white border border-slate-200/80 uth-card-lift flex items-center gap-3.5 cursor-pointer"
+                  maxTilt={6}
+                  glareColor="rgba(16, 185, 129, 0.13)"
+                  className="h-full p-4 rounded-2xl bg-white border border-slate-200/85 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-slate-500">Chứng chỉ số (VC)</div>
-                    <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
-                      <AnimatedNumber
-                        value={26937 + Math.max(0, vcList.length - INITIAL_VC_LIST.length)}
-                        from={26200}
-                      />
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                      <ShieldCheck className="w-5 h-5" />
                     </div>
-                    <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
-                      ↑ 8,7% • EIP-191
+                    <div>
+                      <div className="text-xs font-semibold text-slate-500">Chứng chỉ số đã cấp</div>
+                      <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                        <AnimatedNumber
+                          value={26937 + Math.max(0, vcList.length - INITIAL_VC_LIST.length)}
+                          from={26200}
+                        />
+                      </div>
+                      <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
+                        ↑ 8,7% • Ký số bảo mật
+                      </div>
                     </div>
                   </div>
-                </AnimatedCard>
+                </Tilt3DCard>
 
-                <AnimatedCard
+                <Tilt3DCard
                   onClick={() => setActiveMenu('BLOCKCHAIN')}
-                  className="p-4 rounded-2xl bg-white border border-slate-200/80 uth-card-lift flex items-center gap-3.5 cursor-pointer"
+                  maxTilt={6}
+                  glareColor="rgba(217, 119, 6, 0.13)"
+                  className="h-full p-4 rounded-2xl bg-white border border-slate-200/85 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-                    <Box className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-slate-500">Giao dịch Blockchain</div>
-                    <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
-                      <AnimatedNumber
-                        value={184731 + Math.max(0, merkleBatches.length - INITIAL_MERKLE_BATCHES.length)}
-                        from={182000}
-                      />
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                      <Box className="w-5 h-5" />
                     </div>
-                    <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
-                      ↑ 12,3% • On-Chain
+                    <div>
+                      <div className="text-xs font-semibold text-slate-500">Bản ghi toàn vẹn</div>
+                      <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                        <AnimatedNumber
+                          value={184731 + Math.max(0, merkleBatches.length - INITIAL_MERKLE_BATCHES.length)}
+                          from={182000}
+                        />
+                      </div>
+                      <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
+                        ↑ 12,3% • Đã lưu chuỗi
+                      </div>
                     </div>
                   </div>
-                </AnimatedCard>
+                </Tilt3DCard>
               </section>
 
               {/* Hàng giữa: Tổng quan hệ thống (7 cột) + Trạng thái dịch vụ (5 cột) */}
@@ -895,10 +913,10 @@ export default function AdminPortalView({
 
                   <div className="space-y-2.5 flex-1 flex flex-col justify-center">
                     {[
-                      { label: 'DID Service', target: 'DID' },
-                      { label: 'WebAuthn', target: 'WEBAUTHN' },
-                      { label: 'Merkle Tree', target: 'MERKLE' },
-                      { label: 'Blockchain', target: 'BLOCKCHAIN' }
+                      { label: 'Dịch vụ Định danh số (DID)', target: 'DID' },
+                      { label: 'Xác thực Passkey (WebAuthn)', target: 'WEBAUTHN' },
+                      { label: 'Cây băm toàn vẹn (Merkle Tree)', target: 'MERKLE' },
+                      { label: 'Mạng chuỗi khối (Blockchain)', target: 'BLOCKCHAIN' }
                     ].map((svc) => (
                       <div
                         key={svc.label}
@@ -946,13 +964,13 @@ export default function AdminPortalView({
 
                 <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-[14.5px] font-bold text-[#0F294E] m-0">Cảnh báo bảo mật SOC</h3>
+                    <h3 className="text-[14.5px] font-bold text-[#0F294E] m-0">Cảnh báo bảo mật gần đây</h3>
                     <button
                       type="button"
                       onClick={() => setActiveMenu('AUDIT')}
                       className="text-xs font-semibold text-[#2563EB] hover:text-blue-800 bg-transparent border-none cursor-pointer"
                     >
-                      Kiểm thử IDS →
+                      Chi tiết bảo mật →
                     </button>
                   </div>
                   <div className="space-y-2">
@@ -960,7 +978,7 @@ export default function AdminPortalView({
                       <AlertTriangle className="w-4.5 h-4.5 text-amber-600 shrink-0" />
                       <div className="min-w-0">
                         <div className="text-[13px] font-semibold text-amber-900 truncate">
-                          3 lượt quét QR hết hạn bị chặn (403)
+                          Đã chặn 3 lượt quét mã QR quá hạn
                         </div>
                         <div className="text-[11.5px] text-amber-700/80">18/11/2026 14:18</div>
                       </div>
@@ -969,7 +987,7 @@ export default function AdminPortalView({
                       <CheckCircle2 className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
                       <div className="min-w-0">
                         <div className="text-[13px] font-semibold text-emerald-900 truncate">
-                          Merkle Root đã đồng bộ on-chain
+                          Đã đồng bộ mã băm Merkle lên Blockchain
                         </div>
                         <div className="text-[11.5px] font-mono text-emerald-700/80 truncate">{rootDisplay}</div>
                       </div>
@@ -1834,9 +1852,14 @@ export default function AdminPortalView({
                   </div>
                 </div>
 
-                {/* Cột phải (7 cột): Sơ đồ Cấu trúc Merkle Tree Pastel (Root -> H1, H2 -> Tx1..Tx4) */}
-                <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 flex flex-col justify-between space-y-5">
-                  <div className="flex flex-col items-center space-y-4 my-auto">
+                {/* Cột phải (7 cột): Sơ đồ Cấu trúc Merkle Tree 3D Nghiêng Nhẹ */}
+                <div className="lg:col-span-7">
+                  <Tilt3DCard
+                    maxTilt={4}
+                    glareColor="rgba(99, 102, 241, 0.1)"
+                    className="h-full bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-5"
+                  >
+                    <div className="flex flex-col items-center space-y-4 my-auto w-full">
                     {/* Root (Tím nhạt) */}
                     <div className="px-8 py-3 rounded-xl bg-[#EDE9FE] border border-[#C4B5FD] text-center shadow-xs">
                       <div className="text-sm font-bold text-[#4C1D95]">Root</div>
@@ -1917,9 +1940,10 @@ export default function AdminPortalView({
                     </span>
                     <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
                       <CheckCircle2 className="w-4 h-4" />
-                      <span>Khớp On-Chain Root</span>
+                      <span>Khớp mã gốc trên chuỗi</span>
                     </span>
                   </div>
+                  </Tilt3DCard>
                 </div>
               </div>
             </div>
@@ -2568,14 +2592,15 @@ export default function AdminPortalView({
                   </div>
                 </div>
                 <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-2">
-                  <div className="font-bold text-[#0F294E]">Giám sát phòng vệ SOC IDS</div>
+                  <div className="font-bold text-[#0F294E]">Bảo vệ chống gian lận điểm danh</div>
                   <div className="text-slate-600 leading-relaxed">
-                    Tự động chặn HTTP 403 đối với QR hết hạn, giả mạo chữ ký, điểm danh hộ và Fake GPS
+                    Tự động phát hiện và từ chối mã QR hết hạn, chữ ký không khớp, dùng chung thiết bị hoặc sai vị trí phòng học
                   </div>
                 </div>
               </div>
             </div>
           )}
+          </AnimatedPage>
         </main>
       </div>
 

@@ -42,10 +42,11 @@ import GoogleMapsLiveView from './GoogleMapsLiveView';
 import { exportAttendanceToExcel } from '../utils/exportAttendanceReport';
 import {
   SlidingIndicator,
-  AnimatedCard,
   AnimatedToast,
   AnimatedModal,
-  AnimatedNumber
+  AnimatedNumber,
+  AnimatedPage,
+  Tilt3DCard
 } from './AnimatePrimitives';
 
 const DEFAULT_DEMO_COURSES = [
@@ -701,7 +702,7 @@ export default function FacultyPortalView({
                     UTH-TrustID
                   </div>
                   <div className="text-[11.5px] font-medium text-sky-200/85 mt-0.5">
-                    Giảng viên Portal
+                    Cổng Giảng viên
                   </div>
                 </div>
               </div>
@@ -754,13 +755,13 @@ export default function FacultyPortalView({
           </nav>
         </div>
 
-        {/* Trạng thái Node DID ở đáy Sidebar */}
+        {/* Trạng thái dịch vụ định danh ở đáy Sidebar */}
         {!sidebarCollapsed && (
           <div className="hidden lg:flex relative z-10 mx-3 mb-3 px-3 py-2 rounded-xl bg-white/[0.08] border border-white/15 items-center justify-between text-[11.5px]">
-            <span className="text-sky-100 font-medium">Node W3C DID</span>
+            <span className="text-sky-100 font-medium">Định danh số DID</span>
             <span className="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-400 uth-status-dot" />
-              Online
+              Sẵn sàng
             </span>
           </div>
         )}
@@ -845,7 +846,7 @@ export default function FacultyPortalView({
               onClick={() => handleQuickSwitchAccount && handleQuickSwitchAccount('admin@uth.edu.vn')}
               className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap"
             >
-              ⇄ Cổng Admin
+              ⇄ Cổng Quản trị
             </button>
 
             <button
@@ -872,11 +873,12 @@ export default function FacultyPortalView({
             }}
           />
 
+          <AnimatedPage pageKey={sidebarTab} className="flex-1 flex flex-col gap-4">
           {/* =========================================================================
               MÀN HÌNH 1: TRANG CHỦ (GỌN TRỌN TRONG 1 MÀN HÌNH MÁY TÍNH)
              ========================================================================= */}
           {sidebarTab === 'HOME' && (
-            <div className="flex flex-col gap-4 uth-page-enter">
+            <div className="flex flex-col gap-4">
               {/* Hero Banner Sáng vừa vặn tỷ lệ màn hình Desktop */}
               <section className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-white via-[#F1F7FF] to-[#DBEAFE] border border-slate-200/80 shadow-2xs min-h-[124px] xl:min-h-[138px] flex items-center">
                 <div
@@ -897,83 +899,99 @@ export default function FacultyPortalView({
                     Xin chào, {lecturerDisplayName}!
                   </h1>
                   <p className="text-[13px] sm:text-[13.5px] text-slate-600 mt-1.5 mb-0 font-medium">
-                    Chào mừng bạn đến với UTH-TrustID Giảng viên Portal
+                    Chào mừng bạn đến với Cổng Giảng viên UTH-TrustID
                   </p>
                   <div className="w-10 h-1 rounded-full bg-[#2563EB] mt-3" />
                 </div>
               </section>
 
-              {/* 4 Thẻ KPI Pastel (Luôn dàn 4 cột trên màn hình máy tính >= 1024px) */}
-              <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 xl:gap-4 uth-stagger">
-                <AnimatedCard
+              {/* 4 Thẻ KPI Pastel Nghiêng 3D Mượt Mà (Luôn dàn 4 cột trên màn hình máy tính >= 1024px) */}
+              <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 xl:gap-4 uth-stagger items-stretch">
+                <Tilt3DCard
                   onClick={() => setSidebarTab('CLASSES')}
-                  className="p-4 rounded-2xl bg-[#F0F7FF] border border-blue-200/70 uth-card-lift flex items-center gap-3.5 cursor-pointer"
+                  maxTilt={6}
+                  glareColor="rgba(37, 99, 235, 0.14)"
+                  className="h-full p-4 rounded-2xl bg-[#F0F7FF] border border-blue-200/75 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-[#2563EB] flex items-center justify-center shrink-0">
-                    <Users className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-slate-600">
-                      Tổng số lớp học
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-[#2563EB] flex items-center justify-center shrink-0">
+                      <Users className="w-5 h-5" />
                     </div>
-                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5">
-                      <AnimatedNumber value={totalCoursesCount} from={0} />
+                    <div>
+                      <div className="text-xs font-semibold text-slate-600">
+                        Lớp đang phụ trách
+                      </div>
+                      <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                        <AnimatedNumber value={totalCoursesCount} from={0} />
+                      </div>
                     </div>
                   </div>
-                </AnimatedCard>
+                </Tilt3DCard>
 
-                <AnimatedCard
+                <Tilt3DCard
                   onClick={() => setSidebarTab('STUDENTS')}
-                  className="p-4 rounded-2xl bg-[#ECFDF5] border border-emerald-200/70 uth-card-lift flex items-center gap-3.5 cursor-pointer"
+                  maxTilt={6}
+                  glareColor="rgba(16, 185, 129, 0.14)"
+                  className="h-full p-4 rounded-2xl bg-[#ECFDF5] border border-emerald-200/75 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-[#10B981] flex items-center justify-center shrink-0">
-                    <GraduationCap className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-slate-600">
-                      Tổng số sinh viên
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-[#10B981] flex items-center justify-center shrink-0">
+                      <GraduationCap className="w-5 h-5" />
                     </div>
-                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5">
-                      <AnimatedNumber value={totalStudentsCount} from={Math.max(0, totalStudentsCount - 60)} />
+                    <div>
+                      <div className="text-xs font-semibold text-slate-600">
+                        Tổng số sinh viên
+                      </div>
+                      <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                        <AnimatedNumber value={totalStudentsCount} from={Math.max(0, totalStudentsCount - 60)} />
+                      </div>
                     </div>
                   </div>
-                </AnimatedCard>
+                </Tilt3DCard>
 
-                <AnimatedCard
+                <Tilt3DCard
                   onClick={() =>
                     setSidebarTab(isCreated ? 'LIVE_SESSION' : 'CREATE_SESSION')
                   }
-                  className="p-4 rounded-2xl bg-[#FFFBEB] border border-amber-200/75 uth-card-lift flex items-center gap-3.5 cursor-pointer"
+                  maxTilt={6}
+                  glareColor="rgba(217, 119, 6, 0.14)"
+                  className="h-full p-4 rounded-2xl bg-[#FFFBEB] border border-amber-200/80 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-[#D97706] flex items-center justify-center shrink-0">
-                    <QrCode className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-slate-600">
-                      Phiên điểm danh (7 ngày)
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-[#D97706] flex items-center justify-center shrink-0">
+                      <QrCode className="w-5 h-5" />
                     </div>
-                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5">
-                      <AnimatedNumber value={totalSessions7Days} from={0} />
+                    <div>
+                      <div className="text-xs font-semibold text-slate-600">
+                        Buổi điểm danh (7 ngày)
+                      </div>
+                      <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                        <AnimatedNumber value={totalSessions7Days} from={0} />
+                      </div>
                     </div>
                   </div>
-                </AnimatedCard>
+                </Tilt3DCard>
 
-                <AnimatedCard
+                <Tilt3DCard
                   onClick={() => setSidebarTab('REPORTS')}
-                  className="p-4 rounded-2xl bg-[#F5F3FF] border border-violet-200/75 uth-card-lift flex items-center gap-3.5 cursor-pointer"
+                  maxTilt={6}
+                  glareColor="rgba(124, 58, 237, 0.14)"
+                  className="h-full p-4 rounded-2xl bg-[#F5F3FF] border border-violet-200/80 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-violet-500/15 text-[#7C3AED] flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-slate-600">
-                      Tỷ lệ điểm danh trung bình
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-violet-500/15 text-[#7C3AED] flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-5 h-5" />
                     </div>
-                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5">
-                      <AnimatedNumber value={96.1} from={80} decimals={1} suffix="%" />
+                    <div>
+                      <div className="text-xs font-semibold text-slate-600">
+                        Tỷ lệ chuyên cần trung bình
+                      </div>
+                      <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                        <AnimatedNumber value={96.1} from={80} decimals={1} suffix="%" />
+                      </div>
                     </div>
                   </div>
-                </AnimatedCard>
+                </Tilt3DCard>
               </section>
 
               {/* Hàng Dưới 3 Khối (Luôn chia 5:4:3 trên màn hình máy tính >= 1024px) */}
@@ -2877,6 +2895,7 @@ export default function FacultyPortalView({
               </div>
             </div>
           )}
+          </AnimatedPage>
         </main>
       </div>
 

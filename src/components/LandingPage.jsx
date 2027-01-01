@@ -1,9 +1,10 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import {
   SlidingIndicator,
-  AnimatedCard,
   AnimatedModal,
-  AnimatedNumber
+  AnimatedNumber,
+  Tilt3DCard,
+  Interactive3DShield
 } from './AnimatePrimitives';
 import {
   ShieldCheck,
@@ -50,23 +51,23 @@ const NAV_ITEMS = [
 const CORE_TECH_CARDS = [
   {
     id: 'W3C_DID',
-    title: 'W3C DID',
-    desc: 'Quản trị và cấp phát định danh số phi tập trung chuẩn W3C, minh bạch hóa dữ liệu toàn trường.',
-    tags: ['W3C DID 1.0', 'JSON-LD VC'],
+    title: 'Định danh số W3C DID',
+    desc: 'Cấp phát và quản lý danh tính số theo chuẩn W3C, giúp xác thực rõ ràng và đồng bộ dữ liệu học vụ toàn trường.',
+    tags: ['W3C DID 1.0', 'Chứng chỉ VC'],
     icon: <IdCard className="w-6 h-6 text-[#6D28D9]" />
   },
   {
     id: 'WEBAUTHN',
-    title: 'WebAuthn',
-    desc: 'Kiểm soát chính sách xác thực không mật khẩu (Passkey), ràng buộc thiết bị và chống điểm danh hộ.',
-    tags: ['FIDO2 Passkey', 'Device Binding'],
+    title: 'Xác thực không mật khẩu',
+    desc: 'Đăng nhập và ký xác nhận bằng sinh trắc học (Passkey), gắn liền thiết bị cá nhân để ngăn chặn điểm danh hộ.',
+    tags: ['FIDO2 Passkey', 'Khóa thiết bị'],
     icon: <Fingerprint className="w-6 h-6 text-[#6D28D9]" />
   },
   {
     id: 'MERKLE',
-    title: 'Merkle Tree',
-    desc: 'Đóng lô chứng chỉ số, xác minh tính toàn vẹn điểm danh O(log₂ N) và neo Merkle Root lên Blockchain.',
-    tags: ['Keccak256', '32-Byte Root'],
+    title: 'Cây băm Merkle Tree',
+    desc: 'Tổng hợp dữ liệu điểm danh thành một mã băm duy nhất trên Blockchain, dễ dàng kiểm chứng và chống sửa đổi.',
+    tags: ['Keccak256', 'Bằng chứng số'],
     icon: <GitBranch className="w-6 h-6 text-[#6D28D9]" />
   }
 ];
@@ -75,29 +76,29 @@ const OVERVIEW_STEPS = [
   {
     id: 'st-1',
     stepNum: 'Bước 01',
-    title: 'Giảng viên mở phiên',
-    sub: 'Phát mã QR Nonce xoay động',
+    title: 'Mở phiên điểm danh',
+    sub: 'Tạo mã QR tự động đổi mới liên tục',
     icon: <QrCode className="w-5 h-5 text-[#6D28D9]" />
   },
   {
     id: 'st-2',
     stepNum: 'Bước 02',
-    title: 'Kiểm tra WebAuthn',
-    sub: 'Xác thực chữ ký & GPS Radar',
+    title: 'Xác thực tại lớp',
+    sub: 'Kiểm tra chữ ký số & vị trí phòng học',
     icon: <Fingerprint className="w-5 h-5 text-[#6D28D9]" />
   },
   {
     id: 'st-3',
     stepNum: 'Bước 03',
-    title: 'Đối soát toàn vẹn',
-    sub: 'Cây băm Merkle & SOC IDS',
+    title: 'Kiểm chứng toàn vẹn',
+    sub: 'Gom nhóm dữ liệu bằng cây băm Merkle',
     icon: <Layers className="w-5 h-5 text-[#6D28D9]" />
   },
   {
     id: 'st-4',
     stepNum: 'Bước 04',
-    title: 'Quản trị & lưu vết',
-    sub: 'Cấp DID / VC & Xuất Excel',
+    title: 'Cấp chứng nhận & báo cáo',
+    sub: 'Lưu chứng chỉ số & xuất bảng điểm Excel',
     icon: <Database className="w-5 h-5 text-[#6D28D9]" />
   }
 ];
@@ -105,65 +106,65 @@ const OVERVIEW_STEPS = [
 const PORTAL_MODULES = [
   {
     step: '01',
-    role: 'VERIFIER • GIẢNG VIÊN',
-    title: 'Cổng Điều hành Giảng viên',
-    badge: '10 Màn hình Nghiệp vụ',
+    role: 'DÀNH CHO GIẢNG VIÊN',
+    title: 'Cổng Giảng viên',
+    badge: '9 Chức năng lớp học',
     loginRole: 'FACULTY',
-    ctaLabel: 'Đăng nhập Cổng Giảng viên',
+    ctaLabel: 'Vào Cổng Giảng viên',
     icon: <MonitorCheck className="w-5 h-5 text-white" />,
     barColor: 'from-[#16345E] to-[#2563EB]',
     iconBg: 'from-[#16345E] to-[#2563EB]',
     points: [
-      'Quản lý lớp học, mở phiên QR Nonce xoay tự động & chế độ chiếu toàn màn hình.',
-      'Giám sát bản đồ GPS Radar theo bán kính lớp & hậu kiểm Spot-Check 60 giây.',
-      'Quản lý DID/VC lớp học, cảnh báo SOC IDS và xuất bảng điểm danh Excel (.xlsx).'
+      'Quản lý danh sách lớp, mở mã QR điểm danh đổi tự động và trình chiếu toàn màn hình trên giảng đường.',
+      'Theo dõi vị trí điểm danh trực quan trong phạm vi phòng học và kiểm tra nhanh ngẫu nhiên 60 giây.',
+      'Cấp chứng chỉ chuyên cần cho sinh viên và xuất báo cáo điểm danh ra tệp Excel (.xlsx) chỉ với một chạm.'
     ]
   },
   {
     step: '02',
-    role: 'ISSUER • QUẢN TRỊ VIÊN',
+    role: 'DÀNH CHO QUẢN TRỊ VIÊN',
     title: 'Cổng Quản trị Hệ thống',
-    badge: '10 Phân hệ Hạ tầng',
+    badge: '10 Phân hệ quản trị',
     loginRole: 'ADMIN',
-    ctaLabel: 'Đăng nhập Cổng Quản trị',
+    ctaLabel: 'Vào Cổng Quản trị',
     icon: <Building2 className="w-5 h-5 text-white" />,
     barColor: 'from-[#5B21B6] to-[#7C3AED]',
     iconBg: 'from-[#6D28D9] to-[#4F46E5]',
     points: [
-      'Quản trị tài khoản người dùng, cấp phát định danh W3C DID & chứng chỉ số (VC).',
-      'Vận hành cây băm Merkle Tree, neo Merkle Root lên Blockchain & Smart Contract.',
-      'Cấu hình chính sách WebAuthn (Passkey), thu hồi khóa O(1) và nhật ký kiểm toán.'
+      'Quản lý tài khoản cán bộ, giảng viên, sinh viên và cấp phát định danh số (DID) tập trung.',
+      'Tổng hợp cây băm Merkle Tree và lưu dấu toàn vẹn dữ liệu lên mạng Blockchain.',
+      'Thiết lập quy định bảo mật Passkey, khóa thiết bị khẩn cấp và theo dõi nhật ký vận hành toàn trường.'
     ]
   }
 ];
 
 const RESULT_METRICS = [
-  { value: '96,4%', label: 'Tiết kiệm Gas On-Chain', sub: 'So với ghi từng VC rời rạc' },
-  { value: '< 2 ms', label: 'Xác minh Merkle Proof', sub: 'Độ phức tạp O(log₂ N)' },
-  { value: '100%', label: 'Chặn tấn công SOC IDS', sub: 'Tự động từ chối HTTP 403' },
-  { value: '12.548+', label: 'Định danh DID quản trị', sub: 'Đồng bộ 26.937 chứng chỉ VC' }
+  { value: '96,4%', label: 'Tiết kiệm chi phí lưu trữ', sub: 'So với ghi lẻ từng bản ghi lên chuỗi' },
+  { value: '< 2 ms', label: 'Tốc độ đối chiếu dữ liệu', sub: 'Kiểm chứng tức thì theo thời gian thực' },
+  { value: '100%', label: 'Ngăn chặn gian lận QR', sub: 'Tự động từ chối mã chụp lại hoặc sai vị trí' },
+  { value: '12.548+', label: 'Định danh số đang hoạt động', sub: 'Đồng bộ hơn 26.937 chứng chỉ học thuật' }
 ];
 
 const DEFENSE_SCENARIOS = [
   {
-    code: 'REPLAY_ATTACK',
-    title: 'Chống quét lại QR cũ',
-    desc: 'Vô hiệu hóa ảnh chụp màn hình mã QR nhờ Nonce hết hạn tự động.'
+    code: 'CHỐNG CHỤP LẠI MÃ QR',
+    title: 'Mã QR đổi mới liên tục',
+    desc: 'Ảnh chụp màn hình mã QR gửi ra ngoài lớp sẽ tự động hết hiệu lực chỉ sau vài giây.'
   },
   {
-    code: 'DEVICE_SPOOFING',
-    title: 'Chống giả mạo chữ ký',
-    desc: 'Đối chiếu chữ ký EIP-191 khớp khóa công khai DID đã đăng ký.'
+    code: 'CHỐNG GIẢ MẠO DANH TÍNH',
+    title: 'Chữ ký số gắn với cá nhân',
+    desc: 'Mỗi lượt điểm danh đều được đối chiếu chữ ký mật mã khớp với định danh đã đăng ký.'
   },
   {
-    code: 'PROXY_ATTENDANCE',
-    title: 'Chống 1 máy điểm danh hộ',
-    desc: 'Ràng buộc vân tay phần cứng thiết bị (Device Fingerprint) theo phiên.'
+    code: 'CHỐNG ĐIỂM DANH HỘ',
+    title: 'Mỗi thiết bị một sinh viên',
+    desc: 'Hệ thống phát hiện và chặn ngay khi một điện thoại cố gắng điểm danh cho nhiều tài khoản.'
   },
   {
-    code: 'GEOFENCE_BREACH',
-    title: 'Chống Fake GPS ngoài lớp',
-    desc: 'Đo khoảng cách Haversine tới tâm phòng học và phát hiện tọa độ ảo.'
+    code: 'CHỐNG SAI LỆCH VỊ TRÍ',
+    title: 'Khoanh vùng bán kính phòng học',
+    desc: 'Xác nhận khoảng cách thực tế tại giảng đường và phát hiện dấu hiệu giả lập tọa độ GPS.'
   }
 ];
 
@@ -319,25 +320,25 @@ export default function LandingPage({ onOpenLogin }) {
           />
         </div>
 
-        <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 py-10 lg:py-13 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 uth-page-enter">
+        <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 uth-page-enter">
           {/* Cột Trái (6 cột) */}
           <div className="lg:col-span-6 space-y-4 lg:space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EEFF] border border-[#E2D6FE] text-[#4C1D95] text-xs font-semibold shadow-2xs">
               <Building2 className="w-3.5 h-3.5 text-[#6D28D9]" />
-              <span>Cổng Điều hành Giảng viên &amp; Quản trị viên • UTH</span>
+              <span>Hệ thống Định danh &amp; Điểm danh Số • Trường ĐH GTVT TP.HCM</span>
             </div>
 
             <div className="space-y-2">
               <h1 className="text-4xl sm:text-[44px] xl:text-[50px] font-black tracking-tight leading-[1.08] m-0 bg-gradient-to-r from-[#4C1D95] via-[#6D28D9] to-[#7C3AED] bg-clip-text text-transparent">
                 UTH-TrustID
               </h1>
-              <p className="text-[16px] sm:text-[17.5px] font-bold text-[#1E1B4B] m-0 leading-snug">
-                Định danh số phi tập trung &amp; Xác thực hiện diện phòng học
+              <p className="text-[16px] sm:text-[18px] font-bold text-[#1E1B4B] m-0 leading-snug">
+                Nền tảng định danh số và điểm danh thông minh tại giảng đường
               </p>
             </div>
 
-            <p className="text-[14px] sm:text-[14.5px] text-slate-700 leading-[1.7] font-medium m-0 max-w-[520px]">
-              Hệ thống quản trị định danh số chuẩn <strong className="text-[#1E1B4B]">W3C DID</strong>, xác thực không mật khẩu <strong className="text-[#1E1B4B]">WebAuthn</strong> và cây băm <strong className="text-[#1E1B4B]">Merkle Tree</strong> dành riêng cho đội ngũ Giảng viên và Quản trị viên tại Trường Đại học Giao thông Vận tải TP.HCM.
+            <p className="text-[14px] sm:text-[14.5px] text-slate-700 leading-[1.7] font-medium m-0 max-w-[530px]">
+              Giải pháp hỗ trợ Giảng viên và Nhà trường tổ chức điểm danh nhanh gọn, chính xác và minh bạch nhờ định danh chuẩn <strong className="text-[#1E1B4B]">W3C DID</strong>, xác thực sinh trắc học <strong className="text-[#1E1B4B]">Passkey</strong> và lưu vết toàn vẹn bằng <strong className="text-[#1E1B4B]">Merkle Tree</strong>.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -346,7 +347,7 @@ export default function LandingPage({ onOpenLogin }) {
                 onClick={() => onOpenLogin && onOpenLogin('FACULTY')}
                 className="group px-5 py-3 rounded-xl bg-gradient-to-r from-[#5B21B6] via-[#6D28D9] to-[#7C3AED] hover:brightness-110 text-white text-[14px] font-bold border-none shadow-md shadow-purple-600/20 cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.985] inline-flex items-center gap-2"
               >
-                <span>Khám phá hệ thống</span>
+                <span>Bắt đầu sử dụng</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </button>
 
@@ -358,29 +359,29 @@ export default function LandingPage({ onOpenLogin }) {
                 <span className="w-5 h-5 rounded-full bg-[#6D28D9] text-white flex items-center justify-center shrink-0">
                   <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
                 </span>
-                <span>Quy trình vận hành</span>
+                <span>Xem quy trình 4 bước</span>
               </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-5 pt-1.5 text-[13px] font-bold text-[#1E1B4B]">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#6D28D9]" />
-                <span>An toàn</span>
+                <span>Chính xác &amp; An toàn</span>
               </span>
               <span className="h-3.5 w-px bg-purple-200" />
               <span className="inline-flex items-center gap-1.5">
                 <Layers className="w-4 h-4 text-[#6D28D9]" />
-                <span>Minh bạch</span>
+                <span>Minh bạch dữ liệu</span>
               </span>
               <span className="h-3.5 w-px bg-purple-200" />
               <span className="inline-flex items-center gap-1.5">
                 <Zap className="w-4 h-4 text-[#6D28D9]" />
-                <span>Phi tập trung</span>
+                <span>Thao tác nhanh gọn</span>
               </span>
             </div>
           </div>
 
-          {/* Cột Phải (6 cột): Khiên 3D Cân Đối Trong Khung Desktop */}
+          {/* Cột Phải (6 cột): Khiên Bảo Mật 3D Tương Tác Nghiêng Đa Lớp Theo Chuột */}
           <div className="lg:col-span-6 flex flex-col items-center justify-center">
             <div className="lg:hidden w-full rounded-2xl overflow-hidden border border-purple-200 shadow-md mb-6">
               <img
@@ -390,174 +391,31 @@ export default function LandingPage({ onOpenLogin }) {
               />
             </div>
 
-            <div
-              className="relative w-[245px] h-[245px] sm:w-[265px] sm:h-[265px] flex items-center justify-center select-none"
-              style={{ contain: 'layout paint' }}
-            >
-              <div
-                className="pointer-events-none absolute w-[235px] h-[235px] rounded-full"
-                style={{
-                  background:
-                    'radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(237,233,254,0.72) 46%, rgba(168,85,247,0.14) 68%, transparent 80%)'
-                }}
-              />
-
-              <div
-                className="pointer-events-none absolute w-[240px] h-[240px] sm:w-[258px] sm:h-[258px] rounded-full will-change-transform"
-                style={{ animation: 'orbitSpinClockwise 30s linear infinite' }}
-              >
-                <svg className="w-full h-full" viewBox="0 0 400 400" fill="none">
-                  <circle
-                    cx="200"
-                    cy="200"
-                    r="186"
-                    stroke="url(#outerOrbitGrad)"
-                    strokeWidth="2.5"
-                    strokeDasharray="16 10 4 10"
-                  />
-                  <circle cx="200" cy="14" r="5" fill="#6D28D9" />
-                  <circle cx="386" cy="200" r="5" fill="#0EA5E9" />
-                  <circle cx="200" cy="386" r="4.5" fill="#7C3AED" />
-                  <circle cx="14" cy="200" r="5" fill="#0EA5E9" />
-                  <defs>
-                    <linearGradient id="outerOrbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.95" />
-                      <stop offset="50%" stopColor="#0EA5E9" stopOpacity="0.85" />
-                      <stop offset="100%" stopColor="#6D28D9" stopOpacity="0.35" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
-
-              <div
-                className="pointer-events-none absolute w-[186px] h-[186px] sm:w-[202px] sm:h-[202px] rounded-full will-change-transform"
-                style={{ animation: 'orbitSpinCounter 20s linear infinite' }}
-              >
-                <svg className="w-full h-full" viewBox="0 0 304 304" fill="none">
-                  <circle
-                    cx="152"
-                    cy="152"
-                    r="140"
-                    stroke="url(#innerOrbitGrad)"
-                    strokeWidth="2.4"
-                    strokeDasharray="65 35 20 35"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="152" cy="12" r="4.5" fill="#0EA5E9" />
-                  <circle cx="152" cy="292" r="4.5" fill="#7C3AED" />
-                  <defs>
-                    <linearGradient id="innerOrbitGrad" x1="100%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.95" />
-                      <stop offset="50%" stopColor="#7C3AED" stopOpacity="0.75" />
-                      <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.25" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
-
-              <div className="relative z-20 flex flex-col items-center pt-2">
-                <div
-                  onClick={() => onOpenLogin && onOpenLogin('FACULTY')}
-                  title="Bấm để mở Cổng Đăng nhập Giảng viên & Quản trị viên"
-                  className="relative cursor-pointer will-change-transform"
-                  style={{ animation: 'shieldFloatPulse 5.5s ease-in-out infinite' }}
-                >
-                  <div
-                    className="pointer-events-none absolute -inset-3 rounded-full border border-dashed border-[#38BDF8]/70 will-change-transform"
-                    style={{ animation: 'orbitSpinClockwise 16s linear infinite' }}
-                  />
-
-                  <svg className="w-32 h-36 sm:w-35 sm:h-39 overflow-visible" viewBox="0 0 200 230" fill="none">
-                    <defs>
-                      <linearGradient id="shieldOuterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#F3E8FF" />
-                        <stop offset="35%" stopColor="#A855F7" />
-                        <stop offset="75%" stopColor="#4F46E5" />
-                        <stop offset="100%" stopColor="#38BDF8" />
-                      </linearGradient>
-                      <linearGradient id="shieldInnerGrad" x1="15%" y1="10%" x2="85%" y2="95%">
-                        <stop offset="0%" stopColor="#3B2396" stopOpacity="0.97" />
-                        <stop offset="55%" stopColor="#1E1354" stopOpacity="0.98" />
-                        <stop offset="100%" stopColor="#0F1B44" stopOpacity="0.98" />
-                      </linearGradient>
-                      <linearGradient id="neonRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#38BDF8" />
-                        <stop offset="50%" stopColor="#E879F9" />
-                        <stop offset="100%" stopColor="#38BDF8" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M100 14 L176 46 V112 C176 165 142 202 100 220 C58 202 24 165 24 112 V46 L100 14 Z"
-                      fill="#4C1D95"
-                      opacity="0.32"
-                      transform="translate(6, 6)"
-                    />
-                    <path
-                      d="M100 14 L176 46 V112 C176 165 142 202 100 220 C58 202 24 165 24 112 V46 L100 14 Z"
-                      fill="url(#shieldInnerGrad)"
-                      stroke="url(#shieldOuterGrad)"
-                      strokeWidth="5"
-                    />
-                    <path
-                      d="M100 27 L163 54 V110 C163 155 135 186 100 202 C65 186 37 155 37 110 V54 L100 27 Z"
-                      fill="none"
-                      stroke="url(#neonRimGrad)"
-                      strokeWidth="2.5"
-                      opacity="0.95"
-                    />
-                    <circle cx="100" cy="94" r="21" fill="url(#shieldOuterGrad)" opacity="0.96" />
-                    <path
-                      d="M62 156 C62 133 78 122 100 122 C122 122 138 133 138 156"
-                      fill="url(#shieldOuterGrad)"
-                      opacity="0.92"
-                    />
-                    <g transform="translate(122, 134)">
-                      <path
-                        d="M28 4 L52 14 V35 C52 51 41 63 28 69 C15 63 4 51 4 35 V14 L28 4 Z"
-                        fill="#6D28D9"
-                        stroke="#F3E8FF"
-                        strokeWidth="3.2"
-                      />
-                      <path
-                        d="M18 36 L25 43 L39 27"
-                        stroke="#FFFFFF"
-                        strokeWidth="4.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </g>
-                  </svg>
-                </div>
-
-                <div className="relative -mt-2 flex flex-col items-center">
-                  <div className="w-38 h-8 rounded-full bg-gradient-to-b from-[#2E1E72] to-[#110B36] border-2 border-[#A78BFA] shadow-[0_10px_22px_rgba(91,33,182,0.32)] flex items-center justify-center">
-                    <div className="w-28 h-4 rounded-full border border-dashed border-[#38BDF8]/80" />
-                  </div>
-                </div>
-              </div>
-            </div>
+            <Interactive3DShield onClick={() => onOpenLogin && onOpenLogin('FACULTY')} />
           </div>
         </div>
       </section>
 
       {/* ==================== 3. BA TRỤ CỘT CÔNG NGHỆ & LUỒNG TỔNG QUAN ==================== */}
-      <section id="landing-section-TECH" className="scroll-mt-20 w-full bg-[#F7F5FE] py-11 lg:py-14">
+      <section id="landing-section-TECH" className="scroll-mt-20 w-full bg-[#F7F5FE] py-12 lg:py-16">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-10">
           <div className="max-w-2xl mx-auto text-center space-y-2">
             <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-purple-200 text-[#6D28D9] text-[11px] font-bold tracking-wider uppercase">
-              Nền tảng Công nghệ
+              Công nghệ cốt lõi
             </span>
             <h2 className="text-2xl sm:text-[26px] font-extrabold text-[#1E1B4B] m-0">
-              Ba trụ cột mật mã học bảo toàn danh tính &amp; điểm danh
+              Ba nền tảng bảo mật giúp việc điểm danh minh bạch và tin cậy
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 uth-stagger">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 uth-stagger items-stretch">
             {CORE_TECH_CARDS.map((card) => (
-              <AnimatedCard
+              <Tilt3DCard
                 key={card.id}
                 onClick={() => handleNavClick('SYSTEM')}
-                className="group relative bg-white rounded-2xl border border-purple-100 p-5 sm:p-6 shadow-[0_6px_22px_rgba(109,40,217,0.05)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(109,40,217,0.11)] transition-[translate,box-shadow,border-color] duration-200 cursor-pointer flex flex-col justify-between gap-4"
+                maxTilt={7}
+                glareColor="rgba(124, 58, 237, 0.14)"
+                className="group h-full bg-white rounded-2xl border border-purple-100 p-5 sm:p-6 shadow-[0_8px_24px_rgba(109,40,217,0.06)] hover:border-purple-200 hover:shadow-[0_18px_36px_rgba(109,40,217,0.12)] transition-[box-shadow,border-color] duration-200 cursor-pointer"
               >
                 <div className="space-y-3">
                   <div className="w-12 h-12 rounded-xl bg-[#F3EEFF] border border-[#E5DCFE] flex items-center justify-center shrink-0">
@@ -571,12 +429,12 @@ export default function LandingPage({ onOpenLogin }) {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 pt-3.5 border-t border-slate-100">
+                <div className="flex items-center justify-between gap-3 pt-4 mt-4 border-t border-slate-100">
                   <div className="flex flex-wrap gap-1.5">
                     {card.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-0.5 rounded-md bg-[#F5F3FF] text-[#5B21B6] text-[11.5px] font-mono font-semibold"
+                        className="px-2.5 py-0.5 rounded-md bg-[#F5F3FF] text-[#5B21B6] text-[11.5px] font-semibold"
                       >
                         {tag}
                       </span>
@@ -586,18 +444,18 @@ export default function LandingPage({ onOpenLogin }) {
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
-              </AnimatedCard>
+              </Tilt3DCard>
             ))}
           </div>
 
-          <div className="p-5 sm:p-6 rounded-2xl bg-white/90 border border-purple-100/90 shadow-[0_6px_22px_rgba(109,40,217,0.04)] space-y-5">
+          <div className="p-5 sm:p-6 rounded-2xl bg-white/95 border border-purple-100/90 shadow-[0_6px_22px_rgba(109,40,217,0.04)] space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="text-[18px] font-extrabold text-[#1E1B4B] m-0">Tổng quan hệ thống</h3>
+                <h3 className="text-[18px] font-extrabold text-[#1E1B4B] m-0">Quy trình hoạt động</h3>
                 <div className="w-11 h-1 rounded-full bg-[#6D28D9] mt-1.5" />
               </div>
               <span className="text-[13px] font-medium text-slate-500">
-                Chuỗi 4 bước điều hành &amp; đối soát dữ liệu khép kín
+                4 bước khép kín từ lúc mở lớp đến khi lưu báo cáo
               </span>
             </div>
 
@@ -636,33 +494,34 @@ export default function LandingPage({ onOpenLogin }) {
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-9">
           <div className="max-w-2xl mx-auto text-center space-y-2">
             <span className="inline-block px-3.5 py-1 rounded-full bg-[#F3EEFF] border border-[#E2D6FE] text-[#6D28D9] text-[11px] font-bold tracking-wider uppercase">
-              Phân hệ Nghiệp vụ
+              Không gian làm việc
             </span>
             <h2 className="text-2xl sm:text-[26px] font-extrabold text-[#1E1B4B] m-0">
-              Hai cổng điều hành chuyên biệt: Giảng viên &amp; Quản trị viên
+              Hai cổng làm việc tách biệt cho Giảng viên và Quản trị viên
             </h2>
             <p className="text-[14px] text-slate-600 m-0 leading-relaxed">
-              Phân quyền tách bạch Zero-Trust giữa Cổng Điều hành Giảng viên (Verifier) và Cổng Quản trị Hệ thống (Issuer).
+              Mỗi vai trò có giao diện riêng, phân quyền rõ ràng và tối ưu đúng thao tác hằng ngày.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7 items-stretch">
             {PORTAL_MODULES.map((mod) => (
-              <div
+              <Tilt3DCard
                 key={mod.step}
-                className="relative overflow-hidden rounded-2xl bg-[#FAF8FF] border border-purple-100 shadow-[0_6px_22px_rgba(109,40,217,0.04)] uth-card-lift flex flex-col justify-between"
+                maxTilt={5}
+                glareColor="rgba(99, 102, 241, 0.12)"
+                className="h-full rounded-2xl bg-[#FAF8FF] border border-purple-100 shadow-[0_8px_24px_rgba(109,40,217,0.05)] hover:shadow-[0_18px_36px_rgba(109,40,217,0.11)] transition-shadow"
               >
-                <div className={`h-1.5 w-full bg-gradient-to-r ${mod.barColor}`} />
-
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
-                  <div className="space-y-4">
+                <div>
+                  <div className={`h-1.5 w-full bg-gradient-to-r ${mod.barColor}`} />
+                  <div className="p-6 sm:p-7 pb-3 space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <div
                         className={`w-11 h-11 rounded-xl bg-gradient-to-br ${mod.iconBg} flex items-center justify-center shadow-sm`}
                       >
                         {mod.icon}
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-white border border-purple-200/80 text-xs font-mono font-semibold text-slate-600">
+                      <span className="px-3 py-1 rounded-full bg-white border border-purple-200/80 text-xs font-semibold text-slate-600">
                         {mod.badge}
                       </span>
                     </div>
@@ -686,19 +545,19 @@ export default function LandingPage({ onOpenLogin }) {
                       ))}
                     </div>
                   </div>
-
-                  <div className="pt-4 border-t border-purple-100">
-                    <button
-                      type="button"
-                      onClick={() => onOpenLogin && onOpenLogin(mod.loginRole)}
-                      className="px-4.5 py-2.5 rounded-xl bg-white hover:bg-[#6D28D9] text-[#5B21B6] hover:text-white border border-purple-200 hover:border-[#6D28D9] text-[13.5px] font-bold cursor-pointer inline-flex items-center gap-2 transition-colors shadow-2xs"
-                    >
-                      <span>{mod.ctaLabel}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
                 </div>
-              </div>
+
+                <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-4 border-t border-purple-100">
+                  <button
+                    type="button"
+                    onClick={() => onOpenLogin && onOpenLogin(mod.loginRole)}
+                    className="px-4.5 py-2.5 rounded-xl bg-white hover:bg-[#6D28D9] text-[#5B21B6] hover:text-white border border-purple-200 hover:border-[#6D28D9] text-[13.5px] font-bold cursor-pointer inline-flex items-center gap-2 transition-colors shadow-2xs"
+                  >
+                    <span>{mod.ctaLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </Tilt3DCard>
             ))}
           </div>
         </div>
@@ -712,10 +571,10 @@ export default function LandingPage({ onOpenLogin }) {
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-8">
           <div className="max-w-2xl mx-auto text-center space-y-2">
             <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-purple-200 text-[#6D28D9] text-[11px] font-bold tracking-wider uppercase">
-              Kết quả &amp; An toàn Hệ thống
+              Hiệu quả &amp; Bảo mật
             </span>
             <h2 className="text-2xl sm:text-[26px] font-extrabold text-[#1E1B4B] m-0">
-              Hiệu năng vượt trội &amp; Phòng vệ 4 lớp SOC IDS
+              Vận hành nhanh, tiết kiệm và tự động ngăn chặn gian lận
             </h2>
           </div>
 
@@ -749,7 +608,7 @@ export default function LandingPage({ onOpenLogin }) {
                 className="p-5 rounded-2xl bg-white border border-rose-200/80 shadow-2xs uth-card-lift space-y-1.5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-mono font-bold text-rose-600">{sc.code}</span>
+                  <span className="text-[10.5px] font-bold tracking-wide text-rose-600">{sc.code}</span>
                   <ShieldAlert className="w-4 h-4 text-rose-500 shrink-0" />
                 </div>
                 <h4 className="text-[14px] font-bold text-[#1E1B4B] m-0">{sc.title}</h4>
@@ -814,10 +673,10 @@ export default function LandingPage({ onOpenLogin }) {
           <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#4C1D95] via-[#6D28D9] to-[#7C3AED] text-white shadow-lg shadow-purple-500/20 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-1 text-center md:text-left">
               <h3 className="text-lg sm:text-xl font-extrabold m-0">
-                Truy cập Cổng Giảng viên &amp; Quản trị viên UTH-TrustID
+                Sẵn sàng trải nghiệm UTH-TrustID?
               </h3>
               <p className="text-[13.5px] text-purple-100 m-0">
-                Đăng nhập tài khoản cán bộ UTH để mở phiên điểm danh QR động và quản trị hạ tầng định danh số.
+                Đăng nhập bằng tài khoản cán bộ hoặc giảng viên UTH để bắt đầu quản lý lớp học và điểm danh ngay.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
@@ -873,10 +732,10 @@ export default function LandingPage({ onOpenLogin }) {
           <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3.5">
             <div>
               <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D28D9] text-[11px] font-bold">
-                QUY TRÌNH VẬN HÀNH GIẢNG VIÊN &amp; ADMIN
+                QUY TRÌNH VẬN HÀNH TẠI LỚP
               </span>
               <h3 className="text-lg font-extrabold text-[#1E1B4B] mt-1.5 mb-0">
-                4 bước kiểm soát xác thực Zero-Trust tại UTH
+                4 bước điểm danh và xác thực tự động tại UTH
               </h3>
             </div>
             <button

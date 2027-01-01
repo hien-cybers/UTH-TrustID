@@ -31,7 +31,6 @@ import {
   IdCard,
   GitBranch,
   ArrowRight,
-  Info,
   Eye,
   EyeOff,
   User,
@@ -45,6 +44,7 @@ import GoogleMapsLiveView from './GoogleMapsLiveView';
 import LandingPage from './LandingPage';
 import FacultyPortalView from './FacultyPortalView';
 import AdminPortalView from './AdminPortalView';
+import { Tilt3DCard } from './AnimatePrimitives';
 
 export default function FacultyDashboard({
   initialMode = 'FACULTY' // 'FACULTY' | 'ADMIN'
@@ -2202,9 +2202,13 @@ export default function FacultyDashboard({
     if (!showLoginPage) {
       return (
         <LandingPage
-          onOpenLogin={() => {
+          onOpenLogin={(preferredRole) => {
             setAuthError('');
-            setLoginForm({ email: '', password: '' });
+            if (preferredRole === 'ADMIN') {
+              setLoginForm({ email: 'admin@uth.edu.vn', password: '' });
+            } else {
+              setLoginForm({ email: '', password: '' });
+            }
             setShowLoginPage(true);
           }}
         />
@@ -2244,62 +2248,66 @@ export default function FacultyDashboard({
 
         {/* Nội dung Đăng nhập 2 cột vừa vặn 1 màn hình máy tính (không bị tràn dọc) */}
         <main className="relative z-20 flex-1 w-full max-w-[1180px] mx-auto px-5 sm:px-8 py-6 lg:py-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
-          {/* Cột Trái (6 cột): Giới thiệu UTH Campus & Định danh W3C DID */}
+          {/* Cột Trái (6 cột): Giới thiệu Trường UTH & Tiện ích 3D */}
           <div className="lg:col-span-6 space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EEFF] border border-[#E2D6FE] text-[#4C1D95] text-xs font-semibold">
               <ShieldCheck className="w-3.5 h-3.5 text-[#6D28D9]" />
-              <span>Cổng Xác thực Giảng viên &amp; Quản trị viên UTH</span>
+              <span>Cổng dành cho Giảng viên &amp; Quản trị viên UTH</span>
             </div>
 
             <div className="space-y-1.5">
               <h2 className="text-2xl sm:text-[28px] xl:text-[30px] font-black text-[#1E1B4B] leading-tight m-0">
-                Hệ sinh thái Định danh Số{' '}
+                Điểm danh &amp; Quản lý Học thuật{' '}
                 <span className="text-[#6D28D9]">UTH-TrustID</span>
               </h2>
               <p className="text-[13.5px] sm:text-[14px] text-slate-600 m-0 leading-relaxed">
-                Điều hành phiên điểm danh QR động, bản đồ định vị GPS Radar, chứng chỉ số W3C VC và cây băm Merkle Tree theo chuẩn bảo mật đại học.
+                Mở mã QR điểm danh nhanh trên giảng đường, theo dõi vị trí phòng học trực tiếp, cấp chứng nhận số và xuất bảng điểm chuyên cần rõ ràng.
               </p>
             </div>
 
-            {/* Khung ảnh thực tế Trường UTH vừa khít chiều cao laptop */}
-            <div className="rounded-2xl overflow-hidden border border-purple-200/80 bg-white shadow-[0_10px_28px_rgba(109,40,217,0.08)]">
+            {/* Khung ảnh Trường UTH hiệu ứng nghiêng 3D nhẹ nhàng */}
+            <Tilt3DCard
+              maxTilt={5}
+              glareColor="rgba(255, 255, 255, 0.22)"
+              className="rounded-2xl overflow-hidden border border-purple-200/80 bg-white shadow-[0_12px_30px_rgba(109,40,217,0.1)]"
+            >
               <div className="relative h-[195px] sm:h-[215px] w-full overflow-hidden">
                 <img
                   src="/uth-campus-banner.jpg"
                   alt="Trường Đại học Giao thông Vận tải TP.HCM (UTH)"
                   className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1E1B4B]/75 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1E1B4B]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-3">
                   <span className="text-xs sm:text-[13px] font-bold text-white">
                     Trường ĐH Giao thông Vận tải TP.HCM (UTH)
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-white/95 text-[#6D28D9] text-[11px] font-bold shrink-0">
-                    Faculty &amp; Admin
+                    Giảng viên &amp; Quản trị
                   </span>
                 </div>
               </div>
-            </div>
+            </Tilt3DCard>
 
-            {/* 3 Thẻ công nghệ gọn đồng đều */}
+            {/* 3 Thẻ tính năng cốt lõi dễ hiểu */}
             <div className="grid grid-cols-3 gap-3">
               <div className="p-2.5 rounded-xl bg-white border border-purple-100 shadow-2xs flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] flex items-center justify-center shrink-0">
                   <IdCard className="w-4 h-4 text-[#6D28D9]" />
                 </div>
-                <span className="text-xs font-bold text-[#1E1B4B] truncate">W3C DID</span>
+                <span className="text-xs font-bold text-[#1E1B4B] truncate">Định danh số</span>
               </div>
               <div className="p-2.5 rounded-xl bg-white border border-purple-100 shadow-2xs flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] flex items-center justify-center shrink-0">
                   <Fingerprint className="w-4 h-4 text-[#6D28D9]" />
                 </div>
-                <span className="text-xs font-bold text-[#1E1B4B] truncate">WebAuthn</span>
+                <span className="text-xs font-bold text-[#1E1B4B] truncate">Khóa Passkey</span>
               </div>
               <div className="p-2.5 rounded-xl bg-white border border-purple-100 shadow-2xs flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] flex items-center justify-center shrink-0">
                   <GitBranch className="w-4 h-4 text-[#6D28D9]" />
                 </div>
-                <span className="text-xs font-bold text-[#1E1B4B] truncate">Merkle Tree</span>
+                <span className="text-xs font-bold text-[#1E1B4B] truncate">Lưu vết Merkle</span>
               </div>
             </div>
           </div>
@@ -2321,7 +2329,7 @@ export default function FacultyDashboard({
                   Đăng nhập hệ thống
                 </h1>
                 <p className="text-[13px] text-slate-500 m-0">
-                  Sử dụng tài khoản cán bộ / giảng viên UTH
+                  Đăng nhập bằng email công vụ UTH của bạn
                 </p>
               </div>
 
@@ -2414,12 +2422,12 @@ export default function FacultyDashboard({
                     type="button"
                     onClick={() =>
                       setLoginHelperNotice(
-                        'Thông tin tài khoản UTH — Giảng viên: giangvien@uth.edu.vn | Quản trị: admin@uth.edu.vn | Mật khẩu: Admin@2026'
+                        'Tài khoản thử nghiệm — Giảng viên: giangvien@uth.edu.vn | Quản trị viên: admin@uth.edu.vn | Mật khẩu chung: Admin@2026'
                       )
                     }
                     className="text-xs font-semibold text-[#6D28D9] hover:text-[#4C1D95] hover:underline bg-transparent border-none cursor-pointer p-0"
                   >
-                    Quên mật khẩu?
+                    Tài khoản dùng thử?
                   </button>
                 </div>
 
@@ -2433,9 +2441,32 @@ export default function FacultyDashboard({
                 </button>
               </form>
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-500 text-center">
-                <Info className="w-3.5 h-3.5 text-[#6D28D9] shrink-0" />
-                <span>Vui lòng điền trực tiếp tài khoản UTH và mật khẩu để đăng nhập.</span>
+              <div className="mt-4 pt-3.5 border-t border-slate-100 space-y-2">
+                <div className="text-[11.5px] font-semibold text-slate-500 text-center">
+                  Điền nhanh tài khoản mẫu để trải nghiệm ngay:
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthError('');
+                      setLoginForm({ email: 'giangvien@uth.edu.vn', password: 'Admin@2026' });
+                    }}
+                    className="py-1.5 px-2.5 rounded-lg bg-[#F5F3FF] hover:bg-purple-100 border border-purple-200 text-[#4C1D95] text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    Giảng viên mẫu
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthError('');
+                      setLoginForm({ email: 'admin@uth.edu.vn', password: 'Admin@2026' });
+                    }}
+                    className="py-1.5 px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    Quản trị viên mẫu
+                  </button>
+                </div>
               </div>
             </div>
           </div>
