@@ -1,6 +1,8 @@
 // src/portalMain.jsx - Entry Point Độc Lập cho Cổng Thông Tin Web Giảng Viên & Quản Trị Viên (Port 5174)
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { AnimateUIProvider } from '@animate-ui/react/provider';
+import { ReducedMotionConfig } from '@animate-ui/react/utils/motion';
 import FacultyDashboard from './components/FacultyDashboard';
 import './index.css';
 
@@ -55,7 +57,11 @@ class PortalErrorBoundary extends React.Component {
 createRoot(document.getElementById('portal-root')).render(
   <React.StrictMode>
     <PortalErrorBoundary>
-      <FacultyDashboard initialMode={isRootAdminPath ? 'ADMIN' : 'FACULTY'} />
+      <AnimateUIProvider tempo={1}>
+        <ReducedMotionConfig>
+          <FacultyDashboard initialMode={isRootAdminPath ? 'ADMIN' : 'FACULTY'} />
+        </ReducedMotionConfig>
+      </AnimateUIProvider>
     </PortalErrorBoundary>
   </React.StrictMode>
 );

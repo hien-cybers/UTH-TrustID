@@ -1,5 +1,11 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import {
+  SlidingIndicator,
+  AnimatedCard,
+  AnimatedModal,
+  AnimatedNumber
+} from './AnimatePrimitives';
+import {
   ShieldCheck,
   ArrowRight,
   ArrowUp,
@@ -253,12 +259,13 @@ export default function LandingPage({ onOpenLogin }) {
                     isActive ? 'text-[#6D28D9]' : 'text-slate-600 hover:text-[#6D28D9]'
                   }`}
                 >
-                  <span>{item.label}</span>
-                  <span
-                    className={`absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#6D28D9] transition-transform duration-200 origin-center ${
-                      isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
-                    }`}
-                  />
+                  <span className="relative z-10">{item.label}</span>
+                  {isActive && (
+                    <SlidingIndicator
+                      layoutId="landing-nav-underline"
+                      className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#6D28D9]"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -547,13 +554,13 @@ export default function LandingPage({ onOpenLogin }) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 uth-stagger">
             {CORE_TECH_CARDS.map((card) => (
-              <div
+              <AnimatedCard
                 key={card.id}
                 onClick={() => handleNavClick('SYSTEM')}
-                className="group relative bg-white rounded-2xl border border-purple-100 p-5 sm:p-6 shadow-[0_6px_22px_rgba(109,40,217,0.05)] uth-card-lift cursor-pointer flex flex-col justify-between gap-4"
+                className="group relative bg-white rounded-2xl border border-purple-100 p-5 sm:p-6 shadow-[0_6px_22px_rgba(109,40,217,0.05)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(109,40,217,0.11)] transition-[translate,box-shadow,border-color] duration-200 cursor-pointer flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
-                  <div className="w-12 h-12 rounded-xl bg-[#F3EEFF] border border-[#E5DCFE] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-xl bg-[#F3EEFF] border border-[#E5DCFE] flex items-center justify-center shrink-0">
                     {card.icon}
                   </div>
                   <div className="space-y-1.5">
@@ -579,7 +586,7 @@ export default function LandingPage({ onOpenLogin }) {
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
-              </div>
+              </AnimatedCard>
             ))}
           </div>
 
@@ -719,7 +726,15 @@ export default function LandingPage({ onOpenLogin }) {
                 className="p-5 rounded-2xl bg-white border border-purple-100 shadow-[0_6px_20px_rgba(109,40,217,0.04)] uth-card-lift text-center space-y-1"
               >
                 <div className="text-2xl sm:text-[28px] font-black text-[#6D28D9] tabular-nums">
-                  {m.value}
+                  {idx === 0 ? (
+                    <AnimatedNumber value={96.4} from={80} decimals={1} suffix="%" />
+                  ) : idx === 2 ? (
+                    <AnimatedNumber value={100} from={80} suffix="%" />
+                  ) : idx === 3 ? (
+                    <AnimatedNumber value={12548} from={12000} suffix="+" />
+                  ) : (
+                    m.value
+                  )}
                 </div>
                 <div className="text-[14px] font-bold text-[#1E1B4B]">{m.label}</div>
                 <div className="text-xs text-slate-500">{m.sub}</div>
@@ -848,86 +863,83 @@ export default function LandingPage({ onOpenLogin }) {
         </div>
       </footer>
 
-      {/* ==================== MODAL XEM QUY TRÌNH VẬN HÀNH ==================== */}
-      {showIntroModal && (
-        <div
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setShowIntroModal(false);
-          }}
-          className="uth-modal-backdrop fixed inset-0 z-50 bg-slate-900/55 flex items-center justify-center p-4"
-        >
-          <div className="uth-modal-panel w-full max-w-xl rounded-2xl bg-white border border-purple-100 p-6 shadow-2xl space-y-5">
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3.5">
-              <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D28D9] text-[11px] font-bold">
-                  QUY TRÌNH VẬN HÀNH GIẢNG VIÊN &amp; ADMIN
-                </span>
-                <h3 className="text-lg font-extrabold text-[#1E1B4B] mt-1.5 mb-0">
-                  4 bước kiểm soát xác thực Zero-Trust tại UTH
-                </h3>
+      {/* ==================== MODAL XEM QUY TRÌNH VẬN HÀNH (ANIMATE UI SPRING DIALOG + DISMISS EXIT) ==================== */}
+      <AnimatedModal
+        open={showIntroModal}
+        onClose={() => setShowIntroModal(false)}
+        maxWidthClass="max-w-xl"
+      >
+        <div className="w-full rounded-2xl bg-white border border-purple-100 p-6 shadow-2xl space-y-5">
+          <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3.5">
+            <div>
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#F3EEFF] text-[#6D28D9] text-[11px] font-bold">
+                QUY TRÌNH VẬN HÀNH GIẢNG VIÊN &amp; ADMIN
+              </span>
+              <h3 className="text-lg font-extrabold text-[#1E1B4B] mt-1.5 mb-0">
+                4 bước kiểm soát xác thực Zero-Trust tại UTH
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowIntroModal(false)}
+              className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border-none cursor-pointer"
+            >
+              <X className="w-4.5 h-4.5" />
+            </button>
+          </div>
+
+          <div className="rounded-xl overflow-hidden border border-purple-100 relative">
+            <img
+              src="/uth-campus-banner.jpg"
+              alt="UTH Campus"
+              className="w-full h-36 object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1E1B4B]/80 via-transparent to-transparent flex items-end p-3.5">
+              <div className="text-white text-xs font-semibold">
+                Cổng Điều hành Giảng viên &amp; Quản trị viên — ĐH Giao thông Vận tải TP.HCM
               </div>
-              <button
-                type="button"
-                onClick={() => setShowIntroModal(false)}
-                className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 border-none cursor-pointer"
-              >
-                <X className="w-4.5 h-4.5" />
-              </button>
-            </div>
-
-            <div className="rounded-xl overflow-hidden border border-purple-100 relative">
-              <img
-                src="/uth-campus-banner.jpg"
-                alt="UTH Campus"
-                className="w-full h-36 object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1E1B4B]/80 via-transparent to-transparent flex items-end p-3.5">
-                <div className="text-white text-xs font-semibold">
-                  Cổng Điều hành Giảng viên &amp; Quản trị viên — ĐH Giao thông Vận tải TP.HCM
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {OVERVIEW_STEPS.map((st, idx) => (
-                <div
-                  key={st.id}
-                  className="p-3 rounded-xl bg-[#FAF8FF] border border-purple-100 flex items-center gap-3"
-                >
-                  <div className="w-8 h-8 rounded-full bg-[#6D28D9] text-white font-bold text-xs flex items-center justify-center shrink-0">
-                    {idx + 1}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[13px] font-bold text-[#1E1B4B] truncate">{st.title}</div>
-                    <div className="text-[11.5px] text-slate-500 truncate">{st.sub}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
-              <button
-                type="button"
-                onClick={() => setShowIntroModal(false)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[13px] font-semibold border-none cursor-pointer"
-              >
-                Đóng
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowIntroModal(false);
-                  if (onOpenLogin) onOpenLogin('FACULTY');
-                }}
-                className="px-4.5 py-2 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#7C3AED] text-white text-[13px] font-bold border-none cursor-pointer inline-flex items-center gap-1.5 shadow-sm"
-              >
-                <span>Mở cổng hệ thống</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
             </div>
           </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {OVERVIEW_STEPS.map((st, idx) => (
+              <div
+                key={st.id}
+                className="p-3 rounded-xl bg-[#FAF8FF] border border-purple-100 flex items-center gap-3"
+              >
+                <div className="w-8 h-8 rounded-full bg-[#6D28D9] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                  {idx + 1}
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[13px] font-bold text-[#1E1B4B] truncate">{st.title}</div>
+                  <div className="text-[11.5px] text-slate-500 truncate">{st.sub}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+            <button
+              type="button"
+              onClick={() => setShowIntroModal(false)}
+              className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[13px] font-semibold border-none cursor-pointer"
+            >
+              Đóng
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setShowIntroModal(false);
+                if (onOpenLogin) onOpenLogin('FACULTY');
+              }}
+              className="px-4.5 py-2 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#7C3AED] text-white text-[13px] font-bold border-none cursor-pointer inline-flex items-center gap-1.5 shadow-sm"
+            >
+              <span>Mở cổng hệ thống</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
-      )}
+      </AnimatedModal>
     </div>
   );
 }

@@ -29,6 +29,13 @@ import {
   ChevronRight,
   X
 } from 'lucide-react';
+import {
+  SlidingIndicator,
+  AnimatedCard,
+  AnimatedToast,
+  AnimatedModal,
+  AnimatedNumber
+} from './AnimatePrimitives';
 
 const OVERVIEW_7D_SERIES = [
   { day: 'T2', users: 7200, did: 5800, vc: 3600 },
@@ -543,16 +550,24 @@ export default function AdminPortalView({
                   type="button"
                   title={item.label}
                   onClick={() => setActiveMenu(item.id)}
-                  className={`uth-nav-item ${isActive ? 'is-active' : ''} px-3 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none flex items-center ${
+                  className={`relative uth-nav-item ${isActive ? 'is-active' : ''} px-3 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none flex items-center ${
                     sidebarCollapsed ? 'lg:justify-center' : ''
                   } gap-2.5 whitespace-nowrap text-left shrink-0 ${
                     isActive
-                      ? 'bg-[#2563EB] text-white font-semibold shadow-[0_4px_14px_rgba(37,99,235,0.4)]'
+                      ? 'text-white font-semibold'
                       : 'bg-transparent text-slate-200/90 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  {item.icon}
-                  {!sidebarCollapsed && <span>{item.label}</span>}
+                  {isActive && (
+                    <SlidingIndicator
+                      layoutId="admin-sidebar-active"
+                      className="absolute inset-0 rounded-xl bg-[#2563EB] shadow-[0_4px_14px_rgba(37,99,235,0.4)]"
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-2.5">
+                    {item.icon}
+                    {!sidebarCollapsed && <span>{item.label}</span>}
+                  </span>
                 </button>
               );
             })}
@@ -655,21 +670,14 @@ export default function AdminPortalView({
 
         {/* VÙNG NỘI DUNG CHÍNH VỪA KHUNG DESKTOP */}
         <main className="flex-1 min-w-0 w-full max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-6 py-4 lg:py-5 flex flex-col gap-4">
-          {(toastMsg || adminStatusMsg) && (
-            <div className="px-3.5 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-[13px] font-medium flex items-center justify-between gap-3 uth-toast-enter shadow-2xs">
-              <span>{toastMsg || adminStatusMsg}</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setToastMsg('');
-                  if (setAdminStatusMsg) setAdminStatusMsg('');
-                }}
-                className="text-blue-500 hover:text-blue-800 bg-transparent border-none cursor-pointer p-1"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          )}
+          <AnimatedToast
+            visible={Boolean(toastMsg || adminStatusMsg)}
+            message={toastMsg || adminStatusMsg}
+            onClose={() => {
+              setToastMsg('');
+              if (setAdminStatusMsg) setAdminStatusMsg('');
+            }}
+          />
 
           {/* =========================================================================
               MÀN HÌNH 1: BẢNG ĐIỀU KHIỂN QUẢN TRỊ HỆ THỐNG (VỪA KHUNG DESKTOP)
@@ -694,7 +702,7 @@ export default function AdminPortalView({
 
               {/* 4 Thẻ KPI Pastel (Luôn dàn 4 cột trên màn hình máy tính >= 1024px) */}
               <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 xl:gap-4 uth-stagger">
-                <div
+                <AnimatedCard
                   onClick={() => setActiveMenu('USERS')}
                   className="p-4 rounded-2xl bg-white border border-slate-200/80 uth-card-lift flex items-center gap-3.5 cursor-pointer"
                 >
@@ -703,16 +711,19 @@ export default function AdminPortalView({
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-slate-500">Tổng người dùng</div>
-                    <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
-                      {(12548 + Math.max(0, usersList.length - INITIAL_USERS.length)).toLocaleString('vi-VN')}
+                    <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                      <AnimatedNumber
+                        value={12548 + Math.max(0, usersList.length - INITIAL_USERS.length)}
+                        from={12100}
+                      />
                     </div>
                     <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
                       ↑ 6,2% • {directoryCount} ví lớp
                     </div>
                   </div>
-                </div>
+                </AnimatedCard>
 
-                <div
+                <AnimatedCard
                   onClick={() => setActiveMenu('DID')}
                   className="p-4 rounded-2xl bg-white border border-slate-200/80 uth-card-lift flex items-center gap-3.5 cursor-pointer"
                 >
@@ -721,16 +732,19 @@ export default function AdminPortalView({
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-slate-500">DID đã cấp</div>
-                    <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
-                      {(12548 + Math.max(0, usersList.length - INITIAL_USERS.length)).toLocaleString('vi-VN')}
+                    <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                      <AnimatedNumber
+                        value={12548 + Math.max(0, usersList.length - INITIAL_USERS.length)}
+                        from={12100}
+                      />
                     </div>
                     <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
                       ↑ 5,1% • W3C DID
                     </div>
                   </div>
-                </div>
+                </AnimatedCard>
 
-                <div
+                <AnimatedCard
                   onClick={() => setActiveMenu('VC')}
                   className="p-4 rounded-2xl bg-white border border-slate-200/80 uth-card-lift flex items-center gap-3.5 cursor-pointer"
                 >
@@ -739,16 +753,19 @@ export default function AdminPortalView({
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-slate-500">Chứng chỉ số (VC)</div>
-                    <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
-                      {(26937 + Math.max(0, vcList.length - INITIAL_VC_LIST.length)).toLocaleString('vi-VN')}
+                    <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                      <AnimatedNumber
+                        value={26937 + Math.max(0, vcList.length - INITIAL_VC_LIST.length)}
+                        from={26200}
+                      />
                     </div>
                     <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
                       ↑ 8,7% • EIP-191
                     </div>
                   </div>
-                </div>
+                </AnimatedCard>
 
-                <div
+                <AnimatedCard
                   onClick={() => setActiveMenu('BLOCKCHAIN')}
                   className="p-4 rounded-2xl bg-white border border-slate-200/80 uth-card-lift flex items-center gap-3.5 cursor-pointer"
                 >
@@ -757,14 +774,17 @@ export default function AdminPortalView({
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-slate-500">Giao dịch Blockchain</div>
-                    <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
-                      {(184731 + Math.max(0, merkleBatches.length - INITIAL_MERKLE_BATCHES.length)).toLocaleString('vi-VN')}
+                    <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                      <AnimatedNumber
+                        value={184731 + Math.max(0, merkleBatches.length - INITIAL_MERKLE_BATCHES.length)}
+                        from={182000}
+                      />
                     </div>
                     <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
                       ↑ 12,3% • On-Chain
                     </div>
                   </div>
-                </div>
+                </AnimatedCard>
               </section>
 
               {/* Hàng giữa: Tổng quan hệ thống (7 cột) + Trạng thái dịch vụ (5 cột) */}
@@ -1389,9 +1409,12 @@ export default function AdminPortalView({
                             : 'text-slate-500 hover:text-slate-800'
                         }`}
                       >
-                        <span>{tab.label}</span>
+                        <span className="relative z-10">{tab.label}</span>
                         {vcSubTab === tab.id && (
-                          <span className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]" />
+                          <SlidingIndicator
+                            layoutId="admin-vc-tab"
+                            className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]"
+                          />
                         )}
                       </button>
                     ))}
@@ -1578,9 +1601,12 @@ export default function AdminPortalView({
                             : 'text-slate-500 hover:text-slate-800'
                         }`}
                       >
-                        <span>{tab.label}</span>
+                        <span className="relative z-10">{tab.label}</span>
                         {webAuthnSubTab === tab.id && (
-                          <span className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]" />
+                          <SlidingIndicator
+                            layoutId="admin-webauthn-tab"
+                            className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]"
+                          />
                         )}
                       </button>
                     ))}
@@ -1928,9 +1954,12 @@ export default function AdminPortalView({
                           : 'text-slate-500 hover:text-slate-800'
                       }`}
                     >
-                      <span>{tab.label}</span>
+                      <span className="relative z-10">{tab.label}</span>
                       {blockchainSubTab === tab.id && (
-                        <span className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]" />
+                        <SlidingIndicator
+                          layoutId="admin-blockchain-tab"
+                          className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]"
+                        />
                       )}
                     </button>
                   ))}
@@ -2130,9 +2159,12 @@ export default function AdminPortalView({
                           : 'text-slate-500 hover:text-slate-800'
                       }`}
                     >
-                      <span>{tab.label}</span>
+                      <span className="relative z-10">{tab.label}</span>
                       {auditSubTab === tab.id && (
-                        <span className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]" />
+                        <SlidingIndicator
+                          layoutId="admin-audit-tab"
+                          className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]"
+                        />
                       )}
                     </button>
                   ))}
@@ -2347,9 +2379,12 @@ export default function AdminPortalView({
                             : 'text-slate-500 hover:text-slate-800'
                         }`}
                       >
-                        <span>{tab.label}</span>
+                        <span className="relative z-10">{tab.label}</span>
                         {reportSubTab === tab.id && (
-                          <span className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]" />
+                          <SlidingIndicator
+                            layoutId="admin-report-tab"
+                            className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]"
+                          />
                         )}
                       </button>
                     ))}
@@ -2545,20 +2580,18 @@ export default function AdminPortalView({
       </div>
 
       {/* ==================== MODAL THÊM NGƯỜI DÙNG / CẤP DID MỚI ==================== */}
-      {(showAddUserModal || showAddDidModal) && (
-        <div
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setShowAddUserModal(false);
-              setShowAddDidModal(false);
-            }
-          }}
-          className="uth-modal-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+      <AnimatedModal
+        open={showAddUserModal || showAddDidModal}
+        onClose={() => {
+          setShowAddUserModal(false);
+          setShowAddDidModal(false);
+        }}
+        maxWidthClass="max-w-md"
+      >
+        <form
+          onSubmit={handleCreateUser}
+          className="w-full rounded-2xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4"
         >
-          <form
-            onSubmit={handleCreateUser}
-            className="uth-modal-panel w-full max-w-md rounded-2xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4"
-          >
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-[#0F294E] m-0">
                 {showAddDidModal ? 'Cấp định danh số (DID) mới' : 'Thêm người dùng mới'}
@@ -2629,8 +2662,7 @@ export default function AdminPortalView({
               </button>
             </div>
           </form>
-        </div>
-      )}
+      </AnimatedModal>
     </div>
   );
 }

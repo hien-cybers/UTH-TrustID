@@ -40,6 +40,13 @@ import {
 } from 'lucide-react';
 import GoogleMapsLiveView from './GoogleMapsLiveView';
 import { exportAttendanceToExcel } from '../utils/exportAttendanceReport';
+import {
+  SlidingIndicator,
+  AnimatedCard,
+  AnimatedToast,
+  AnimatedModal,
+  AnimatedNumber
+} from './AnimatePrimitives';
 
 const DEFAULT_DEMO_COURSES = [
   {
@@ -723,16 +730,24 @@ export default function FacultyPortalView({
                       setSidebarTab(item.id);
                     }
                   }}
-                  className={`uth-nav-item ${isActive ? 'is-active' : ''} px-3 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none flex items-center ${
+                  className={`relative uth-nav-item ${isActive ? 'is-active' : ''} px-3 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none flex items-center ${
                     sidebarCollapsed ? 'lg:justify-center' : ''
                   } gap-2.5 whitespace-nowrap text-left shrink-0 ${
                     isActive
-                      ? 'bg-[#2563EB] text-white font-semibold shadow-[0_4px_14px_rgba(37,99,235,0.4)]'
+                      ? 'text-white font-semibold'
                       : 'bg-transparent text-slate-200/90 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  {item.icon}
-                  {!sidebarCollapsed && <span>{item.label}</span>}
+                  {isActive && (
+                    <SlidingIndicator
+                      layoutId="faculty-sidebar-active"
+                      className="absolute inset-0 rounded-xl bg-[#2563EB] shadow-[0_4px_14px_rgba(37,99,235,0.4)]"
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-2.5">
+                    {item.icon}
+                    {!sidebarCollapsed && <span>{item.label}</span>}
+                  </span>
                 </button>
               );
             })}
@@ -847,22 +862,15 @@ export default function FacultyPortalView({
 
         {/* NỘI DUNG CHÍNH VỪA KHUNG DESKTOP */}
         <main className="flex-1 min-w-0 w-full max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-6 py-4 lg:py-5 flex flex-col gap-4">
-          {/* Thông báo Toast */}
-          {(portalToast || statusBannerMsg) && (
-            <div className="px-3.5 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-[13px] font-medium flex items-center justify-between gap-3 uth-toast-enter shadow-2xs">
-              <span>{portalToast || statusBannerMsg}</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setPortalToast('');
-                  if (setStatusBannerMsg) setStatusBannerMsg('');
-                }}
-                className="text-blue-500 hover:text-blue-800 bg-transparent border-none cursor-pointer p-1"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          )}
+          {/* Thông báo Toast (Animate UI spring enter + dismiss exit) */}
+          <AnimatedToast
+            visible={Boolean(portalToast || statusBannerMsg)}
+            message={portalToast || statusBannerMsg}
+            onClose={() => {
+              setPortalToast('');
+              if (setStatusBannerMsg) setStatusBannerMsg('');
+            }}
+          />
 
           {/* =========================================================================
               MÀN HÌNH 1: TRANG CHỦ (GỌN TRỌN TRONG 1 MÀN HÌNH MÁY TÍNH)
@@ -897,7 +905,7 @@ export default function FacultyPortalView({
 
               {/* 4 Thẻ KPI Pastel (Luôn dàn 4 cột trên màn hình máy tính >= 1024px) */}
               <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 xl:gap-4 uth-stagger">
-                <div
+                <AnimatedCard
                   onClick={() => setSidebarTab('CLASSES')}
                   className="p-4 rounded-2xl bg-[#F0F7FF] border border-blue-200/70 uth-card-lift flex items-center gap-3.5 cursor-pointer"
                 >
@@ -908,13 +916,13 @@ export default function FacultyPortalView({
                     <div className="text-xs font-semibold text-slate-600">
                       Tổng số lớp học
                     </div>
-                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
-                      {totalCoursesCount}
+                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                      <AnimatedNumber value={totalCoursesCount} from={0} />
                     </div>
                   </div>
-                </div>
+                </AnimatedCard>
 
-                <div
+                <AnimatedCard
                   onClick={() => setSidebarTab('STUDENTS')}
                   className="p-4 rounded-2xl bg-[#ECFDF5] border border-emerald-200/70 uth-card-lift flex items-center gap-3.5 cursor-pointer"
                 >
@@ -925,13 +933,13 @@ export default function FacultyPortalView({
                     <div className="text-xs font-semibold text-slate-600">
                       Tổng số sinh viên
                     </div>
-                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
-                      {totalStudentsCount}
+                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                      <AnimatedNumber value={totalStudentsCount} from={Math.max(0, totalStudentsCount - 60)} />
                     </div>
                   </div>
-                </div>
+                </AnimatedCard>
 
-                <div
+                <AnimatedCard
                   onClick={() =>
                     setSidebarTab(isCreated ? 'LIVE_SESSION' : 'CREATE_SESSION')
                   }
@@ -944,13 +952,13 @@ export default function FacultyPortalView({
                     <div className="text-xs font-semibold text-slate-600">
                       Phiên điểm danh (7 ngày)
                     </div>
-                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
-                      {totalSessions7Days}
+                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                      <AnimatedNumber value={totalSessions7Days} from={0} />
                     </div>
                   </div>
-                </div>
+                </AnimatedCard>
 
-                <div
+                <AnimatedCard
                   onClick={() => setSidebarTab('REPORTS')}
                   className="p-4 rounded-2xl bg-[#F5F3FF] border border-violet-200/75 uth-card-lift flex items-center gap-3.5 cursor-pointer"
                 >
@@ -961,11 +969,11 @@ export default function FacultyPortalView({
                     <div className="text-xs font-semibold text-slate-600">
                       Tỷ lệ điểm danh trung bình
                     </div>
-                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
-                      96,1%
+                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                      <AnimatedNumber value={96.1} from={80} decimals={1} suffix="%" />
                     </div>
                   </div>
-                </div>
+                </AnimatedCard>
               </section>
 
               {/* Hàng Dưới 3 Khối (Luôn chia 5:4:3 trên màn hình máy tính >= 1024px) */}
@@ -2475,9 +2483,12 @@ export default function FacultyPortalView({
                             : 'text-slate-500 hover:text-slate-800'
                         }`}
                       >
-                        <span>{tab.label}</span>
+                        <span className="relative z-10">{tab.label}</span>
                         {vcSubTab === tab.id && (
-                          <span className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]" />
+                          <SlidingIndicator
+                            layoutId="faculty-vc-tab"
+                            className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]"
+                          />
                         )}
                       </button>
                     ))}
@@ -2606,9 +2617,12 @@ export default function FacultyPortalView({
                             : 'text-slate-500 hover:text-slate-800'
                         }`}
                       >
-                        <span>{tab.label}</span>
+                        <span className="relative z-10">{tab.label}</span>
                         {reportSubTab === tab.id && (
-                          <span className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]" />
+                          <SlidingIndicator
+                            layoutId="faculty-report-tab"
+                            className="absolute bottom-0 inset-x-0 h-[2.5px] rounded-full bg-[#2563EB]"
+                          />
                         )}
                       </button>
                     ))}
@@ -2867,80 +2881,75 @@ export default function FacultyPortalView({
       </div>
 
       {/* ==================== MODAL XEM CHI TIẾT SINH VIÊN ==================== */}
-      {selectedStudentDetail && (
-        <div
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedStudentDetail(null);
-          }}
-          className="uth-modal-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
-        >
-          <div className="uth-modal-panel w-full max-w-md rounded-2xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4">
-            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-              <div>
-                <h3 className="text-lg font-bold text-[#0F294E] m-0">
-                  {selectedStudentDetail.name}
-                </h3>
-                <p className="text-xs font-mono text-slate-500 m-0 mt-0.5">
-                  MSSV: {selectedStudentDetail.studentId} • {selectedStudentDetail.major}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedStudentDetail(null)}
-                className="text-slate-400 hover:text-slate-700 bg-transparent border-none cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
+      <AnimatedModal
+        open={Boolean(selectedStudentDetail)}
+        onClose={() => setSelectedStudentDetail(null)}
+        maxWidthClass="max-w-md"
+      >
+        <div className="w-full rounded-2xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h3 className="text-lg font-bold text-[#0F294E] m-0">
+                {selectedStudentDetail?.name}
+              </h3>
+              <p className="text-xs font-mono text-slate-500 m-0 mt-0.5">
+                MSSV: {selectedStudentDetail?.studentId} • {selectedStudentDetail?.major}
+              </p>
             </div>
+            <button
+              type="button"
+              onClick={() => setSelectedStudentDetail(null)}
+              className="text-slate-400 hover:text-slate-700 bg-transparent border-none cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
 
-            <div className="space-y-2.5 text-sm">
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex justify-between">
-                <span className="text-slate-500">Email học vụ:</span>
-                <strong className="text-slate-800">{selectedStudentDetail.email}</strong>
-              </div>
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex justify-between">
-                <span className="text-slate-500">Định danh W3C DID:</span>
-                <strong className="text-[#2563EB] font-mono">
-                  {selectedStudentDetail.did || 'Chưa cấp'}
-                </strong>
-              </div>
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex justify-between">
-                <span className="text-slate-500">Chứng chỉ số (VC):</span>
-                <strong className="text-emerald-700">{selectedStudentDetail.vcType}</strong>
-              </div>
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex justify-between">
-                <span className="text-slate-500">Tỷ lệ chuyên cần:</span>
-                <strong className="text-[#0F294E] tabular-nums">
-                  {selectedStudentDetail.attendanceRate}%
-                </strong>
-              </div>
+          <div className="space-y-2.5 text-sm">
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex justify-between">
+              <span className="text-slate-500">Email học vụ:</span>
+              <strong className="text-slate-800">{selectedStudentDetail?.email}</strong>
             </div>
-
-            <div className="flex justify-end pt-2">
-              <button
-                type="button"
-                onClick={() => setSelectedStudentDetail(null)}
-                className="px-5 py-2 rounded-xl bg-[#2563EB] text-white text-sm font-semibold border-none cursor-pointer"
-              >
-                Đóng
-              </button>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex justify-between">
+              <span className="text-slate-500">Định danh W3C DID:</span>
+              <strong className="text-[#2563EB] font-mono">
+                {selectedStudentDetail?.did || 'Chưa cấp'}
+              </strong>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex justify-between">
+              <span className="text-slate-500">Chứng chỉ số (VC):</span>
+              <strong className="text-emerald-700">{selectedStudentDetail?.vcType}</strong>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex justify-between">
+              <span className="text-slate-500">Tỷ lệ chuyên cần:</span>
+              <strong className="text-[#0F294E] tabular-nums">
+                {selectedStudentDetail?.attendanceRate}%
+              </strong>
             </div>
           </div>
+
+          <div className="flex justify-end pt-2">
+            <button
+              type="button"
+              onClick={() => setSelectedStudentDetail(null)}
+              className="px-5 py-2 rounded-xl bg-[#2563EB] text-white text-sm font-semibold border-none cursor-pointer"
+            >
+              Đóng
+            </button>
+          </div>
         </div>
-      )}
+      </AnimatedModal>
 
       {/* ==================== MODAL THÊM SINH VIÊN VÀO LỚP ==================== */}
-      {showAddStudentModal && (
-        <div
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setShowAddStudentModal(false);
-          }}
-          className="uth-modal-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+      <AnimatedModal
+        open={showAddStudentModal}
+        onClose={() => setShowAddStudentModal(false)}
+        maxWidthClass="max-w-md"
+      >
+        <form
+          onSubmit={handleAddStudent}
+          className="w-full rounded-2xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4"
         >
-          <form
-            onSubmit={handleAddStudent}
-            className="uth-modal-panel w-full max-w-md rounded-2xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4"
-          >
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-[#0F294E] m-0">
                 Thêm sinh viên vào lớp {activeCourseObj.courseCode}
@@ -3006,21 +3015,18 @@ export default function FacultyPortalView({
               </button>
             </div>
           </form>
-        </div>
-      )}
+      </AnimatedModal>
 
       {/* ==================== MODAL CẤP / CẬP NHẬT DID ==================== */}
-      {showIssueDidModal && (
-        <div
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setShowIssueDidModal(false);
-          }}
-          className="uth-modal-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+      <AnimatedModal
+        open={showIssueDidModal}
+        onClose={() => setShowIssueDidModal(false)}
+        maxWidthClass="max-w-md"
+      >
+        <form
+          onSubmit={handleIssueOrUpdateDid}
+          className="w-full rounded-2xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4"
         >
-          <form
-            onSubmit={handleIssueOrUpdateDid}
-            className="uth-modal-panel w-full max-w-md rounded-2xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4"
-          >
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-[#0F294E] m-0">
                 Cấp / Cập nhật Định danh số (W3C DID)
@@ -3077,21 +3083,18 @@ export default function FacultyPortalView({
               </button>
             </div>
           </form>
-        </div>
-      )}
+      </AnimatedModal>
 
       {/* ==================== MODAL CẤP CHỨNG CHỈ SỐ VC ==================== */}
-      {showIssueVcModal && (
-        <div
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setShowIssueVcModal(false);
-          }}
-          className="uth-modal-backdrop fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+      <AnimatedModal
+        open={showIssueVcModal}
+        onClose={() => setShowIssueVcModal(false)}
+        maxWidthClass="max-w-md"
+      >
+        <form
+          onSubmit={handleIssueVc}
+          className="w-full rounded-2xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4"
         >
-          <form
-            onSubmit={handleIssueVc}
-            className="uth-modal-panel w-full max-w-md rounded-2xl bg-white border border-slate-200 p-6 shadow-2xl space-y-4"
-          >
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-[#0F294E] m-0">
                 Cấp Chứng chỉ số (Verifiable Credential)
@@ -3157,8 +3160,7 @@ export default function FacultyPortalView({
               </button>
             </div>
           </form>
-        </div>
-      )}
+      </AnimatedModal>
     </div>
   );
 }
