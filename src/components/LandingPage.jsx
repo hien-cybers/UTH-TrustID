@@ -8,7 +8,6 @@ import {
   Hero3DShowcase
 } from './AnimatePrimitives';
 import {
-  ShieldCheck,
   ArrowRight,
   ArrowUp,
   Play,
