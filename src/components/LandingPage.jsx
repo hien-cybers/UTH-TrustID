@@ -272,23 +272,20 @@ export default function LandingPage({ onOpenLogin }) {
         </div>
       </header>
 
-      {/* ==================== 2. HERO BANNER PASTEL AURORA + SÂN KHẤU KÍNH 3D ==================== */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FCFBF7] via-[#F3F7FF] to-[#F3EEFF] border-b border-slate-200/70">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full opacity-60"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(254, 243, 199, 0.55) 0%, transparent 70%)'
-          }}
+      {/* ==================== 2. HERO BANNER ẢNH TRƯỜNG UTH TOÀN KHUNG + SÂN KHẤU KÍNH 3D ==================== */}
+      <section className="relative overflow-hidden bg-[#F4F7FA] border-b border-slate-200/70">
+        <img
+          src="/uth-campus-banner.jpg"
+          alt="Trường Đại học Giao thông Vận tải TP.HCM (UTH)"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-[center_40%]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 right-0 w-[560px] h-[560px] rounded-full opacity-65"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(37, 99, 235, 0.08) 45%, transparent 72%)'
-          }}
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-[#F4F7FA]/85 to-white/45"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white via-white/70 to-transparent"
         />
 
         <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12 uth-page-enter">

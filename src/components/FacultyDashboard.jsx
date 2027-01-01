@@ -2217,6 +2217,16 @@ export default function FacultyDashboard({
 
     return (
       <div className="min-h-screen w-full flex flex-col justify-between relative overflow-x-clip font-sans text-[#0F172A] bg-[#F4F7FA] antialiased">
+        <img
+          src="/uth-campus-banner.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 w-full h-full object-cover object-[center_40%] opacity-[0.14]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 bg-[#F4F7FA]/85"
+        />
         {/* Thanh Header Đăng nhập gọn chuẩn Desktop (64px) */}
         <header className="relative z-30 w-full bg-white/95 backdrop-blur-xs border-b border-slate-200/90 shrink-0 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
