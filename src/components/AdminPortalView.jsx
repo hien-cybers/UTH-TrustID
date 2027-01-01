@@ -612,6 +612,10 @@ export default function AdminPortalView({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F1F5F9] border border-[#CBD5E1] text-[#1E3A5F] text-[11.5px] font-semibold whitespace-nowrap">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#B45309]" />
+              <span>HK1 • 2026–2027</span>
+            </span>
             <button
               type="button"
               onClick={() => setActiveMenu('AUDIT')}

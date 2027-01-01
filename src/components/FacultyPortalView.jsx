@@ -795,6 +795,10 @@ export default function FacultyPortalView({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F1F5F9] border border-[#CBD5E1] text-[#1E3A5F] text-[11.5px] font-semibold whitespace-nowrap">
+              <GraduationCap className="w-3.5 h-3.5 text-[#B45309]" />
+              <span>HK1 • 2026–2027</span>
+            </span>
             {isCreated && (
               <button
                 type="button"
@@ -876,11 +880,11 @@ export default function FacultyPortalView({
               {/* Hero Banner Sáng 2 cột cân xứng kèm ảnh trường 3D chuẩn tỷ lệ 16:9 */}
               <section className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5">
                 <div className="space-y-2.5 max-w-lg text-center md:text-left">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#2563EB] text-[11px] font-semibold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
-                    <span>Cổng Giảng viên • Học kỳ 1</span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-[#B45309] text-[11px] font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B45309]" />
+                    <span>Cổng Giảng viên • HK1 2026–2027</span>
                   </span>
-                  <h1 className="text-xl sm:text-[23px] xl:text-[25px] font-bold text-[#0F172A] m-0 leading-tight">
+                  <h1 className="font-academic text-xl sm:text-[24px] xl:text-[27px] font-bold text-[#1E3A5F] m-0 leading-tight">
                     Xin chào, {lecturerDisplayName}!
                   </h1>
                   <p className="text-[13px] sm:text-[13.5px] text-slate-600 m-0 leading-relaxed">
@@ -890,7 +894,7 @@ export default function FacultyPortalView({
                     <button
                       type="button"
                       onClick={() => handleOpenCreateSessionScreen(activeCourseObj)}
-                      className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-[13px] font-semibold border-none cursor-pointer inline-flex items-center gap-1.5 shadow-xs transition-colors"
+                      className="px-4 py-2 rounded-lg bg-[#1E3A5F] hover:bg-[#162C4A] text-white text-[13px] font-semibold border-none cursor-pointer inline-flex items-center gap-1.5 shadow-xs transition-colors"
                     >
                       <QrCode className="w-4 h-4" />
                       <span>Mở phiên điểm danh ngay</span>
