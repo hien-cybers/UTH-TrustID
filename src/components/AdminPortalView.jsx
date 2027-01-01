@@ -1359,18 +1359,18 @@ export default function AdminPortalView({
                     <button
                       type="button"
                       onClick={() => handleAdminRevokeWallet()}
-                      className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold border-none cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap"
+                      className="px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold border-none cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shadow-2xs"
                     >
                       <Lock className="w-4 h-4" />
-                      <span>Thu hồi khóa (revokeKey)</span>
+                      <span>Thu Hồi Khóa (Revoke)</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => handleAdminUnrevokeWallet()}
-                      className="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-700 text-xs sm:text-sm font-semibold cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap"
+                      className="px-4 py-2.5 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold border-none cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shadow-2xs"
                     >
                       <Unlock className="w-4 h-4" />
-                      <span>Khôi phục (unrevokeKey)</span>
+                      <span>Khôi Phục Khóa</span>
                     </button>
                   </div>
                 </div>

@@ -39,16 +39,15 @@ export default function SplashScreen({ onFinish }) {
         <ShieldCheck size={48} color="#FFFFFF" strokeWidth={2.2} />
       </div>
 
-      {/* Tên thương hiệu nhận diện UTH-TrustID */}
+      {/* Tên ứng dụng */}
       <div className="splash-text-group">
         <div style={{
           fontSize: '22px',
-          fontWeight: 800,
-          color: '#FFFFFF',
-          letterSpacing: '-0.3px',
-          textTransform: 'uppercase'
+          fontWeight: 700,
+          color: '#0F172A',
+          letterSpacing: '-0.3px'
         }}>
-          UTH TRUST<span style={{ color: '#38BDF8' }}>ID</span>
+          Ví Định Danh <span style={{ color: '#2563EB' }}>Sinh Viên</span>
         </div>
         <div style={{
           fontSize: '11px',

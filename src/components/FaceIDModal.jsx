@@ -115,7 +115,7 @@ export default function FaceIDModal({
           maxWidth: '340px',
           margin: '0 auto',
           background: 'var(--bg-modal)',
-          border: scanState === 'SUCCESS' ? '1.5px solid rgba(16, 185, 129, 0.65)' : '1.5px solid rgba(56, 189, 248, 0.45)',
+          border: scanState === 'SUCCESS' ? '1.5px solid rgba(16, 185, 129, 0.65)' : '1.5px solid rgba(37, 99, 235, 0.45)',
           borderRadius: '26px',
           padding: '26px 20px 20px',
           textAlign: 'center',
@@ -172,7 +172,7 @@ export default function FaceIDModal({
               borderRadius: '28px',
               border: scanState === 'SUCCESS'
                 ? '2px solid rgba(16, 185, 129, 0.45)'
-                : '2px dashed rgba(56, 189, 248, 0.45)',
+                : '2px dashed rgba(37, 99, 235, 0.45)',
               animation: scanState === 'SCANNING' ? 'faceIdRingPulse 1.8s ease-in-out infinite' : 'none',
               pointerEvents: 'none'
             }}
@@ -184,8 +184,8 @@ export default function FaceIDModal({
               width: '96px',
               height: '96px',
               borderRadius: '24px',
-              background: scanState === 'SUCCESS' ? 'rgba(16, 185, 129, 0.14)' : 'rgba(56, 189, 248, 0.12)',
-              border: scanState === 'SUCCESS' ? '2px solid #10B981' : '2px solid #38BDF8',
+              background: scanState === 'SUCCESS' ? 'rgba(16, 185, 129, 0.14)' : 'rgba(37, 99, 235, 0.12)',
+              border: scanState === 'SUCCESS' ? '2px solid #10B981' : '2px solid #2563EB',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -203,7 +203,7 @@ export default function FaceIDModal({
                 height="54"
                 viewBox="0 0 48 48"
                 fill="none"
-                stroke="#38BDF8"
+                stroke="#2563EB"
                 strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -213,8 +213,8 @@ export default function FaceIDModal({
                 <path d="M 34 6 H 40 A 2 2 0 0 1 42 8 V 14" />
                 <path d="M 42 34 V 40 A 2 2 0 0 1 40 42 H 34" />
                 <path d="M 14 42 H 8 A 2 2 0 0 1 6 40 V 34" />
-                <circle cx="17" cy="18" r="1.6" fill="#38BDF8" />
-                <circle cx="31" cy="18" r="1.6" fill="#38BDF8" />
+                <circle cx="17" cy="18" r="1.6" fill="#2563EB" />
+                <circle cx="31" cy="18" r="1.6" fill="#2563EB" />
                 <path d="M 24 19 V 27 H 21.5" />
                 <path d="M 17 32 C 20 35.5, 28 35.5, 31 32" />
               </svg>
@@ -229,8 +229,8 @@ export default function FaceIDModal({
                   right: '8px',
                   height: '2.5px',
                   borderRadius: '999px',
-                  background: 'linear-gradient(90deg, transparent, #38BDF8, #67E8F9, transparent)',
-                  boxShadow: '0 0 12px #38BDF8',
+                  background: 'linear-gradient(90deg, transparent, #2563EB, #67E8F9, transparent)',
+                  boxShadow: '0 0 12px #2563EB',
                   animation: 'faceIdLaserMove 1.4s ease-in-out infinite'
                 }}
               />
@@ -291,8 +291,8 @@ export default function FaceIDModal({
               }}
               className="btn-press"
               style={{
-                background: 'rgba(56, 189, 248, 0.12)',
-                border: '1px solid rgba(56, 189, 248, 0.35)',
+                background: 'rgba(37, 99, 235, 0.12)',
+                border: '1px solid rgba(37, 99, 235, 0.35)',
                 color: 'var(--tone-sky)',
                 borderRadius: '12px',
                 padding: '10px 12px',

@@ -295,6 +295,10 @@ export default function FacultyPortalView({
   const [reportSubTab, setReportSubTab] = useState('OVERVIEW'); // 'OVERVIEW' | 'BY_CLASS' | 'BY_TIME'
   const [selectedSemester, setSelectedSemester] = useState('HK1 (2026-2027)');
   const [trendRange, setTrendRange] = useState('7D');
+  const [liveRosterSearch, setLiveRosterSearch] = useState('');
+  const [liveRosterFilter, setLiveRosterFilter] = useState('ALL'); // 'ALL' | 'VALID' | 'MISSING'
+  const [overrideMssv, setOverrideMssv] = useState('');
+  const [overrideReason, setOverrideReason] = useState('Hỏng camera / Hết pin');
 
   // Dữ liệu tương tác Sinh viên / DID / VC
   const [studentRecords, setStudentRecords] = useState(INITIAL_STUDENT_ROSTER);
@@ -1911,12 +1915,23 @@ export default function FacultyPortalView({
                               <div className="text-xs font-medium text-slate-500">
                                 Xoay mã Nonce ({rotateInterval}s)
                               </div>
-                              <div className="px-3.5 py-2 rounded-xl bg-[#F4F7FA] border border-slate-200/80">
-                                <div className="text-[11px] font-semibold text-slate-500 uppercase">
-                                  Mã Nonce hiện tại
+                              <div className="px-4 py-2.5 rounded-xl bg-[#F4F7FA] border border-slate-200/90 space-y-0.5">
+                                <div className="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">
+                                  Mã PIN dự phòng (6 số)
                                 </div>
-                                <div className="text-sm font-mono font-bold text-[#0F172A] mt-0.5">
-                                  {currentNonce}
+                                <div className="text-xl font-mono font-bold text-[#0F172A] tracking-[0.2em] tabular-nums">
+                                  {(() => {
+                                    const s = String(currentNonce || '849201');
+                                    let h = 0;
+                                    for (let i = 0; i < s.length; i += 1) {
+                                      h = (h * 31 + s.charCodeAt(i)) % 900000;
+                                    }
+                                    const pin = String(100000 + Math.abs(h)).padStart(6, '0');
+                                    return `${pin.slice(0, 3)} ${pin.slice(3)}`;
+                                  })()}
+                                </div>
+                                <div className="text-[10.5px] text-slate-500">
+                                  Mã Nonce: <span className="font-mono font-semibold text-[#2563EB]">{currentNonce}</span>
                                 </div>
                               </div>
                             </div>
@@ -2016,39 +2031,131 @@ export default function FacultyPortalView({
                             </button>
                           </div>
 
-                          <div className="divide-y divide-slate-100 max-h-[340px] overflow-y-auto pr-1">
-                            {sessionStudentRows.slice(0, 7).map((st) => {
-                              const ok = st.attStatus === 'PRESENT';
-                              return (
-                                <div
-                                  key={st.studentId}
-                                  className="py-2.5 flex items-center justify-between gap-2.5"
+                          <div className="space-y-2">
+                            <div className="relative">
+                              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                              <input
+                                type="text"
+                                value={liveRosterSearch}
+                                onChange={(e) => setLiveRosterSearch(e.target.value)}
+                                placeholder="Tìm nhanh theo tên, MSSV..."
+                                aria-label="Tìm nhanh sinh viên trong phiên"
+                                className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[#F4F7FA] border border-slate-200 text-xs text-[#0F172A] placeholder-slate-400 outline-none focus:bg-white focus:border-[#2563EB]"
+                              />
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              {[
+                                { id: 'ALL', label: `Tất cả (${sessionStudentRows.length})` },
+                                {
+                                  id: 'VALID',
+                                  label: `Hợp lệ (${sessionStudentRows.filter((s) => s.attStatus === 'PRESENT').length})`
+                                },
+                                {
+                                  id: 'MISSING',
+                                  label: `Chưa điểm danh (${sessionStudentRows.filter((s) => s.attStatus !== 'PRESENT').length})`
+                                }
+                              ].map((f) => (
+                                <button
+                                  key={f.id}
+                                  type="button"
+                                  onClick={() => setLiveRosterFilter(f.id)}
+                                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border cursor-pointer transition-colors ${
+                                    liveRosterFilter === f.id
+                                      ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                                  }`}
                                 >
-                                  <div className="flex items-center gap-2.5 min-w-0">
-                                    <div className="w-8 h-8 rounded-full bg-[#F4F7FA] border border-slate-200 text-[#0F172A] text-xs font-bold flex items-center justify-center shrink-0">
-                                      {st.name.split(' ').slice(-1)[0]?.[0] || 'S'}
-                                    </div>
-                                    <div className="min-w-0">
-                                      <div className="text-[13px] font-semibold text-[#0F172A] truncate">
-                                        {st.name}
-                                      </div>
-                                      <div className="text-[11px] font-mono text-slate-500 truncate">
-                                        MSSV: {st.studentId}
-                                      </div>
-                                    </div>
-                                  </div>
-                                  <span
-                                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${
-                                      ok
-                                        ? 'bg-emerald-50 text-[#10B981] border border-emerald-200'
-                                        : 'bg-rose-50 text-rose-600 border border-rose-200'
-                                    }`}
+                                  {f.label}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="divide-y divide-slate-100 max-h-[245px] overflow-y-auto pr-1">
+                            {sessionStudentRows
+                              .filter((st) => {
+                                if (liveRosterFilter === 'VALID' && st.attStatus !== 'PRESENT') return false;
+                                if (liveRosterFilter === 'MISSING' && st.attStatus === 'PRESENT') return false;
+                                const q = liveRosterSearch.trim().toLowerCase();
+                                if (!q) return true;
+                                return (
+                                  st.name.toLowerCase().includes(q) ||
+                                  String(st.studentId).toLowerCase().includes(q)
+                                );
+                              })
+                              .slice(0, 12)
+                              .map((st) => {
+                                const ok = st.attStatus === 'PRESENT';
+                                return (
+                                  <div
+                                    key={st.studentId}
+                                    className="py-2 flex items-center justify-between gap-2.5"
                                   >
-                                    {ok ? 'Đã xác thực ✓' : 'Chưa điểm danh'}
-                                  </span>
-                                </div>
-                              );
-                            })}
+                                    <div className="flex items-center gap-2.5 min-w-0">
+                                      <div className="w-8 h-8 rounded-full bg-[#F4F7FA] border border-slate-200 text-[#0F172A] text-xs font-bold flex items-center justify-center shrink-0">
+                                        {st.name.split(' ').slice(-1)[0]?.[0] || 'S'}
+                                      </div>
+                                      <div className="min-w-0">
+                                        <div className="text-[13px] font-semibold text-[#0F172A] truncate">
+                                          {st.name}
+                                        </div>
+                                        <div className="text-[11px] font-mono text-slate-500 truncate">
+                                          MSSV: {st.studentId}
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <span
+                                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${
+                                        ok
+                                          ? 'bg-emerald-50 text-[#10B981] border border-emerald-200'
+                                          : 'bg-amber-50 text-amber-800 border border-amber-200'
+                                      }`}
+                                    >
+                                      {ok ? 'Đã xác thực ✓' : 'Chưa điểm danh'}
+                                    </span>
+                                  </div>
+                                );
+                              })}
+                          </div>
+
+                          {/* Thẻ Ký Duyệt Ngoại Lệ gọn (Manual Override - ảnh 7) */}
+                          <div className="p-3 rounded-xl bg-[#F4F7FA] border border-slate-200/80 space-y-2">
+                            <div className="text-[11px] font-bold text-[#0F172A]">
+                              Ký Duyệt Ngoại Lệ (Manual Override)
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                              <input
+                                type="text"
+                                value={overrideMssv}
+                                onChange={(e) => setOverrideMssv(e.target.value)}
+                                placeholder="Nhập MSSV..."
+                                aria-label="MSSV duyệt ngoại lệ"
+                                className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-mono text-[#0F172A] outline-none focus:border-[#2563EB]"
+                              />
+                              <select
+                                value={overrideReason}
+                                onChange={(e) => setOverrideReason(e.target.value)}
+                                aria-label="Lý do ngoại lệ"
+                                className="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-[#0F172A] outline-none focus:border-[#2563EB]"
+                              >
+                                <option value="Hỏng camera / Hết pin">Hỏng camera / Hết pin</option>
+                                <option value="Lỗi GPS phòng học">Lỗi GPS phòng học</option>
+                                <option value="Chưa kịp quét mã">Chưa kịp quét mã</option>
+                              </select>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (overrideMssv.trim()) {
+                                  showToast(`Đã mở form duyệt ngoại lệ cho MSSV ${overrideMssv.trim()} (${overrideReason})`);
+                                }
+                                setManualCheckInContext(null);
+                                setShowManualCheckInModal(true);
+                              }}
+                              className="w-full py-1.5 px-3 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold border-none cursor-pointer"
+                            >
+                              Ký Duyệt Ngoại Lệ
+                            </button>
                           </div>
                         </div>
 

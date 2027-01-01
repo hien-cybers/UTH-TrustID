@@ -57,9 +57,9 @@ export default function ProofOfLivenessStamp({
 
   return (
     <div
-      className="hero-pass rounded-[26px] relative overflow-hidden p-4 border shadow-[0_14px_36px_rgba(79,240,214,0.16)] bg-gradient-to-br from-[#0F293A] via-[#0A1A2F] to-[#060E1C]"
+      className="hero-pass rounded-2xl relative overflow-hidden p-4 border shadow-sm bg-white text-[#0F172A]"
       style={{
-        borderColor: proximityWarning ? 'rgba(245, 158, 11, 0.65)' : 'rgba(79, 240, 214, 0.45)'
+        borderColor: proximityWarning ? '#F59E0B' : '#E2E8F0'
       }}
     >
       <style>{`
@@ -77,17 +77,16 @@ export default function ProofOfLivenessStamp({
         }
       `}</style>
 
-      {/* WATERMARK ĐỔI MÀU ĐỘNG IN CHÌM CHỐNG CHỤP MÀN HÌNH ZALO */}
+      {/* WATERMARK ĐỔI MÀU ĐỘNG IN CHÌM CHỐNG CHỤP MÀN HÌNH */}
       <div
-        className="pointer-events-none select-none absolute inset-0 flex flex-col items-center justify-center opacity-15 font-mono font-black text-[13px] tracking-widest"
+        className="pointer-events-none select-none absolute inset-0 flex flex-col items-center justify-center opacity-[0.07] font-mono font-bold text-[12px] tracking-widest"
         style={{
           transform: 'rotate(-16deg)',
-          color: `hsl(${hueShift}, 90%, 65%)`,
-          textShadow: `0 0 12px hsl(${(hueShift + 60) % 360}, 90%, 55%)`
+          color: '#10B981'
         }}
       >
-        <div>UTH LIVE • {mssv} • {liveTimeMs}</div>
-        <div className="mt-2">{dynamicHash1s} • ANTI-SCREENSHOT</div>
+        <div>LIVE • {mssv} • {liveTimeMs}</div>
+        <div className="mt-2">{dynamicHash1s} • VERIFIED</div>
       </div>
 
       {/* Header Con Dấu Động + Vòng Hạt Phân Tử Xoay (Particle Orbit) */}
@@ -165,41 +164,41 @@ export default function ProofOfLivenessStamp({
               />
             </div>
 
-            <div className="w-6 h-6 rounded-full bg-emerald-500/25 border border-emerald-400/60 flex items-center justify-center z-10 shadow-[0_0_12px_rgba(16,185,129,0.4)]">
-              <CheckCircle2 size={14} className="text-emerald-400" />
+            <div className="w-6 h-6 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center z-10">
+              <CheckCircle2 size={14} className="text-[#10B981]" />
             </div>
           </div>
 
           <div className="min-w-0">
-            <div className="text-xs font-black tracking-wider text-emerald-400">
-              VERIFIED • LIVENESS STAMP
+            <div className="text-xs font-bold tracking-wider text-[#10B981]">
+              ĐIỂM DANH THÀNH CÔNG
             </div>
           </div>
         </div>
 
         {/* Huy hiệu Sinh trắc học WebAuthn */}
-        <span className="flex items-center gap-1 text-[9.5px] font-bold font-mono text-emerald-300 bg-emerald-500/15 border border-emerald-500/35 px-2.5 py-1 rounded-xl flex-shrink-0">
+        <span className="flex items-center gap-1 text-[10px] font-semibold font-mono text-[#10B981] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full flex-shrink-0">
           <Fingerprint size={11} />
           <span>FaceID Live</span>
         </span>
       </div>
 
       {/* HỌ TÊN + MSSV CỠ LỚN KÈM ẢNH HỒ SƠ SỐ (VC AVATAR) ĐỐI SOÁT TẠI CHỖ */}
-      <div className="relative z-10 flex items-center gap-3 bg-[#040915]/90 border border-slate-800/90 rounded-2xl p-3 mb-2.5">
+      <div className="relative z-10 flex items-center gap-3 bg-[#F4F7FA] border border-slate-200 rounded-2xl p-3 mb-2.5">
         <img
           src={avatarUrl}
           alt={studentName}
-          className="w-11 h-11 rounded-xl border border-cyan-400/60 flex-shrink-0 object-cover"
+          className="w-11 h-11 rounded-xl border border-slate-200 flex-shrink-0 object-cover bg-white"
         />
         <div className="min-w-0 flex-1">
-          <div className="text-[15px] font-extrabold text-white truncate">
+          <div className="text-[15px] font-bold text-[#0F172A] truncate">
             {studentName}
           </div>
           <div className="flex justify-between items-center mt-0.5">
-            <span className="text-xs font-mono font-extrabold text-emerald-400">
+            <span className="text-xs font-mono font-bold text-[#2563EB]">
               MSSV: {mssv}
             </span>
-            <span className="text-[10px] font-mono text-slate-300">
+            <span className="text-[10.5px] font-mono text-slate-600">
               {courseCode} • {room} ({distance})
             </span>
           </div>
@@ -207,24 +206,23 @@ export default function ProofOfLivenessStamp({
       </div>
 
       {/* Đồng hồ Mili-giây (40ms) + Mã Watermark Đổi Màu Động */}
-      <div className="relative z-10 bg-[#040915]/95 border border-emerald-500/35 rounded-2xl p-3 mb-2.5">
+      <div className="relative z-10 bg-emerald-50/60 border border-emerald-200 rounded-2xl p-3 mb-2.5">
         <div className="flex justify-between items-center gap-2">
           <div className="min-w-0">
-            <div className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">
-              ĐỒNG HỒ MILI-GIÂY (40MS)
+            <div className="text-[9.5px] text-slate-600 font-semibold uppercase tracking-wider">
+              Thời gian xác thực
             </div>
-            <div className="text-[15px] font-black font-mono text-emerald-400 tracking-wide mt-0.5">
+            <div className="text-[17px] font-bold font-mono tabular-nums text-[#0F172A] tracking-wide mt-0.5">
               {liveTimeMs}
             </div>
           </div>
 
           <div className="text-right min-w-0">
-            <div className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">
-              WATERMARK HASH ĐỘNG (1S)
+            <div className="text-[9.5px] text-slate-600 font-semibold uppercase tracking-wider">
+              Mã đối chiếu động
             </div>
             <div
-              className="text-xs font-black font-mono mt-0.5 whitespace-nowrap transition-colors duration-75"
-              style={{ color: `hsl(${hueShift}, 92%, 68%)` }}
+              className="text-xs font-bold font-mono mt-0.5 whitespace-nowrap text-[#10B981]"
             >
               {dynamicHash1s}
             </div>
@@ -234,10 +232,10 @@ export default function ProofOfLivenessStamp({
 
       {/* Cảnh báo nếu phát hiện va chạm vi thời gian */}
       {proximityWarning && (
-        <div className="relative z-10 flex items-start gap-1.5 bg-amber-950/40 border border-amber-500/45 rounded-xl p-2.5 mb-2 text-[10px] text-amber-300">
-          <AlertTriangle size={14} className="text-amber-400 flex-shrink-0 mt-0.5" />
+        <div className="relative z-10 flex items-start gap-1.5 bg-amber-50 border border-amber-200 rounded-xl p-2.5 mb-2 text-[10.5px] text-amber-800">
+          <AlertTriangle size={14} className="text-[#F59E0B] flex-shrink-0 mt-0.5" />
           <div>
-            <strong>Cảnh báo IDS [{proximityWarning.alert}]:</strong> {proximityWarning.detail}
+            <strong>Cảnh báo [{proximityWarning.alert}]:</strong> {proximityWarning.detail}
           </div>
         </div>
       )}
@@ -254,18 +252,18 @@ export default function ProofOfLivenessStamp({
         <path
           d={`M 0 10 Q 35 ${10 - Math.cos((wavePhase * Math.PI) / 180) * 6}, 70 10 T 140 10 T 210 10 T 280 10`}
           fill="none"
-          stroke={`hsl(${hueShift}, 90%, 60%)`}
+          stroke="#2563EB"
           strokeWidth="1.4"
-          strokeOpacity="0.75"
+          strokeOpacity="0.5"
         />
       </svg>
 
-      <div className="relative z-10 flex justify-between items-center text-[9.5px] text-slate-400 font-mono">
-        <span className="truncate">EIP-191: <code className="text-cyan-300">{signatureHash}</code></span>
+      <div className="relative z-10 flex justify-between items-center text-[10px] text-slate-600 font-mono">
+        <span className="truncate">Chữ ký EIP-191: <code className="text-[#10B981] font-semibold">{signatureHash}</code></span>
         {onClose && (
           <button
             onClick={onClose}
-            className="bg-transparent border-none text-cyan-400 text-[10px] font-bold cursor-pointer hover:underline ml-2 flex-shrink-0"
+            className="bg-transparent border-none text-[#2563EB] text-[11px] font-semibold cursor-pointer hover:underline ml-2 flex-shrink-0"
           >
             Thu gọn
           </button>

@@ -554,7 +554,7 @@ export default function App() {
   );
 
   return (
-    <div className="w-full min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200 flex flex-col items-center justify-center">
+    <div className="w-full min-h-screen bg-slate-100 dark:bg-white text-slate-900 dark:text-slate-700 transition-colors duration-200 flex flex-col items-center justify-center">
       {/* Màn hình khởi động động (Animated Splash Screen) hiển thị khi vừa mở ứng dụng */}
       {showSplash && (
         <SplashScreen onFinish={() => setShowSplash(false)} />
@@ -619,11 +619,11 @@ export default function App() {
                 />
               </div>
               <div style={{ minWidth: 0 }}>
-                <div className="text-[#0F172A]" style={{ fontWeight: 800, fontSize: '13.5px', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
-                  UTH <span className="text-[#2563EB]">TrustID</span>
+                <div className="text-[#0F172A]" style={{ fontWeight: 700, fontSize: '13.5px', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
+                  Ví Định Danh
                 </div>
-                <div className="text-slate-500" style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.4px', whiteSpace: 'nowrap' }}>
-                  VÍ ĐỊNH DANH • HOLDER NODE
+                <div className="text-slate-500" style={{ fontSize: '10.5px', fontWeight: 500, whiteSpace: 'nowrap' }}>
+                  Sinh viên UTH
                 </div>
               </div>
             </div>
@@ -674,26 +674,25 @@ export default function App() {
         {spotCheckState.isActive && !spotCheckState.isModalOpen && (
           <div
             onClick={() => setSpotCheckState((prev) => ({ ...prev, isModalOpen: true }))}
-            className="sticky top-[53px] z-40 mx-3 mt-2 p-3 rounded-2xl bg-amber-950/95 border border-amber-400/60 flex items-center justify-between gap-2 cursor-pointer shadow-[0_8px_24px_rgba(245,158,11,0.25)]"
+            className="sticky top-[53px] z-40 mx-3 mt-2 p-3 rounded-2xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-2 cursor-pointer shadow-sm"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="relative flex h-3 w-3 flex-shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-400" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F59E0B] opacity-75" />
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#F59E0B]" />
               </span>
               <div className="min-w-0">
-                <p className="text-xs font-extrabold text-amber-300 m-0 truncate">
-                  Hậu kiểm Spot-Check đang diễn ra ({spotCheckState.countdown}s)
+                <p className="text-xs font-bold text-amber-900 m-0 truncate">
+                  Hậu kiểm đột xuất đang diễn ra ({spotCheckState.countdown}s)
                 </p>
-                <p className="text-[10px] text-amber-200/85 m-0 truncate">
-                  Chạm để xác thực Face ID ngay • Tránh bị đánh vắng
+                <p className="text-[11px] text-amber-800 m-0 truncate">
+                  Chạm để xác thực Face ID ngay
                 </p>
               </div>
             </div>
             <span className="relative inline-flex items-center flex-shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-xl bg-amber-400 opacity-40" />
-              <span className="relative px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-mono font-black text-xs">
-                Xác thực • {spotCheckState.countdown}s
+              <span className="relative px-3 py-1.5 rounded-xl bg-[#F59E0B] text-white font-mono font-bold text-xs tabular-nums">
+                {spotCheckState.countdown}s
               </span>
             </span>
           </div>
@@ -701,7 +700,7 @@ export default function App() {
 
         {/* Thông báo hoàn tất Spot-check toàn cục */}
         {spotVerifiedNotice && (
-          <div className="mx-3 mt-2 p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-2">
+          <div className="mx-3 mt-2 p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-600 text-xs font-bold flex items-center gap-2">
             <CheckCircle2 size={15} className="text-emerald-500 flex-shrink-0" />
             <span>{spotVerifiedNotice}</span>
           </div>
@@ -790,9 +789,9 @@ export default function App() {
             inset: 0,
             width: '100vw',
             height: '100dvh',
-            background: 'rgba(2, 6, 23, 0.82)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
+            background: 'rgba(15, 23, 42, 0.35)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -808,12 +807,12 @@ export default function App() {
             style={{
               width: '100%',
               maxWidth: '360px',
-              background: 'var(--bg-modal)',
-              border: '2px solid rgba(245, 158, 11, 0.75)',
+              background: '#FFFFFF',
+              border: '2px solid #F59E0B',
               borderRadius: '24px',
               padding: '22px 18px 18px',
               textAlign: 'center',
-              boxShadow: '0 20px 50px rgba(245, 158, 11, 0.25)'
+              boxShadow: '0 20px 50px rgba(15, 23, 42, 0.16)'
             }}
           >
             <div style={{
@@ -822,31 +821,52 @@ export default function App() {
               gap: '6px',
               padding: '4px 12px',
               borderRadius: '999px',
-              background: 'rgba(245, 158, 11, 0.18)',
-              border: '1px solid rgba(245, 158, 11, 0.5)',
-              color: '#F59E0B',
+              background: '#FFFBEB',
+              border: '1px solid #FCD34D',
+              color: '#B45309',
               fontSize: '11px',
-              fontWeight: 800,
+              fontWeight: 700,
               marginBottom: '12px'
             }}>
-              <span>KIỂM TRA HIỆN DIỆN ĐỘT XUẤT</span>
+              <span>HẬU KIỂM ĐỘT XUẤT</span>
               <span style={{
                 background: '#F59E0B',
-                color: '#04060A',
+                color: '#FFFFFF',
                 padding: '1px 7px',
                 borderRadius: '999px',
                 fontFamily: 'JetBrains Mono',
-                fontWeight: 900
+                fontWeight: 700
               }}>
                 {spotCheckState.countdown}s
               </span>
             </div>
 
-            <h3 style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 8px' }}>
-              Yêu Cầu Tái Điểm Danh Bằng Face ID
+            <div
+              style={{
+                width: '72px',
+                height: '72px',
+                borderRadius: '999px',
+                border: '4px solid #F59E0B',
+                background: '#FFFBEB',
+                color: '#B45309',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 12px',
+                fontFamily: 'JetBrains Mono',
+                fontVariantNumeric: 'tabular-nums'
+              }}
+            >
+              <span style={{ fontSize: '20px', fontWeight: 700, lineHeight: 1 }}>{spotCheckState.countdown}s</span>
+              <span style={{ fontSize: '9px', fontWeight: 600 }}>Còn lại</span>
+            </div>
+
+            <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#0F172A', margin: '0 0 8px' }}>
+              Yêu Cầu Xác Thực Lại Face ID
             </h3>
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5, margin: '0 0 16px' }}>
-              Giảng viên đang kiểm tra sĩ số giữa giờ tại lớp <b>{activeCourseSession.courseCode} ({activeCourseSession.room})</b>. Vui lòng xác thực sinh trắc học trước khi hết <b>{spotCheckState.countdown} giây</b> để giữ trạng thái <b>Có Mặt</b>.
+            <p style={{ fontSize: '12.5px', color: '#475569', lineHeight: 1.5, margin: '0 0 16px' }}>
+              Giảng viên yêu cầu xác thực lại tại lớp <b style={{ color: '#0F172A' }}>{activeCourseSession.courseCode} ({activeCourseSession.room})</b>. Vui lòng hoàn tất trước khi hết giờ để giữ trạng thái <b style={{ color: '#10B981' }}>Có Mặt</b>.
             </p>
 
             <button
@@ -855,24 +875,25 @@ export default function App() {
               className="btn-press"
               style={{
                 width: '100%',
-                padding: '13px 16px',
+                minHeight: '44px',
+                padding: '12px 16px',
                 borderRadius: '14px',
                 border: 'none',
-                background: 'linear-gradient(135deg, #FBBF24, #F59E0B)',
-                color: '#04060A',
+                background: '#2563EB',
+                color: '#FFFFFF',
                 fontSize: '13.5px',
-                fontWeight: 900,
+                fontWeight: 700,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
                 cursor: 'pointer',
-                boxShadow: '0 8px 24px rgba(245, 158, 11, 0.35)',
+                boxShadow: '0 6px 18px rgba(37, 99, 235, 0.25)',
                 marginBottom: '10px'
               }}
             >
               <Fingerprint size={18} />
-              <span>Xác Thực Lại Face ID ({spotCheckState.countdown}s)</span>
+              <span>Xác Thực Face ID Ngay</span>
             </button>
 
             <button
@@ -881,13 +902,14 @@ export default function App() {
               className="btn-press"
               style={{
                 width: '100%',
+                minHeight: '40px',
                 padding: '9px 12px',
                 borderRadius: '12px',
-                border: '1px solid var(--border-hairline)',
-                background: 'var(--bg-inset)',
-                color: 'var(--text-muted)',
-                fontSize: '11px',
-                fontWeight: 700,
+                border: '1px solid #E2E8F0',
+                background: '#F4F7FA',
+                color: '#475569',
+                fontSize: '11.5px',
+                fontWeight: 600,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -896,7 +918,7 @@ export default function App() {
               }}
             >
               <Minimize2 size={13} />
-              <span>Thu gọn thành thanh cảnh báo trên cùng (Không hủy lượt)</span>
+              <span>Thu gọn lên thanh cảnh báo</span>
             </button>
           </div>
         </div>,

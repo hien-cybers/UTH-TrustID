@@ -170,7 +170,7 @@ export default function StudentCardClean({
 
         {/* ==================== MẶT SAU (BACK FACE): QR ĐỊNH DANH CÁ NHÂN & CHỮ KÝ SỐ ISSUER ==================== */}
         <div
-          className="card-3d-back rounded-[26px] p-5 border shadow-xl bg-gradient-to-br from-[#142F56] via-[#0E2240] to-[#081529] border-[#4FF0D6]/45 text-slate-100 overflow-hidden flex flex-col justify-between"
+          className="card-3d-back rounded-[26px] p-5 border shadow-xl bg-gradient-to-br from-white via-white to-white border-blue-200 text-slate-700 overflow-hidden flex flex-col justify-between"
           style={{ contain: 'layout paint' }}
         >
           <div
@@ -182,20 +182,20 @@ export default function StudentCardClean({
           />
 
           {/* Header Mặt Sau */}
-          <div className="relative z-10 flex items-center justify-between pb-2.5 border-b border-white/15 gap-2">
+          <div className="relative z-10 flex items-center justify-between pb-2.5 border-b border-slate-200 gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <ShieldCheck size={16} className="text-[#64F5DF] flex-shrink-0" />
+              <ShieldCheck size={16} className="text-[#2563EB] flex-shrink-0" />
               <div className="min-w-0">
-                <p className="text-[11.5px] font-extrabold uppercase tracking-wider text-white m-0 truncate">
+                <p className="text-[11.5px] font-extrabold uppercase tracking-wider text-[#0F172A] m-0 truncate">
                   CHỨNG THỰC ĐỊNH DANH SỐ W3C
                 </p>
-                <p className="text-[10px] font-mono text-[#64F5DF] m-0 truncate">
+                <p className="text-[10px] font-mono text-[#2563EB] m-0 truncate">
                   ISSUER: did:web:uth.edu.vn (Root Authority)
                 </p>
               </div>
             </div>
 
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#4FF0D6]/15 text-[#64F5DF] border border-[#4FF0D6]/35 flex-shrink-0">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-50 text-[#2563EB] border border-blue-200 flex-shrink-0">
               VERIFIED
             </span>
           </div>
@@ -204,7 +204,7 @@ export default function StudentCardClean({
           <div className="relative z-10 flex items-center gap-3.5 my-2">
             {/* Mã QR Định danh cá nhân (Dùng quét tại Thư viện / Cổng trường) */}
             <div className="flex flex-col items-center flex-shrink-0">
-              <div className="p-2 rounded-2xl bg-white shadow-md border-2 border-[#4FF0D6]/50">
+              <div className="p-2 rounded-2xl bg-white shadow-md border-2 border-blue-200">
                 <QRCodeCanvas
                   value={vcQrPayload}
                   size={84}
@@ -213,51 +213,51 @@ export default function StudentCardClean({
                   fgColor="#0B1C36"
                 />
               </div>
-              <span className="text-[10px] font-mono font-bold text-[#64F5DF] mt-1">
+              <span className="text-[10px] font-mono font-bold text-[#2563EB] mt-1">
                 QR CỔNG TRƯỜNG
               </span>
             </div>
 
             {/* Thông số Khóa Công Khai & Chữ ký số */}
             <div className="min-w-0 flex-1 space-y-1.5 text-[11px]">
-              <div className="p-2 rounded-xl bg-[#071326]/90 border border-white/15 space-y-1">
+              <div className="p-2 rounded-xl bg-[#F4F7FA] border border-slate-200 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-300 text-[10.5px] flex items-center gap-1">
-                    <KeyRound size={11} className="text-[#64F5DF]" />
+                  <span className="text-slate-600 text-[10.5px] flex items-center gap-1">
+                    <KeyRound size={11} className="text-[#2563EB]" />
                     <span>Vân tay Khóa (PubKey):</span>
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-emerald-300 flex items-center gap-0.5">
+                  <span className="text-[10px] font-mono font-bold text-emerald-600 flex items-center gap-0.5">
                     <CheckCircle2 size={10} /> On-Chain
                   </span>
                 </div>
-                <p className="font-mono text-[10.5px] text-[#64F5DF] font-bold truncate m-0">
+                <p className="font-mono text-[10.5px] text-[#2563EB] font-bold truncate m-0">
                   {pubKeyFingerprint}
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 text-[10.5px]">
-                <div className="p-1.5 rounded-lg bg-white/10 border border-white/10">
-                  <span className="text-slate-300 block text-[10px]">Thuật toán ký</span>
-                  <strong className="text-white font-mono">secp256k1</strong>
+                <div className="p-1.5 rounded-lg bg-slate-100 border border-slate-200">
+                  <span className="text-slate-600 block text-[10px]">Thuật toán ký</span>
+                  <strong className="text-[#0F172A] font-mono">secp256k1</strong>
                 </div>
-                <div className="p-1.5 rounded-lg bg-white/10 border border-white/10">
-                  <span className="text-slate-300 block text-[10px]">Bảo vệ khóa</span>
-                  <strong className="text-[#64F5DF] font-mono">FIDO2 Enclave</strong>
+                <div className="p-1.5 rounded-lg bg-slate-100 border border-slate-200">
+                  <span className="text-slate-600 block text-[10px]">Bảo vệ khóa</span>
+                  <strong className="text-[#2563EB] font-mono">FIDO2 Enclave</strong>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Footer Mặt Sau: Chữ ký số của Trường & Nút sao chép DID URI */}
-          <div className="relative z-10 pt-2.5 border-t border-white/15 flex items-center justify-between gap-2 text-[11px] font-mono">
-            <span className="text-slate-300 truncate">
-              Chữ ký ĐH GTVT: <strong className="text-emerald-300">0x8f4e...c91a ✓</strong>
+          <div className="relative z-10 pt-2.5 border-t border-slate-200 flex items-center justify-between gap-2 text-[11px] font-mono">
+            <span className="text-slate-600 truncate">
+              Chữ ký ĐH GTVT: <strong className="text-emerald-600">0x8f4e...c91a ✓</strong>
             </span>
 
             <button
               type="button"
               onClick={handleCopyDidUri}
-              className="px-2.5 py-1 rounded-lg bg-[#4FF0D6]/15 hover:bg-[#4FF0D6]/25 border border-[#4FF0D6]/35 text-[#64F5DF] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer flex-shrink-0"
+              className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-50 border border-blue-200 text-[#2563EB] text-[10.5px] font-bold flex items-center gap-1 cursor-pointer flex-shrink-0"
             >
               <Copy size={11} />
               <span>{copiedDidUri ? "✓ Đã chép DID" : "Chép DID URI"}</span>

@@ -4,7 +4,7 @@
 //    mở Modal nhập Mã PIN 6 số (123456) để giải mã Master Key & liên kết lại FaceID mới mà KHÔNG mất Thẻ VC!
 // 3. Pre-warm GPS nền (< 300ms) + Hybrid Hardware ID (Fuzzy >= 80%) + Auto-Sync 2 Lớp + Visual Liveness Stamp
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import CameraScannerPro from '../components/CameraScannerPro';
 import ProofOfLivenessStamp from '../components/ProofOfLivenessStamp';
@@ -50,6 +50,7 @@ import { getPreciseLocation } from '../utils/geoManager';
 
 export default function ScanPage({ activeCourseSession, spotCheckState, onTriggerSpotCheckFaceID }) {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [scanStatus, setScanStatus] = useState(null);
   const [isScanning, setIsScanning] = useState(true);
   const [livenessStampData, setLivenessStampData] = useState(null);
@@ -77,7 +78,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
 
   // Trạng thái Mô phỏng đổi FaceID/Vân tay & Modal nhập Mã PIN dự phòng 6 số (Seamless Re-enrollment)
   const [simBiometricChanged, setSimBiometricChanged] = useState(() => isSimulatedBiometricInvalidated());
-  const [pinModalOpen, setPinModalOpen] = useState(false);
+  const [pinModalOpen, setPinModalOpen] = useState(() => searchParams.get('mode') === 'pin');
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
   const [pinAttempts, setPinAttempts] = useState(0);
@@ -1170,43 +1171,43 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
       }
     }
 
-    // 4. Fallback cho các định dạng QR không thuộc UTH-TrustID
+    // 4. Fallback cho các định dạng QR không hợp lệ
     setScanStatus({
       type: 'ERROR',
-      title: 'MÃ QR KHÔNG ĐÚNG ĐỊNH DẠNG UTH-TRUSTID',
-      message: 'Vui lòng quét mã QR Điểm danh trên màn chiếu Giảng viên (UTH_ID:...) hoặc mã QR Đăng nhập Cổng Dịch Vụ UTH.'
+      title: 'MÃ QR KHÔNG HỢP LỆ',
+      message: 'Vui lòng quét mã QR Điểm danh trên màn chiếu Giảng viên hoặc mã QR Đăng nhập Cổng Dịch Vụ UTH.'
     });
   };
 
   return (
     <div className="page-enter space-y-3.5" style={{ width: '100%' }}>
-      {/* 1. THANH ĐIỀU HƯỚNG & THÔNG TIN BUỔI HỌC GỌN GÀNG TRÊN ĐẦU (MÀU MINT-CYAN MỀM MẠI) */}
-      <div className="rounded-[26px] p-4 border bg-gradient-to-br from-[#0F293A] via-[#0A1A2F] to-[#060E1C] border-teal-400/30 shadow-lg">
+      {/* 1. THANH ĐIỀU HƯỚNG & THÔNG TIN BUỔI HỌC GỌN GÀNG TRÊN ĐẦU (LIGHT MODE) */}
+      <div className="rounded-2xl p-4 border bg-white border-slate-200 shadow-xs">
         <div className="flex items-center justify-between gap-2 mb-2">
           <button
             type="button"
             onClick={() => navigate('/wallet')}
-            className="btn-press px-3 py-1 rounded-full bg-[#050A14] border border-white/10 text-slate-300 hover:text-[#64F5DF] flex items-center gap-1.5 text-[11px] font-bold cursor-pointer"
+            className="btn-press min-h-[36px] px-3 py-1.5 rounded-full bg-[#F4F7FA] border border-slate-200 text-slate-700 hover:text-[#2563EB] flex items-center gap-1.5 text-[11.5px] font-semibold cursor-pointer"
           >
-            <ArrowLeft size={13} />
+            <ArrowLeft size={14} />
             <span>Về Ví Số</span>
           </button>
 
           <div className="flex items-center gap-1.5">
-            <span className="px-2.5 py-1 rounded-full bg-[#4FF0D6]/15 border border-[#4FF0D6]/35 text-[#64F5DF] text-[10px] font-mono font-extrabold">
+            <span className="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#2563EB] text-[10.5px] font-mono font-bold">
               {courseMeta.courseCode || activeCourseSession?.courseCode || 'IT402.N01'} • Buổi {courseMeta.sessionNumber || activeCourseSession?.sessionNumber || 3}
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-[10px] font-mono font-bold">
+            <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#10B981] text-[10.5px] font-mono font-bold">
               {courseMeta.room || activeCourseSession?.room || 'A2-301'}
             </span>
           </div>
         </div>
 
         <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="font-extrabold text-white truncate">
+          <span className="font-bold text-[#0F172A] truncate">
             {courseMeta.courseName || activeCourseSession?.courseName || 'An toàn Mạng máy tính & Ứng dụng'}
           </span>
-          <span className="text-[10px] font-mono text-[#64F5DF] flex-shrink-0">
+          <span className="text-[11px] font-mono font-semibold text-[#2563EB] flex-shrink-0">
             R ≤ {sessionRadius}m
           </span>
         </div>
@@ -1214,52 +1215,56 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
 
       {/* 2. BANNER TÁI KIỂM TRA ĐIỂM DANH ĐỘT XUẤT (SPOT-CHECK 60S TỪ GIẢNG VIÊN) */}
       {(spotCheckState?.isActive || spotCheckRequest) && (
-        <div className="rounded-3xl p-3.5 border border-amber-400/60 bg-amber-950/35 shadow-lg space-y-2">
+        <div className="rounded-2xl p-3.5 border border-amber-300 bg-amber-50 shadow-xs space-y-2">
           <div className="flex justify-between items-center">
-            <span className="text-[11px] font-extrabold text-amber-300 uppercase tracking-wide flex items-center gap-1.5">
+            <span className="text-[11px] font-bold text-amber-900 uppercase tracking-wide flex items-center gap-1.5">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F59E0B] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F59E0B]" />
               </span>
-              Yêu Cầu Hậu Kiểm Spot-Check 60s
+              Yêu Cầu Hậu Kiểm Đột Xuất 60s
             </span>
-            <span className="px-2 py-0.5 rounded-lg bg-amber-400 text-slate-950 font-mono font-black text-xs">
+            <span className="px-2 py-0.5 rounded-lg bg-[#F59E0B] text-white font-mono font-bold text-xs tabular-nums">
               {spotCheckState?.isActive ? spotCheckState.countdown : spotCheckCountdown}s
             </span>
           </div>
           <button
             type="button"
             onClick={handleConfirmSpotCheckFaceId}
-            className="btn-press w-full py-2.5 rounded-2xl border-none bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
+            className="btn-press w-full min-h-[42px] py-2.5 rounded-xl border-none bg-[#F59E0B] hover:bg-amber-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <Fingerprint size={15} />
+            <Fingerprint size={16} />
             <span>Xác Thực Lại Face ID Ngay ({spotCheckState?.isActive ? spotCheckState.countdown : spotCheckCountdown}s)</span>
           </button>
         </div>
       )}
 
-      {/* 3. BỘ NHẬP MÃ PIN DỰ PHÒNG 6 Ô SỐ VIỀN MINT-CYAN (OTP PIN BOXES) KHI HỎNG CAMERA / ĐỔI FACE ID */}
+      {/* 3. BỘ NHẬP MÃ PIN DỰ PHÒNG 6 Ô SỐ (LIGHT MODE CHUẨN ẢNH 4) */}
       {pinModalOpen && (
-        <div className="rounded-[26px] p-4 border border-teal-400/35 bg-gradient-to-b from-[#0C1D33] to-[#060E1C] shadow-xl space-y-3 animate-fade-scale">
+        <div className="rounded-2xl p-4 border border-slate-200 bg-white shadow-sm space-y-3 animate-fade-scale">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-[#4FF0D6]/15 border border-[#4FF0D6]/35 flex items-center justify-center text-[#64F5DF]">
+              <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#2563EB]">
                 <KeyRound size={16} />
               </div>
-              <h3 className="text-xs font-extrabold text-white m-0">
-                Nhập Mã PIN Dự Phòng (6 Số)
+              <h3 className="text-[13px] font-bold text-[#0F172A] m-0">
+                Điểm Danh Bằng Mã PIN (6 Số)
               </h3>
             </div>
             <button
               type="button"
               onClick={handleCancelPinModal}
-              className="px-3 py-1 rounded-full bg-[#050A14] border border-white/10 text-slate-400 hover:text-white text-[10px] font-bold cursor-pointer"
+              className="px-3 py-1 rounded-full bg-[#F4F7FA] border border-slate-200 text-slate-600 hover:text-[#0F172A] text-[11px] font-semibold cursor-pointer"
             >
-              Đóng ✕
+              Đóng
             </button>
           </div>
 
-          {/* 6 Ô SỐ VIỀN NEON CÓ HIỆU ỨNG NẢY (SCALE-110 -> SCALE-100) */}
+          <p className="text-xs text-slate-600 m-0">
+            Nhập mã PIN 6 số hiển thị trên màn chiếu hoặc mã khôi phục cá nhân của bạn.
+          </p>
+
+          {/* 6 Ô SỐ SÁNG VIỀN MẢNH CÓ HIỆU ỨNG NẢY */}
           <div className="grid grid-cols-6 gap-2 pt-1">
             {pinDigits.map((digit, idx) => {
               const isBouncing = activeBounceIdx === idx;
@@ -1274,14 +1279,15 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
                   inputMode="numeric"
                   maxLength={1}
                   value={digit}
+                  aria-label={`Chữ số PIN thứ ${idx + 1}`}
                   onChange={(e) => handleOtpDigitChange(idx, e.target.value)}
                   onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                  className={`w-full h-12 rounded-2xl text-center font-mono text-lg font-black transition-all duration-150 outline-none ${
-                    isBouncing ? 'scale-110' : 'scale-100'
+                  className={`w-full h-12 rounded-xl text-center font-mono text-lg font-bold transition-all duration-150 outline-none ${
+                    isBouncing ? 'scale-105' : 'scale-100'
                   } ${
                     isFilled
-                      ? 'bg-[#4FF0D6]/20 border-2 border-[#4FF0D6] text-[#64F5DF] shadow-[0_0_15px_rgba(79,240,214,0.3)]'
-                      : 'bg-[#050A14] border border-teal-400/30 text-white focus:border-[#4FF0D6] focus:shadow-[0_0_12px_rgba(79,240,214,0.25)]'
+                      ? 'bg-blue-50 border-2 border-[#2563EB] text-[#2563EB]'
+                      : 'bg-[#F4F7FA] border border-slate-300 text-[#0F172A] focus:bg-white focus:border-[#2563EB]'
                   }`}
                 />
               );
@@ -1289,7 +1295,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
           </div>
 
           {pinError && (
-            <div className="text-[11px] text-rose-400 font-semibold text-center bg-rose-950/30 border border-rose-500/30 rounded-xl py-1.5 px-2">
+            <div className="text-[11.5px] text-red-700 font-semibold text-center bg-red-50 border border-red-200 rounded-xl py-1.5 px-2">
               {pinError}
             </div>
           )}
@@ -1305,14 +1311,14 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
                 }
                 handleConfirmPinValue('123456');
               }}
-              className="btn-press flex-1 py-2.5 rounded-2xl border-none bg-gradient-to-r from-[#4FF0D6] to-[#22D3EE] text-slate-950 font-black text-xs cursor-pointer shadow-md"
+              className="btn-press flex-1 min-h-[44px] py-2.5 rounded-xl border-none bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs cursor-pointer"
             >
-              Điền Nhanh 123456 &amp; Mở Face ID
+              Xác Thực Face ID &amp; Nộp Điểm Danh
             </button>
             <button
               type="button"
               onClick={handleCancelPinModal}
-              className="btn-press px-3.5 py-2.5 rounded-2xl border border-white/10 bg-[#050A14] text-slate-400 font-bold text-xs cursor-pointer"
+              className="btn-press min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F4F7FA] text-slate-700 font-semibold text-xs cursor-pointer"
             >
               Hủy
             </button>
@@ -1334,7 +1340,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
             <button
               type="button"
               onClick={() => handleScanSuccess(`UTH_ID:SES_A2301:NONCE_${Date.now().toString(36).toUpperCase()}:10.7992:106.7056`)}
-              className="btn-press col-span-2 py-3 px-3 rounded-2xl border-none bg-gradient-to-r from-[#4FF0D6] to-[#22D3EE] text-slate-950 text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-[0_6px_18px_rgba(79,240,214,0.28)]"
+              className="btn-press col-span-2 py-3 px-3 rounded-2xl border-none bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-slate-950 text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-[0_6px_18px_rgba(37, 99, 235,0.28)]"
             >
               <Zap size={15} />
               <span>Quét Thử Điểm Danh</span>
@@ -1344,7 +1350,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
             <button
               type="button"
               onClick={handleOpenCameraPinBackup}
-              className="btn-press py-3 px-2.5 rounded-2xl border border-[#4FF0D6]/35 bg-[#050A14] hover:bg-[#4FF0D6]/10 text-[#64F5DF] text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
+              className="btn-press py-3 px-2.5 rounded-2xl border border-blue-200 bg-[#050A14] hover:bg-blue-50 text-[#2563EB] text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <KeyRound size={14} />
               <span>Nhập PIN</span>
@@ -1375,14 +1381,14 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
       {scanStatus && (
         <div className="rounded-[26px] p-4 border bg-gradient-to-b from-[#0C1D33] to-[#060E1C] border-white/10 shadow-lg space-y-2.5 animate-fade-scale">
           <div className="flex items-center gap-2">
-            {scanStatus.type === 'SUCCESS' && <CheckCircle2 size={18} color="#4FF0D6" />}
+            {scanStatus.type === 'SUCCESS' && <CheckCircle2 size={18} color="#2563EB" />}
             {scanStatus.type === 'ERROR' && <AlertTriangle size={18} color="#EF4444" />}
             {scanStatus.type === 'PROCESSING' && <ShieldCheck size={18} color="#22D3EE" />}
 
             <h3
               className="text-xs font-extrabold m-0"
               style={{
-                color: scanStatus.type === 'SUCCESS' ? '#64F5DF' : scanStatus.type === 'ERROR' ? '#EF4444' : '#22D3EE'
+                color: scanStatus.type === 'SUCCESS' ? '#2563EB' : scanStatus.type === 'ERROR' ? '#EF4444' : '#22D3EE'
               }}
             >
               {scanStatus.title}
@@ -1397,7 +1403,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
             <button
               type="button"
               onClick={() => navigate('/wallet')}
-              className="btn-press w-full py-2.5 rounded-2xl border-none bg-gradient-to-r from-[#4FF0D6] to-[#22D3EE] text-slate-950 text-xs font-black cursor-pointer shadow-md"
+              className="btn-press w-full py-2.5 rounded-2xl border-none bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-slate-950 text-xs font-black cursor-pointer shadow-md"
             >
               Về Ví Số
             </button>
@@ -1411,7 +1417,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
                   setLivenessStampData(null);
                   setIsScanning(true);
                 }}
-                className="btn-press py-2.5 rounded-2xl border-none bg-gradient-to-r from-[#4FF0D6] to-[#22D3EE] text-slate-950 text-xs font-black cursor-pointer"
+                className="btn-press py-2.5 rounded-2xl border-none bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-slate-950 text-xs font-black cursor-pointer"
               >
                 Quét Lại
               </button>
@@ -1429,7 +1435,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
 
       {/* 7. HÀNG ĐỢI INDEXEDDB & DUAL-LAYER AUTO-SYNC */}
       {offlineQueue.length > 0 && (
-        <div className="rounded-3xl p-3.5 border border-cyan-500/40 bg-gradient-to-br from-[#0B1930] to-[#060E1E] flex items-center justify-between gap-2">
+        <div className="rounded-3xl p-3.5 border border-blue-200 bg-gradient-to-br from-[#0B1930] to-[#060E1E] flex items-center justify-between gap-2">
           <div className="text-xs font-bold text-white">
             Hàng Đợi Ngoại Tuyến ({offlineQueue.length} gói chữ ký)
           </div>

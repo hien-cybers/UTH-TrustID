@@ -46,7 +46,7 @@ export default function LockScreenModal({ onUnlockSuccess, studentName = 'Nguy�
         inset: 0,
         width: '100vw',
         height: '100dvh',
-        background: 'var(--bg-header)',
+        background: 'rgba(244, 247, 250, 0.96)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         display: 'flex',
@@ -63,30 +63,30 @@ export default function LockScreenModal({ onUnlockSuccess, studentName = 'Nguy�
           width: '64px',
           height: '64px',
           borderRadius: '22px',
-          background: 'rgba(79, 240, 214, 0.12)',
-          border: '1px solid rgba(79, 240, 214, 0.35)',
+          background: '#EFF6FF',
+          border: '1px solid #BFDBFE',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           marginBottom: '16px'
         }}
       >
-        <Lock size={30} color="#64F5DF" />
+        <Lock size={30} color="#2563EB" />
       </div>
 
-      <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '6px' }}>
-        Ứng Dụng Đã Khóa
+      <div style={{ fontSize: '18px', fontWeight: 700, color: '#0F172A', marginBottom: '6px' }}>
+        Mở Khóa Ví Danh Tính
       </div>
       <div
         style={{
-          fontSize: '12.5px',
-          color: 'var(--text-muted)',
+          fontSize: '13px',
+          color: '#475569',
           textAlign: 'center',
           marginBottom: '24px'
         }}
       >
-        Phiên đăng nhập tạm khóa để bảo vệ thẻ số của{' '}
-        <strong style={{ color: 'var(--text-main)' }}>{studentName}</strong>.
+        Xác thực bảo mật để truy cập thẻ số của{' '}
+        <strong style={{ color: '#0F172A' }}>{studentName}</strong>.
       </div>
 
       {/* Form nhập PIN chuẩn hóa */}
@@ -140,13 +140,14 @@ export default function LockScreenModal({ onUnlockSuccess, studentName = 'Nguy�
           disabled={pin.length !== 6}
           style={{
             width: '100%',
+            minHeight: '44px',
             padding: '12px',
-            borderRadius: '16px',
-            background: pin.length === 6 ? 'linear-gradient(135deg, #4FF0D6, #22D3EE)' : 'var(--bg-inset)',
-            color: pin.length === 6 ? '#040A14' : 'var(--text-dim)',
-            fontWeight: 800,
-            fontSize: '13px',
-            border: pin.length === 6 ? 'none' : '1px solid var(--border-hairline)',
+            borderRadius: '14px',
+            background: pin.length === 6 ? '#2563EB' : '#E2E8F0',
+            color: pin.length === 6 ? '#FFFFFF' : '#64748B',
+            fontWeight: 700,
+            fontSize: '13.5px',
+            border: 'none',
             cursor: pin.length === 6 ? 'pointer' : 'not-allowed',
             marginBottom: '12px'
           }}
@@ -162,18 +163,19 @@ export default function LockScreenModal({ onUnlockSuccess, studentName = 'Nguy�
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
-          background: 'rgba(79, 240, 214, 0.12)',
-          border: '1px solid rgba(79, 240, 214, 0.35)',
-          color: '#64F5DF',
+          minHeight: '44px',
+          background: '#FFFFFF',
+          border: '1px solid #BFDBFE',
+          color: '#2563EB',
           padding: '10px 20px',
           borderRadius: '999px',
-          fontSize: '12px',
-          fontWeight: 700,
+          fontSize: '12.5px',
+          fontWeight: 600,
           cursor: 'pointer'
         }}
       >
         <Fingerprint size={16} />
-        Mở khóa bằng FaceID / Vân tay
+        Mở khóa bằng Face ID / Vân tay
       </button>
 
       {/* Modal Face ID Apple / Native Biometric */}
@@ -186,7 +188,7 @@ export default function LockScreenModal({ onUnlockSuccess, studentName = 'Nguy�
         onCancel={() => setShowFaceModal(false)}
         onFallbackPin={() => setShowFaceModal(false)}
         studentName={studentName}
-        reason="Mở khóa bảo mật ứng dụng UTH-TrustID"
+        reason="Mở khóa Ví Danh Tính Sinh Viên"
       />
     </div>
   );

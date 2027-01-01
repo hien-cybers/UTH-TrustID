@@ -11,7 +11,8 @@ import {
   QrCode,
   BookOpen,
   CheckCircle2,
-  AlertTriangle
+  AlertTriangle,
+  ShieldCheck
 } from 'lucide-react';
 
 export default function ServicePortal() {
@@ -156,32 +157,32 @@ export default function ServicePortal() {
   return (
     <div className="page-enter space-y-3.5" style={{ width: '100%' }}>
       {/* 1. Header Cổng Dịch Vụ & Thanh Chuyển Tab Mềm Mại */}
-      <div className="rounded-[26px] p-4 border shadow-lg bg-gradient-to-br from-[#0F293A] via-[#0A1A2F] to-[#060E1C] border-teal-400/30 text-slate-100 space-y-3">
+      <div className="rounded-[26px] p-4 border shadow-lg bg-gradient-to-br from-white via-white to-white border-slate-200 text-slate-700 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#4FF0D6]/25 to-cyan-400/15 border border-[#4FF0D6]/40 flex items-center justify-center text-[#64F5DF] flex-shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#2563EB]/25 to-cyan-400/15 border border-blue-200 flex items-center justify-center text-[#2563EB] flex-shrink-0">
               <Building2 size={17} />
             </div>
-            <h2 className="text-sm font-extrabold text-white m-0 truncate">
+            <h2 className="text-sm font-extrabold text-[#0F172A] m-0 truncate">
               Dịch Vụ Số &amp; Thẩm Tra DID
             </h2>
           </div>
 
-          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#4FF0D6]/15 text-[#64F5DF] border border-[#4FF0D6]/35 flex items-center gap-1 flex-shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#64F5DF] animate-pulse" />
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-50 text-[#2563EB] border border-blue-200 flex items-center gap-1 flex-shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-pulse" />
             ONLINE
           </span>
         </div>
 
         {/* 3 Tab Điều Hướng Sinh Viên (Bo tròn kiểu Pill mềm mại) */}
-        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-[#050A14] border border-white/10">
+        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-[#F4F7FA] border border-slate-200">
           <button
             type="button"
             onClick={() => switchTab('lookup')}
             className={`py-2 px-2 rounded-full text-[11px] font-bold transition-all cursor-pointer border-none flex items-center justify-center gap-1.5 ${
               activeTab === 'lookup'
-                ? 'bg-gradient-to-r from-[#4FF0D6] to-[#22D3EE] text-slate-950 font-extrabold shadow-md'
-                : 'bg-transparent text-slate-300 hover:text-white'
+                ? 'bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-white font-extrabold shadow-md'
+                : 'bg-transparent text-slate-600 hover:text-[#0F172A]'
             }`}
           >
             <Search size={13} />
@@ -193,8 +194,8 @@ export default function ServicePortal() {
             onClick={() => switchTab('services')}
             className={`py-2 px-2 rounded-full text-[11px] font-bold transition-all cursor-pointer border-none flex items-center justify-center gap-1.5 ${
               activeTab === 'services'
-                ? 'bg-gradient-to-r from-[#4FF0D6] to-[#22D3EE] text-slate-950 font-extrabold shadow-md'
-                : 'bg-transparent text-slate-300 hover:text-white'
+                ? 'bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-white font-extrabold shadow-md'
+                : 'bg-transparent text-slate-600 hover:text-[#0F172A]'
             }`}
           >
             <FileText size={13} />
@@ -206,8 +207,8 @@ export default function ServicePortal() {
             onClick={() => switchTab('weblogin')}
             className={`py-2 px-2 rounded-full text-[11px] font-bold transition-all cursor-pointer border-none flex items-center justify-center gap-1.5 ${
               activeTab === 'weblogin'
-                ? 'bg-gradient-to-r from-[#4FF0D6] to-[#22D3EE] text-slate-950 font-extrabold shadow-md'
-                : 'bg-transparent text-slate-300 hover:text-white'
+                ? 'bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-white font-extrabold shadow-md'
+                : 'bg-transparent text-slate-600 hover:text-[#0F172A]'
             }`}
           >
             <QrCode size={13} />
@@ -218,10 +219,10 @@ export default function ServicePortal() {
 
       {/* TAB 1: TRA CỨU THẺ SINH VIÊN SỐ */}
       {activeTab === 'lookup' && (
-        <div className="rounded-[26px] p-4 border shadow-lg bg-gradient-to-b from-[#0C1D33] to-[#060E1C] border-white/10 text-slate-100 space-y-3 animate-fade-scale">
+        <div className="rounded-[26px] p-4 border shadow-lg bg-gradient-to-b from-white to-white border-slate-200 text-slate-700 space-y-3 animate-fade-scale">
           <div className="flex items-center gap-2">
-            <Search size={15} className="text-[#64F5DF]" />
-            <h3 className="text-xs font-extrabold text-white m-0">
+            <Search size={15} className="text-[#2563EB]" />
+            <h3 className="text-xs font-extrabold text-[#0F172A] m-0">
               Tra Cứu Thẻ Sinh Viên Số (DID)
             </h3>
           </div>
@@ -243,7 +244,7 @@ export default function ServicePortal() {
             <button
               type="button"
               onClick={() => handleLookup()}
-              className="btn-press px-4 py-2.5 rounded-2xl border-none bg-gradient-to-r from-[#4FF0D6] to-[#22D3EE] text-slate-950 text-xs font-extrabold cursor-pointer shadow-md flex-shrink-0"
+              className="btn-press px-4 py-2.5 rounded-2xl border-none bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-white text-xs font-extrabold cursor-pointer shadow-md flex-shrink-0"
             >
               Kiểm Tra
             </button>
@@ -261,8 +262,8 @@ export default function ServicePortal() {
                 }}
                 className={`px-3 py-1 rounded-full border font-mono text-[10.5px] cursor-pointer transition-all ${
                   searchMssv === id
-                    ? 'bg-gradient-to-r from-[#4FF0D6] to-[#22D3EE] border-transparent text-slate-950 font-extrabold shadow-sm'
-                    : 'bg-[#050A14] border-white/10 hover:border-[#4FF0D6]/40 text-slate-300 font-semibold'
+                    ? 'bg-gradient-to-r from-[#2563EB] to-[#2563EB] border-transparent text-white font-extrabold shadow-sm'
+                    : 'bg-[#F4F7FA] border-slate-200 hover:border-blue-200 text-slate-600 font-semibold'
                 }`}
               >
                 {id}
@@ -275,8 +276,8 @@ export default function ServicePortal() {
             <div
               className={`rounded-[22px] p-4 border text-xs animate-fade-scale ${
                 searchResult.notFound
-                  ? 'bg-rose-950/30 border-rose-500/40 text-rose-300'
-                  : 'bg-[#050B16] border-teal-400/30 text-slate-200 space-y-2.5'
+                  ? 'bg-rose-50 border-rose-500/40 text-rose-600'
+                  : 'bg-[#F4F7FA] border-slate-200 text-slate-700 space-y-2.5'
               }`}
             >
               {searchResult.notFound ? (
@@ -288,16 +289,16 @@ export default function ServicePortal() {
                 </div>
               ) : (
                 <>
-                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
                     <div>
-                      <strong className="text-sm text-white">{searchResult.fullName}</strong>{' '}
-                      <span className="text-[#64F5DF] font-mono text-xs">({searchResult.studentId})</span>
+                      <strong className="text-sm text-[#0F172A]">{searchResult.fullName}</strong>{' '}
+                      <span className="text-[#2563EB] font-mono text-xs">({searchResult.studentId})</span>
                     </div>
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
                         searchResult.cardStatus === 'Active'
-                          ? 'bg-[#4FF0D6]/15 border-[#4FF0D6]/35 text-[#64F5DF]'
-                          : 'bg-rose-500/20 border-rose-500/40 text-rose-300'
+                          ? 'bg-blue-50 border-blue-200 text-[#2563EB]'
+                          : 'bg-rose-500/20 border-rose-500/40 text-rose-600'
                       }`}
                     >
                       ● {searchResult.cardStatus === 'Active' ? 'Hợp lệ' : 'Đã thu hồi'}
@@ -306,17 +307,17 @@ export default function ServicePortal() {
 
                   <div className="space-y-1 text-[11px]">
                     <div>
-                      Ngành: <b className="text-white">{searchResult.major}</b> • {searchResult.faculty}
+                      Ngành: <b className="text-[#0F172A]">{searchResult.major}</b> • {searchResult.faculty}
                     </div>
-                    <div className="font-mono text-[10.5px] text-slate-400 break-all">
-                      DID: <span className="text-[#64F5DF]">{searchResult.walletAddress}</span>
+                    <div className="font-mono text-[10.5px] text-slate-500 break-all">
+                      DID: <span className="text-[#2563EB]">{searchResult.walletAddress}</span>
                     </div>
-                    <div className="font-mono text-[10.5px] text-slate-400">
-                      Merkle Root: <span className="text-emerald-400">{searchResult.merkleRoot.slice(0, 24)}...</span>
+                    <div className="font-mono text-[10.5px] text-slate-500">
+                      Merkle Root: <span className="text-emerald-600">{searchResult.merkleRoot.slice(0, 24)}...</span>
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-white/10 flex items-center gap-1.5 text-[11px] font-bold text-[#64F5DF]">
+                  <div className="pt-2 border-t border-slate-200 flex items-center gap-1.5 text-[11px] font-bold text-[#2563EB]">
                     <CheckCircle2 size={14} />
                     <span>Đã xác thực Merkle Registry UTH</span>
                   </div>
@@ -327,91 +328,131 @@ export default function ServicePortal() {
         </div>
       )}
 
-      {/* TAB 2: TIỆN ÍCH HỌC VỤ MỘT CHẠM (BO GÓC MỀM MẠI & GRADIENT MINT-CYAN) */}
+      {/* TAB 2: TIỆN ÍCH HỌC VỤ MỘT CHẠM (LIGHT MODE CHUẨN UI/UX PRO MAX) */}
       {activeTab === 'services' && (
-        <div className="rounded-[26px] p-4 border shadow-lg bg-gradient-to-b from-[#0C1D33] to-[#060E1C] border-white/10 text-slate-100 space-y-3 animate-fade-scale">
-          {serviceActionMsg && (
-            <div className="rounded-2xl p-3.5 bg-[#4FF0D6]/10 border border-[#4FF0D6]/35 text-[#64F5DF] text-xs space-y-1 animate-fade-scale">
-              <div className="font-extrabold flex items-center gap-1.5 text-[#64F5DF]">
-                <CheckCircle2 size={14} />
-                <span>{serviceActionMsg.title}</span>
+        <div className="space-y-3 animate-fade-scale">
+          {/* Thẻ trạng thái Bảo mật phần cứng (ảnh 6) */}
+          <div className="rounded-2xl p-4 border border-slate-200 bg-white shadow-xs space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#10B981]">
+                  <ShieldCheck size={18} />
+                </div>
+                <div>
+                  <div className="text-[13px] font-bold text-[#0F172A]">Bảo Mật Phần Cứng • Secure Enclave</div>
+                  <div className="text-[11px] text-slate-500">Khóa riêng tư được bảo vệ cục bộ trên thiết bị</div>
+                </div>
               </div>
-              <div className="text-[11px] text-slate-200">{serviceActionMsg.detail}</div>
+              <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#10B981] text-[10.5px] font-semibold shrink-0">
+                FIDO2 Bật
+              </span>
             </div>
-          )}
+          </div>
 
-          <div className="grid grid-cols-1 gap-2.5">
-            {/* Dịch vụ 1: Thư viện số */}
-            <div className="rounded-[22px] p-3.5 bg-[#050B16] border border-white/10 hover:border-teal-400/30 transition-all flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-[#4FF0D6]/15 border border-[#4FF0D6]/35 flex items-center justify-center text-[#64F5DF] flex-shrink-0">
-                  <BookOpen size={19} />
+          <div className="rounded-2xl p-4 border border-slate-200 shadow-xs bg-white text-slate-700 space-y-3">
+            {serviceActionMsg && (
+              <div className="rounded-xl p-3 bg-blue-50 border border-blue-200 text-[#2563EB] text-xs space-y-1 animate-fade-scale">
+                <div className="font-bold flex items-center gap-1.5 text-[#2563EB]">
+                  <CheckCircle2 size={14} />
+                  <span>{serviceActionMsg.title}</span>
                 </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-extrabold text-white truncate">
-                    Thư Viện Số UTH
-                  </div>
-                  <div className="text-[10.5px] text-slate-400 truncate">
-                    Mượn giáo trình &amp; mở cửa phòng tự học
-                  </div>
-                </div>
+                <div className="text-[11.5px] text-slate-700">{serviceActionMsg.detail}</div>
               </div>
-              <button
-                type="button"
-                onClick={() => handleServiceRequest('library')}
-                className="btn-press px-3.5 py-2 rounded-full bg-gradient-to-r from-[#4FF0D6] to-[#22D3EE] text-slate-950 text-[11px] font-extrabold border-none cursor-pointer flex-shrink-0 shadow-sm"
-              >
-                Ký Xác Thực
-              </button>
-            </div>
+            )}
 
-            {/* Dịch vụ 2: Giấy xác nhận sinh viên */}
-            <div className="rounded-[22px] p-3.5 bg-[#050B16] border border-white/10 hover:border-teal-400/30 transition-all flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-300 flex-shrink-0">
-                  <FileText size={19} />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-extrabold text-white truncate">
-                    Giấy Xác Nhận Sinh Viên
+            <div className="grid grid-cols-1 gap-2.5">
+              {/* Dịch vụ 1: Thư viện số */}
+              <div className="rounded-xl p-3.5 bg-[#F4F7FA] border border-slate-200/80 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#2563EB] flex-shrink-0">
+                    <BookOpen size={18} />
                   </div>
-                  <div className="text-[10.5px] text-slate-400 truncate">
-                    Cấp bản điện tử có chữ ký số &amp; QR
+                  <div className="min-w-0">
+                    <div className="text-[13px] font-bold text-[#0F172A] truncate">
+                      Thư Viện Số UTH
+                    </div>
+                    <div className="text-[11px] text-slate-600 truncate">
+                      Mượn giáo trình &amp; mở cửa phòng tự học
+                    </div>
                   </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => handleServiceRequest('library')}
+                  className="btn-press min-h-[38px] px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-[11.5px] font-semibold border-none cursor-pointer flex-shrink-0"
+                >
+                  Ký xác thực
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => handleServiceRequest('student_cert')}
-                className="btn-press px-3.5 py-2 rounded-full bg-gradient-to-r from-[#4FF0D6] to-[#22D3EE] text-slate-950 text-[11px] font-extrabold border-none cursor-pointer flex-shrink-0 shadow-sm"
-              >
-                Cấp Ngay
-              </button>
-            </div>
 
-            {/* Dịch vụ 3: Thẻ dự thi điện tử */}
-            <div className="rounded-[22px] p-3.5 bg-[#050B16] border border-white/10 hover:border-teal-400/30 transition-all flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-300 flex-shrink-0">
-                  <CheckCircle2 size={19} />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-extrabold text-white truncate">
-                    Thẻ Dự Thi Học Kỳ
+              {/* Dịch vụ 2: Giấy xác nhận sinh viên */}
+              <div className="rounded-xl p-3.5 bg-[#F4F7FA] border border-slate-200/80 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#2563EB] flex-shrink-0">
+                    <FileText size={18} />
                   </div>
-                  <div className="text-[10.5px] text-slate-400 truncate">
-                    Đối soát tư cách dự thi &amp; phòng thi
+                  <div className="min-w-0">
+                    <div className="text-[13px] font-bold text-[#0F172A] truncate">
+                      Giấy Xác Nhận Sinh Viên
+                    </div>
+                    <div className="text-[11px] text-slate-600 truncate">
+                      Cấp bản điện tử có chữ ký số &amp; QR
+                    </div>
                   </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => handleServiceRequest('student_cert')}
+                  className="btn-press min-h-[38px] px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-[11.5px] font-semibold border-none cursor-pointer flex-shrink-0"
+                >
+                  Cấp ngay
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => handleServiceRequest('exam_pass')}
-                className="btn-press px-3.5 py-2 rounded-full bg-gradient-to-r from-[#4FF0D6] to-[#22D3EE] text-slate-950 text-[11px] font-extrabold border-none cursor-pointer flex-shrink-0 shadow-sm"
-              >
-                Đồng Bộ
-              </button>
+
+              {/* Dịch vụ 3: Thẻ dự thi điện tử */}
+              <div className="rounded-xl p-3.5 bg-[#F4F7FA] border border-slate-200/80 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-[#10B981] flex-shrink-0">
+                    <CheckCircle2 size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[13px] font-bold text-[#0F172A] truncate">
+                      Thẻ Dự Thi Học Kỳ
+                    </div>
+                    <div className="text-[11px] text-slate-600 truncate">
+                      Đối soát tư cách dự thi &amp; phòng thi
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleServiceRequest('exam_pass')}
+                  className="btn-press min-h-[38px] px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-[11.5px] font-semibold border-none cursor-pointer flex-shrink-0"
+                >
+                  Đồng bộ
+                </button>
+              </div>
             </div>
+          </div>
+
+          {/* Cảnh báo Thu hồi khóa khẩn cấp (ảnh 6) */}
+          <div className="rounded-2xl p-4 bg-amber-50 border border-amber-200 space-y-2.5">
+            <div className="flex items-start gap-2.5">
+              <AlertTriangle size={18} className="text-[#F59E0B] shrink-0 mt-0.5" />
+              <div>
+                <div className="text-[13px] font-bold text-amber-900">Bảo Mật Thiết Bị &amp; Thu Hồi Khóa</div>
+                <p className="text-[11.5px] text-amber-800 m-0 mt-0.5">
+                  Vô hiệu hóa khóa tức thì nếu bạn làm mất điện thoại hoặc nghi ngờ bị lộ.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => switchTab('weblogin')}
+              className="w-full min-h-[40px] py-2 px-4 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold border-none cursor-pointer"
+            >
+              Yêu Cầu Thu Hồi Khóa
+            </button>
           </div>
         </div>
       )}
