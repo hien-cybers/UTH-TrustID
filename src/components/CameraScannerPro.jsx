@@ -255,7 +255,7 @@ const CameraScannerPro = memo(function CameraScannerPro({ onClose, onScanSuccess
 
   return (
     <div
-      className="rounded-[26px] bg-gradient-to-b from-[#0C1D33] to-[#060E1C] border border-teal-400/30 p-4 shadow-lg"
+      className="rounded-[24px] bg-white border border-slate-200/90 p-4 shadow-[0_10px_28px_-12px_rgba(15,23,42,0.08)] font-sans text-[#0F172A]"
       style={{
         position: 'relative',
         width: '100%',
@@ -265,38 +265,35 @@ const CameraScannerPro = memo(function CameraScannerPro({ onClose, onScanSuccess
       {/* Canvas ẩn phục vụ giải mã khung hình jsQR */}
       <canvas ref={canvasRef} style={{ display: 'none' }} />
 
-      {/* Header Modal */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', fontWeight: 800, color: '#F8FAFC' }}>
-          <Camera size={16} color="#64F5DF" />
-          <span>Khung Ngắm Camera QR</span>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center gap-2 text-[14px] font-bold text-[#0F172A]">
+          <Camera size={17} className="text-[var(--student-primary,#1E3A5F)]" />
+          <span>Khung ngắm Camera QR</span>
         </div>
         {onClose && (
           <button
+            type="button"
             onClick={() => {
               stopCamera();
               if (onCloseRef.current) onCloseRef.current();
             }}
-            style={{ background: 'transparent', border: 'none', color: '#94A3B8', cursor: 'pointer', padding: 4 }}
+            aria-label="Đóng camera"
+            className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 border-none cursor-pointer flex items-center justify-center transition-colors"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         )}
       </div>
 
       {/* Khung chứa Camera */}
-      <div style={{
-        position: 'relative',
-        width: '100%',
-        aspectRatio: '1 / 1',
-        borderRadius: '22px',
-        overflow: 'hidden',
-        background: '#030812',
-        border: '1px solid rgba(79, 240, 214, 0.25)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }}>
+      <div
+        className={`relative w-full aspect-square rounded-[20px] overflow-hidden border flex items-center justify-center ${
+          errorMsg
+            ? 'bg-[#F8FAFC] border-slate-200'
+            : 'bg-slate-900 border-slate-200'
+        }`}
+      >
         {/* Thẻ Video tối ưu cho Safari iOS: BẮT BUỘC có autoPlay, playsInline, muted */}
         <video
           ref={videoRef}
@@ -313,22 +310,26 @@ const CameraScannerPro = memo(function CameraScannerPro({ onClose, onScanSuccess
 
         {/* Khung ngắm định vị qrbox 220x220 căn tâm tuyệt đối và vạch quét laser */}
         {!errorMsg && (
-          <div style={{
-            position: 'absolute',
-            inset: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            pointerEvents: 'none'
-          }}>
-            <div style={{
-              position: 'relative',
-              width: '216px',
-              height: '216px',
-              border: '2px dashed rgba(79, 240, 214, 0.78)',
-              borderRadius: '22px',
-              boxShadow: '0 0 0 9999px rgba(2, 6, 23, 0.35)'
-            }}>
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              pointerEvents: 'none'
+            }}
+          >
+            <div
+              style={{
+                position: 'relative',
+                width: '216px',
+                height: '216px',
+                border: '2px dashed rgba(255, 255, 255, 0.85)',
+                borderRadius: '22px',
+                boxShadow: '0 0 0 9999px rgba(15, 23, 42, 0.35)'
+              }}
+            >
               <div
                 className="laser-bar"
                 style={{
@@ -336,51 +337,46 @@ const CameraScannerPro = memo(function CameraScannerPro({ onClose, onScanSuccess
                   left: '6%',
                   width: '88%',
                   height: '2.5px',
-                  background: 'linear-gradient(90deg, transparent, #4FF0D6, #22D3EE, transparent)',
-                  boxShadow: '0 0 12px #4FF0D6'
+                  background: 'linear-gradient(90deg, transparent, #38BDF8, #2563EB, transparent)',
+                  boxShadow: '0 0 12px rgba(37, 99, 235, 0.7)'
                 }}
               />
             </div>
           </div>
         )}
 
-        {/* Thông báo lỗi nếu bị Safari từ chối quyền + Nút Thử Bật Lại Camera */}
+        {/* Thông báo lỗi sáng rõ nét + Nút Thử bật lại Camera */}
         {errorMsg && (
-          <div style={{ padding: '20px', textAlign: 'center', color: '#EF4444', fontSize: '12px', lineHeight: 1.5 }}>
-            <AlertCircle size={32} style={{ margin: '0 auto 10px', display: 'block' }} />
-            <div style={{ marginBottom: '10px', fontWeight: 600 }}>{errorMsg}</div>
-            <div style={{ fontSize: '10.5px', color: '#94A3B8', marginBottom: '12px', lineHeight: 1.45 }}>
-              Mẹo iPhone: Bấm biểu tượng <b>aA</b> trên thanh địa chỉ Safari &rarr; <b>Cài đặt trang web</b> &rarr; <b>Camera: Cho phép</b>.
+          <div className="p-6 text-center space-y-3 max-w-[300px]">
+            <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 mx-auto flex items-center justify-center">
+              <AlertCircle size={24} />
+            </div>
+            <div className="text-[13px] font-semibold text-rose-700 leading-relaxed">
+              {errorMsg}
+            </div>
+            <div className="text-[11.5px] text-slate-600 leading-relaxed">
+              Mẹo iPhone: Bấm biểu tượng <b className="text-[#0F172A]">aA</b> trên thanh địa chỉ Safari &rarr;{' '}
+              <b className="text-[#0F172A]">Cài đặt trang web</b> &rarr;{' '}
+              <b className="text-[#0F172A]">Camera: Cho phép</b>.
             </div>
             <button
+              type="button"
               onClick={() => {
                 stopCamera();
                 startCamera();
               }}
-              style={{
-                padding: '8px 14px',
-                borderRadius: '10px',
-                border: '1px solid rgba(56, 189, 248, 0.4)',
-                background: 'rgba(56, 189, 248, 0.15)',
-                color: '#38BDF8',
-                fontSize: '11.5px',
-                fontWeight: 700,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                cursor: 'pointer'
-              }}
+              className="btn-press px-4 py-2.5 rounded-xl border border-[var(--student-primary-border,#BFDBFE)] bg-[var(--student-primary-soft,#EFF6FF)] text-[var(--student-primary,#1E3A5F)] text-xs font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
-              <RefreshCw size={13} />
-              <span>Thử Bật Lại Camera</span>
+              <RefreshCw size={14} />
+              <span>Thử bật lại Camera</span>
             </button>
           </div>
         )}
       </div>
 
       {!errorMsg && (
-        <div style={{ marginTop: '10px', textAlign: 'center', fontSize: '11.5px', color: '#94A3B8' }}>
-          Căn chỉnh mã QR Challenge vào giữa khung ngắm
+        <div className="mt-2.5 text-center text-xs font-medium text-slate-500">
+          Căn chỉnh mã QR vào giữa khung ngắm để tự động quét
         </div>
       )}
     </div>

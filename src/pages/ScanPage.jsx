@@ -1342,23 +1342,23 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
             onClose={handleCloseCamera}
           />
 
-          {/* Khối nút Quét Thử & Nhập PIN tách riêng thành 1 cụm độc lập cách khung Camera 16px */}
-          <div className="p-3.5 rounded-[26px] bg-gradient-to-b from-[#0C1D33] to-[#060E1C] border border-white/10 shadow-lg grid grid-cols-3 gap-2.5">
+          {/* Khối nút Quét Thử & Nhập PIN đồng bộ Light Academic + biến màu động */}
+          <div className="p-3.5 rounded-[24px] bg-white border border-slate-200/90 shadow-[0_10px_28px_-12px_rgba(15,23,42,0.08)] grid grid-cols-3 gap-2.5">
             {/* Nút Quét Điểm Danh Nhanh */}
             <button
               type="button"
               onClick={() => handleScanSuccess(`UTH_ID:SES_A2301:NONCE_${Date.now().toString(36).toUpperCase()}:10.7992:106.7056`)}
-              className="btn-press col-span-2 py-3 px-3 rounded-2xl border-none bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-slate-950 text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-[0_6px_18px_rgba(37, 99, 235,0.28)]"
+              className="btn-press col-span-2 h-12 px-3 rounded-2xl border-none bg-[var(--student-primary,#1E3A5F)] hover:bg-[var(--student-primary-hover,#162C4A)] text-white text-[13px] font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-sm transition-colors"
             >
               <Zap size={15} />
-              <span>Quét Thử Điểm Danh</span>
+              <span>Quét thử điểm danh</span>
             </button>
 
             {/* Nút Mở Bộ Nhập PIN Dự Phòng 6 Ô Số */}
             <button
               type="button"
               onClick={handleOpenCameraPinBackup}
-              className="btn-press py-3 px-2.5 rounded-2xl border border-blue-200 bg-[#050A14] hover:bg-blue-50 text-[#2563EB] text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
+              className="btn-press h-12 px-2.5 rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100 text-[var(--student-primary,#1E3A5F)] text-[13px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
               <KeyRound size={14} />
               <span>Nhập PIN</span>
@@ -1385,25 +1385,30 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
         />
       )}
 
-      {/* 6. KẾT QUẢ XỬ LÝ ĐIỂM DANH */}
+      {/* 6. KẾT QUẢ XỬ LÝ ĐIỂM DANH (LIGHT ACADEMIC) */}
       {scanStatus && (
-        <div className="rounded-[26px] p-4 border bg-gradient-to-b from-[#0C1D33] to-[#060E1C] border-white/10 shadow-lg space-y-2.5 animate-fade-scale">
+        <div className="rounded-[24px] p-4 border bg-white border-slate-200/90 shadow-xs space-y-3 animate-fade-scale">
           <div className="flex items-center gap-2">
-            {scanStatus.type === 'SUCCESS' && <CheckCircle2 size={18} color="#2563EB" />}
-            {scanStatus.type === 'ERROR' && <AlertTriangle size={18} color="#EF4444" />}
-            {scanStatus.type === 'PROCESSING' && <ShieldCheck size={18} color="#22D3EE" />}
+            {scanStatus.type === 'SUCCESS' && <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />}
+            {scanStatus.type === 'ERROR' && <AlertTriangle size={18} className="text-rose-600 shrink-0" />}
+            {scanStatus.type === 'PROCESSING' && <ShieldCheck size={18} className="text-[var(--student-primary,#1E3A5F)] shrink-0" />}
 
             <h3
-              className="text-xs font-extrabold m-0"
+              className="text-[13px] font-bold m-0"
               style={{
-                color: scanStatus.type === 'SUCCESS' ? '#2563EB' : scanStatus.type === 'ERROR' ? '#EF4444' : '#22D3EE'
+                color:
+                  scanStatus.type === 'SUCCESS'
+                    ? '#047857'
+                    : scanStatus.type === 'ERROR'
+                      ? '#BE123C'
+                      : 'var(--student-primary, #1E3A5F)'
               }}
             >
               {scanStatus.title}
             </h3>
           </div>
 
-          <p className="text-[11.5px] text-slate-300 m-0 leading-relaxed">
+          <p className="text-xs text-slate-600 m-0 leading-relaxed">
             {scanStatus.message}
           </p>
 
@@ -1411,7 +1416,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
             <button
               type="button"
               onClick={() => navigate('/wallet')}
-              className="btn-press w-full py-2.5 rounded-2xl border-none bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-slate-950 text-xs font-black cursor-pointer shadow-md"
+              className="btn-press w-full h-11 rounded-xl border-none bg-[var(--student-primary,#1E3A5F)] hover:bg-[var(--student-primary-hover,#162C4A)] text-white text-[13px] font-semibold cursor-pointer shadow-xs"
             >
               Về Ví Số
             </button>
@@ -1425,14 +1430,14 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
                   setLivenessStampData(null);
                   setIsScanning(true);
                 }}
-                className="btn-press py-2.5 rounded-2xl border-none bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-slate-950 text-xs font-black cursor-pointer"
+                className="btn-press h-11 rounded-xl border-none bg-[var(--student-primary,#1E3A5F)] hover:bg-[var(--student-primary-hover,#162C4A)] text-white text-[13px] font-semibold cursor-pointer"
               >
-                Quét Lại
+                Quét lại
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/wallet')}
-                className="btn-press py-2.5 rounded-2xl border border-white/10 bg-[#050A14] text-slate-200 text-xs font-bold cursor-pointer"
+                className="btn-press h-11 rounded-xl border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100 text-slate-700 text-[13px] font-semibold cursor-pointer"
               >
                 Về Ví Số
               </button>
@@ -1443,24 +1448,24 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
 
       {/* 7. HÀNG ĐỢI INDEXEDDB & DUAL-LAYER AUTO-SYNC */}
       {offlineQueue.length > 0 && (
-        <div className="rounded-3xl p-3.5 border border-blue-200 bg-gradient-to-br from-[#0B1930] to-[#060E1E] flex items-center justify-between gap-2">
-          <div className="text-xs font-bold text-white">
-            Hàng Đợi Ngoại Tuyến ({offlineQueue.length} gói chữ ký)
+        <div className="rounded-2xl p-3.5 border border-slate-200 bg-white shadow-xs flex items-center justify-between gap-2">
+          <div className="text-xs font-semibold text-[#0F172A]">
+            Hàng đợi ngoại tuyến ({offlineQueue.length} gói chữ ký)
           </div>
           <button
             type="button"
             onClick={handleBackgroundSync}
             disabled={syncingOffline}
-            className="btn-press px-3 py-1.5 rounded-xl border-none bg-cyan-400 text-slate-950 text-[10.5px] font-extrabold flex items-center gap-1 cursor-pointer flex-shrink-0"
+            className="btn-press px-3.5 py-2 rounded-xl border-none bg-[var(--student-primary,#1E3A5F)] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer flex-shrink-0"
           >
             <RefreshCw size={12} />
-            <span>{syncingOffline ? 'Đang Sync...' : 'Đồng Bộ'}</span>
+            <span>{syncingOffline ? 'Đang đồng bộ...' : 'Đồng bộ'}</span>
           </button>
         </div>
       )}
 
       {syncMessage && (
-        <div className="text-[11px] text-emerald-400 font-semibold text-center">
+        <div className="text-xs text-emerald-700 font-semibold text-center">
           {syncMessage}
         </div>
       )}
