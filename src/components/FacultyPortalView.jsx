@@ -2368,7 +2368,7 @@ export default function FacultyPortalView({
                 )}
 
                 {liveStageToolTab === 'RADAR' && (
-                  <div className="rounded-2xl overflow-hidden border border-slate-200">
+                  <div className="w-full">
                     <GoogleMapsLiveView
                       sessionConfig={sessionConfig}
                       attendees={attendees}

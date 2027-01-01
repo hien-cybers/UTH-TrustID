@@ -1,7 +1,17 @@
-// src/components/GoogleMapsLiveView.jsx - Bản đồ Google Maps Vệ tinh & Đường phố Thời gian thực (Định vị đa điểm Sinh viên + Vòng bán kính Geofencing Haversine + Google Maps Iframe Embed)
+// src/components/GoogleMapsLiveView.jsx - Bản đồ Google Maps Vệ tinh & Đường phố Thời gian thực (Light Academic Style)
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import {
+  Globe,
+  Map as MapIcon,
+  MapPin,
+  Crosshair,
+  Search,
+  Building2,
+  ExternalLink,
+  Layers
+} from 'lucide-react';
 
 export default function GoogleMapsLiveView({
   sessionConfig,
@@ -16,11 +26,10 @@ export default function GoogleMapsLiveView({
   const markersLayerRef = useRef(null);
   const markerMapRef = useRef(new Map());
 
-  // 'MULTI_PIN' (Bản đồ Google Maps Đa điểm có vòng bán kính R & tất cả SV) | 'GOOGLE_IFRAME' (Khung nhúng Google Maps Iframe trực tiếp)
-  const [viewMode, setViewMode] = useState('MULTI_PIN');
-  // 'SATELLITE' (Google Hybrid Vệ tinh + Tên đường: lyrs=y) | 'ROADMAP' (Google Đường phố: lyrs=m)
-  const [mapStyle, setMapStyle] = useState('SATELLITE');
+  const [viewMode, setViewMode] = useState('MULTI_PIN'); // 'MULTI_PIN' | 'GOOGLE_IFRAME'
+  const [mapStyle, setMapStyle] = useState('SATELLITE'); // 'SATELLITE' | 'ROADMAP'
 
+  const roomLabel = sessionConfig?.room || 'A2-301';
   const centerLat = Number(sessionConfig?.centerCoords?.lat || 10.7992);
   const centerLon = Number(sessionConfig?.centerCoords?.lon || 106.7056);
   const maxRadiusMeters = Number(sessionConfig?.maxRadiusMeters || 35);
@@ -29,13 +38,14 @@ export default function GoogleMapsLiveView({
   const iframeTargetLat = focusedStudent ? Number(focusedStudent.coords?.lat || centerLat) : centerLat;
   const iframeTargetLon = focusedStudent ? Number(focusedStudent.coords?.lon || centerLon) : centerLon;
   const iframeTargetLabel = focusedStudent
-    ? `${focusedStudent.name} (${focusedStudent.studentId}) - Cách phòng ${focusedStudent.distance}m`
-    : `Tâm phòng học ${sessionConfig?.room || 'A2-301'}`;
+    ? `${focusedStudent.name} (${focusedStudent.studentId}) – Cách phòng ${focusedStudent.distance}m`
+    : `Tâm phòng học ${roomLabel}`;
 
-  // Khởi tạo bản đồ Leaflet với lớp bản đồ Google Maps chính thức
+  // Khởi tạo bản đồ Leaflet với lớp Google Maps chính thức
   useEffect(() => {
-    if (viewMode !== 'MULTI_PIN' || !mapContainerRef.current) return;
+    if (viewMode !== 'MULTI_PIN' || !mapContainerRef.current) return undefined;
 
+    let sizeTimer = null;
     if (!mapInstanceRef.current) {
       const map = L.map(mapContainerRef.current, {
         center: [centerLat, centerLon],
@@ -55,9 +65,17 @@ export default function GoogleMapsLiveView({
       mapInstanceRef.current = map;
       tileLayerRef.current = tileLayer;
       markersLayerRef.current = markersLayer;
+
+      // Ép Leaflet đo lại kích thước container để bản đồ phủ kín 100% chiều cao khung
+      sizeTimer = setTimeout(() => {
+        try {
+          map.invalidateSize();
+        } catch {}
+      }, 120);
     }
 
     return () => {
+      if (sizeTimer) clearTimeout(sizeTimer);
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
@@ -65,7 +83,7 @@ export default function GoogleMapsLiveView({
         markersLayerRef.current = null;
       }
     };
-  }, [viewMode]);
+  }, [viewMode]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Đổi lớp bản đồ Vệ tinh (Hybrid) <-> Đường phố (Roadmap)
   useEffect(() => {
@@ -83,18 +101,18 @@ export default function GoogleMapsLiveView({
     layer.clearLayers();
     markerMapRef.current.clear();
 
-    // 1. Vẽ vòng tròn bán kính Geofencing cho phép (R mét)
+    // 1. Vòng tròn bán kính Geofencing cho phép (R mét)
     L.circle([centerLat, centerLon], {
       radius: maxRadiusMeters,
-      color: '#00F2FE',
+      color: '#2563EB',
       weight: 2.5,
-      opacity: 0.9,
-      fillColor: '#00F2FE',
+      opacity: 0.92,
+      fillColor: '#2563EB',
       fillOpacity: 0.14,
       dashArray: '6, 6'
     })
       .bindTooltip(
-        `Vùng Geofencing hợp lệ: R ≤ ${maxRadiusMeters}m (${sessionConfig?.room || 'A2-301'})`,
+        `Vùng Geofencing hợp lệ: R ≤ ${maxRadiusMeters}m (${roomLabel})`,
         { direction: 'top', sticky: true }
       )
       .addTo(layer);
@@ -111,29 +129,31 @@ export default function GoogleMapsLiveView({
           transform: translate(-50%, -50%);
         ">
           <div style="
-            width: 34px;
-            height: 34px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
-            background: rgba(6, 182, 212, 0.95);
-            border: 3px solid #ffffff;
-            box-shadow: 0 0 18px rgba(0, 242, 254, 0.9);
+            background: #1E3A5F;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 6px 18px rgba(30, 58, 95, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 16px;
+            color: #FFFFFF;
           ">🏫</div>
           <div style="
-            margin-top: 3px;
-            padding: 2px 6px;
-            border-radius: 6px;
-            background: rgba(4, 8, 20, 0.92);
-            border: 1px solid #00F2FE;
-            color: #00F2FE;
-            font-family: monospace;
-            font-size: 10px;
-            font-weight: 800;
+            margin-top: 4px;
+            padding: 2.5px 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1.5px solid #2563EB;
+            color: #1E3A5F;
+            font-family: Inter, system-ui, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
             white-space: nowrap;
-          ">TÂM ${sessionConfig?.room || 'A2-301'} (0m)</div>
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+          ">TÂM ${roomLabel} (0m)</div>
         </div>
       `,
       iconSize: [0, 0],
@@ -142,12 +162,12 @@ export default function GoogleMapsLiveView({
 
     L.marker([centerLat, centerLon], { icon: roomIcon })
       .bindPopup(`
-        <div style="font-family: system-ui, sans-serif; min-width: 200px; color: #0f172a;">
-          <div style="font-weight: 800; font-size: 13px; color: #0284c7; margin-bottom: 4px;">
-            🏫 Tâm Phòng Học: ${sessionConfig?.room || 'A2-301'}
+        <div style="font-family: Inter, system-ui, sans-serif; min-width: 220px; color: #0f172a;">
+          <div style="font-weight: 700; font-size: 14px; color: #1E3A5F; margin-bottom: 6px;">
+            🏫 Tâm Phòng Học: ${roomLabel}
           </div>
-          <div style="font-size: 11px; color: #334155; line-height: 1.5;">
-            <div><b>Học phần:</b> ${sessionConfig?.courseName || 'An toàn Mạng'}</div>
+          <div style="font-size: 12px; color: #334155; line-height: 1.6;">
+            <div><b>Học phần:</b> ${sessionConfig?.courseName || 'Trí tuệ nhân tạo'}</div>
             <div><b>Tọa độ tâm:</b> ${centerLat.toFixed(6)}, ${centerLon.toFixed(6)}</div>
             <div><b>Bán kính cho phép:</b> R ≤ ${maxRadiusMeters}m</div>
           </div>
@@ -155,17 +175,16 @@ export default function GoogleMapsLiveView({
       `)
       .addTo(layer);
 
-    // 3. Vẽ từng Sinh viên lên Google Maps kèm đường nối tới tâm phòng
+    // 3. Vẽ từng Sinh viên lên bản đồ kèm đường nối tới tâm phòng
     attendees.forEach((s) => {
       const sLat = Number(s.coords?.lat || centerLat);
       const sLon = Number(s.coords?.lon || centerLon);
       const isOutside = Number(s.distance || 0) > maxRadiusMeters;
       const isFocused = s.studentId === focusedStudentId;
-      const badgeColor = isOutside ? '#F43F5E' : '#10B981';
-      const borderColor = isFocused ? '#00F2FE' : badgeColor;
+      const badgeColor = isOutside ? '#E11D48' : '#059669';
+      const borderColor = isFocused ? '#2563EB' : badgeColor;
       const shortName = (s.name || 'SV').split(' ').slice(-2).join(' ');
 
-      // Đường nối từ vị trí Sinh viên tới Tâm phòng học
       L.polyline(
         [
           [centerLat, centerLon],
@@ -174,7 +193,7 @@ export default function GoogleMapsLiveView({
         {
           color: badgeColor,
           weight: isFocused ? 3 : 2,
-          opacity: 0.8,
+          opacity: 0.85,
           dashArray: isOutside ? '4, 6' : null
         }
       ).addTo(layer);
@@ -192,13 +211,13 @@ export default function GoogleMapsLiveView({
             z-index: ${isFocused ? 999 : 500};
           ">
             <div style="
-              width: ${isFocused ? '42px' : '36px'};
-              height: ${isFocused ? '42px' : '36px'};
+              width: ${isFocused ? '44px' : '38px'};
+              height: ${isFocused ? '44px' : '38px'};
               border-radius: 50%;
               border: 3px solid ${borderColor};
-              box-shadow: 0 0 16px ${badgeColor};
+              box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35);
               overflow: hidden;
-              background: #0f172a;
+              background: #FFFFFF;
             ">
               <img
                 src="${s.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120'}"
@@ -207,19 +226,19 @@ export default function GoogleMapsLiveView({
               />
             </div>
             <div style="
-              margin-top: 2px;
-              padding: 1.5px 6px;
-              border-radius: 6px;
-              background: ${isOutside ? 'rgba(136, 19, 55, 0.95)' : 'rgba(6, 78, 59, 0.95)'};
-              border: 1px solid ${badgeColor};
-              color: #ffffff;
-              font-family: monospace;
-              font-size: 10px;
-              font-weight: 800;
+              margin-top: 3px;
+              padding: 2px 8px;
+              border-radius: 8px;
+              background: ${isOutside ? '#FFF1F2' : '#ECFDF5'};
+              border: 1.5px solid ${badgeColor};
+              color: ${isOutside ? '#BE123C' : '#047857'};
+              font-family: Inter, system-ui, sans-serif;
+              font-size: 11px;
+              font-weight: 700;
               white-space: nowrap;
-              box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+              box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
             ">
-              ${isOutside ? '⚠️ ' : '🟢 '}${shortName} (${s.distance}m)
+              ${shortName} (${s.distance}m)
             </div>
           </div>
         `,
@@ -229,40 +248,40 @@ export default function GoogleMapsLiveView({
 
       const marker = L.marker([sLat, sLon], { icon: studentIcon })
         .bindPopup(`
-          <div style="font-family: system-ui, sans-serif; min-width: 220px; color: #0f172a;">
-            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-              <img src="${s.avatar}" style="width: 36px; height: 36px; border-radius: 8px; object-fit: cover;" />
+          <div style="font-family: Inter, system-ui, sans-serif; min-width: 230px; color: #0f172a;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <img src="${s.avatar}" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover;" />
               <div>
-                <div style="font-weight: 800; font-size: 13px; color: #0f172a;">${s.name}</div>
-                <div style="font-family: monospace; font-size: 11px; color: #0284c7; font-weight: 700;">MSSV: ${s.studentId}</div>
+                <div style="font-weight: 700; font-size: 13.5px; color: #0f172a;">${s.name}</div>
+                <div style="font-family: monospace; font-size: 11.5px; color: #2563EB; font-weight: 700;">MSSV: ${s.studentId}</div>
               </div>
             </div>
-            <div style="font-size: 11px; color: #334155; line-height: 1.6; border-top: 1px solid #e2e8f0; padding-top: 5px;">
-              <div><b>Trạng thái:</b> <span style="color: ${isOutside ? '#e11d48' : '#059669'}; font-weight: 800;">
+            <div style="font-size: 12px; color: #334155; line-height: 1.65; border-top: 1px solid #e2e8f0; padding-top: 6px;">
+              <div><b>Trạng thái:</b> <span style="color: ${isOutside ? '#e11d48' : '#059669'}; font-weight: 700;">
                 ${isOutside ? `Ngoài phòng học (${s.distance}m > ${maxRadiusMeters}m)` : `Trong phòng hợp lệ (${s.distance}m ≤ ${maxRadiusMeters}m)`}
               </span></div>
               <div><b>Tọa độ GPS:</b> ${sLat.toFixed(6)}, ${sLon.toFixed(6)}</div>
               <div><b>Mạng &amp; Thiết bị:</b> ${s.network || '4G/Wi-Fi'} • ${s.deviceId || 'EIP-191'}</div>
               <div><b>Giờ điểm danh:</b> ${s.checkInTime}</div>
             </div>
-            <div style="margin-top: 8px; display: flex; gap: 6px;">
+            <div style="margin-top: 10px;">
               <a
                 href="https://www.google.com/maps?q=${sLat},${sLon}"
                 target="_blank"
                 rel="noreferrer"
                 style="
-                  flex: 1;
+                  display: block;
                   text-align: center;
-                  padding: 5px 8px;
-                  border-radius: 6px;
-                  background: #0284c7;
+                  padding: 7px 10px;
+                  border-radius: 8px;
+                  background: #1E3A5F;
                   color: #ffffff;
-                  font-size: 11px;
-                  font-weight: 700;
+                  font-size: 12px;
+                  font-weight: 600;
                   text-decoration: none;
                 "
               >
-                🗺️ Mở Google Maps
+                Mở trên Google Maps
               </a>
             </div>
           </div>
@@ -274,7 +293,7 @@ export default function GoogleMapsLiveView({
 
       markerMapRef.current.set(s.studentId, { marker, lat: sLat, lon: sLon });
     });
-  }, [attendees, centerLat, centerLon, maxRadiusMeters, focusedStudentId, viewMode, sessionConfig]);
+  }, [attendees, centerLat, centerLon, maxRadiusMeters, focusedStudentId, viewMode, sessionConfig, roomLabel, onSelectStudent]);
 
   // Khi bấm chọn 1 Sinh viên cụ thể -> Bay (flyTo) tới đúng vị trí sinh viên đó và bật Popup
   useEffect(() => {
@@ -294,13 +313,15 @@ export default function GoogleMapsLiveView({
     }
   }, [focusedStudentId, centerLat, centerLon, viewMode]);
 
-  // Hàm căn chỉnh khung nhìn bao quát tất cả sinh viên + tâm phòng
   const handleFitAllBounds = () => {
     const map = mapInstanceRef.current;
     if (!map) return;
-    const points = [[centerLat, centerLon], ...attendees.map((s) => [Number(s.coords?.lat || centerLat), Number(s.coords?.lon || centerLon)])];
+    const points = [
+      [centerLat, centerLon],
+      ...attendees.map((s) => [Number(s.coords?.lat || centerLat), Number(s.coords?.lon || centerLon)])
+    ];
     if (points.length > 1) {
-      map.fitBounds(L.latLngBounds(points), { padding: [45, 45], maxZoom: 19 });
+      map.fitBounds(L.latLngBounds(points), { padding: [50, 50], maxZoom: 19 });
     } else {
       map.flyTo([centerLat, centerLon], 19);
     }
@@ -308,92 +329,112 @@ export default function GoogleMapsLiveView({
   };
 
   return (
-    <div className="flex-1 min-h-[480px] rounded-3xl bg-[#081226] border border-cyan-500/30 p-5 flex flex-col gap-3 relative overflow-hidden shadow-2xl">
-      {/* Thanh tiêu đề & Bộ công cụ điều khiển Google Maps */}
-      <div className="flex flex-wrap justify-between items-center gap-2">
-        <div>
-          <h3 className="text-sm font-bold text-white m-0 flex items-center gap-2">
-            <span>🌍 Bản Đồ Định Vị Google Maps Thời Gian Thực (Live Student GPS)</span>
+    <div className="w-full rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-5 sm:p-6 flex flex-col gap-4 shadow-2xs">
+      {/* Thanh tiêu đề & Bộ công cụ điều khiển sáng đồng bộ */}
+      <div className="flex flex-wrap justify-between items-center gap-3">
+        <div className="space-y-1">
+          <h3 className="text-base sm:text-lg font-bold text-[#1E3A5F] m-0 flex items-center gap-2">
+            <Globe className="w-5 h-5 text-[#2563EB] shrink-0" />
+            <span>Bản đồ định vị Google Maps thời gian thực</span>
           </h3>
-          <p className="text-xs text-slate-400 m-0">
-            Tâm phòng: <strong className="text-cyan-300">{sessionConfig?.room}</strong> ({centerLat.toFixed(5)}, {centerLon.toFixed(5)}) • Bán kính Geofencing: <strong className="text-emerald-400">R ≤ {maxRadiusMeters}m</strong>
+          <p className="text-sm text-slate-600 m-0 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>
+              Tâm phòng: <strong className="text-[#1E3A5F]">{roomLabel}</strong>{' '}
+              <span className="font-mono text-xs text-slate-500">
+                ({centerLat.toFixed(5)}, {centerLon.toFixed(5)})
+              </span>
+            </span>
+            <span className="text-slate-300">•</span>
+            <span>
+              Bán kính Geofencing:{' '}
+              <strong className="text-[#0D9488] font-mono">R ≤ {maxRadiusMeters}m</strong>
+            </span>
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {/* Chuyển đổi giữa Bản đồ Đa điểm (Tất cả SV + Vòng Geofence) và Google Maps Iframe Nhúng */}
-          <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 gap-1">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Chế độ hiển thị */}
+          <div className="inline-flex items-center bg-white p-1 rounded-xl border border-slate-200 shadow-2xs gap-1">
             <button
               type="button"
               onClick={() => setViewMode('MULTI_PIN')}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer border-none ${
+              className={`px-3.5 py-2 rounded-lg text-[13px] font-semibold transition-all cursor-pointer border-none inline-flex items-center gap-1.5 ${
                 viewMode === 'MULTI_PIN'
-                  ? 'bg-cyan-400 text-slate-950 shadow-sm'
-                  : 'bg-transparent text-slate-400 hover:text-white'
+                  ? 'bg-[#1E3A5F] text-white shadow-xs'
+                  : 'bg-transparent text-slate-600 hover:text-[#0F172A] hover:bg-slate-50'
               }`}
             >
-              🛰️ Bản Đồ Đa Điểm ({attendees.length} SV)
+              <MapPin className="w-3.5 h-3.5" />
+              <span>Bản đồ đa điểm ({attendees.length} SV)</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode('GOOGLE_IFRAME')}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer border-none ${
+              className={`px-3.5 py-2 rounded-lg text-[13px] font-semibold transition-all cursor-pointer border-none inline-flex items-center gap-1.5 ${
                 viewMode === 'GOOGLE_IFRAME'
-                  ? 'bg-emerald-400 text-slate-950 shadow-sm'
-                  : 'bg-transparent text-slate-400 hover:text-white'
+                  ? 'bg-[#0D9488] text-white shadow-xs'
+                  : 'bg-transparent text-slate-600 hover:text-[#0F172A] hover:bg-slate-50'
               }`}
             >
-              🗺️ Google Maps Embed
+              <MapIcon className="w-3.5 h-3.5" />
+              <span>Google Maps Embed</span>
             </button>
           </div>
 
-          {/* Chuyển đổi lớp Vệ tinh / Đường phố */}
-          <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 gap-1">
+          {/* Lớp bản đồ */}
+          <div className="inline-flex items-center bg-white p-1 rounded-xl border border-slate-200 shadow-2xs gap-1">
             <button
               type="button"
               onClick={() => setMapStyle('SATELLITE')}
-              className={`px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer border-none ${
-                mapStyle === 'SATELLITE' ? 'bg-blue-500 text-white' : 'bg-transparent text-slate-400 hover:text-white'
+              className={`px-3 py-2 rounded-lg text-[13px] font-semibold cursor-pointer border-none inline-flex items-center gap-1.5 transition-colors ${
+                mapStyle === 'SATELLITE'
+                  ? 'bg-[#2563EB] text-white shadow-xs'
+                  : 'bg-transparent text-slate-600 hover:text-[#0F172A] hover:bg-slate-50'
               }`}
             >
-              Vệ Tinh
+              <Layers className="w-3.5 h-3.5" />
+              <span>Vệ tinh</span>
             </button>
             <button
               type="button"
               onClick={() => setMapStyle('ROADMAP')}
-              className={`px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer border-none ${
-                mapStyle === 'ROADMAP' ? 'bg-blue-500 text-white' : 'bg-transparent text-slate-400 hover:text-white'
+              className={`px-3 py-2 rounded-lg text-[13px] font-semibold cursor-pointer border-none transition-colors ${
+                mapStyle === 'ROADMAP'
+                  ? 'bg-[#2563EB] text-white shadow-xs'
+                  : 'bg-transparent text-slate-600 hover:text-[#0F172A] hover:bg-slate-50'
               }`}
             >
-              Đường Phố
+              Đường phố
             </button>
           </div>
 
           <button
             type="button"
             onClick={onSyncLaptopGps}
-            className="px-2.5 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-[11px] font-bold hover:bg-cyan-500/25 cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#1D4ED8] text-[13px] font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors"
             title="Lấy tọa độ GPS thực tế hiện tại của Laptop làm tâm phòng học"
           >
-            📍 Lấy GPS Laptop làm tâm
+            <Crosshair className="w-4 h-4" />
+            <span>Lấy GPS Laptop làm tâm</span>
           </button>
         </div>
       </div>
 
-      {/* Khung hiển thị Bản đồ chính */}
-      <div className="flex-1 min-h-[320px] rounded-2xl overflow-hidden border border-cyan-500/30 relative bg-[#040814]">
+      {/* Khung hiển thị Bản đồ chính lớn phủ kín 100% */}
+      <div className="w-full h-[520px] lg:h-[580px] xl:h-[640px] rounded-2xl overflow-hidden border border-slate-200 relative bg-slate-100 shadow-xs">
         {viewMode === 'MULTI_PIN' ? (
           <>
-            <div ref={mapContainerRef} className="w-full h-full min-h-[320px]" style={{ zIndex: 1 }} />
+            <div ref={mapContainerRef} className="w-full h-full" style={{ zIndex: 1 }} />
 
             {/* Nút điều khiển nhanh nổi trên bản đồ */}
-            <div className="absolute top-3 right-3 z-[400] flex flex-col gap-1.5">
+            <div className="absolute top-3.5 right-3.5 z-[400] flex flex-col gap-2">
               <button
                 type="button"
                 onClick={handleFitAllBounds}
-                className="px-3 py-1.5 rounded-xl bg-slate-950/90 border border-cyan-500/40 text-cyan-300 text-[11px] font-bold shadow-lg hover:bg-slate-900 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200 text-[#1E3A5F] hover:bg-blue-50 text-[13px] font-semibold shadow-md cursor-pointer inline-flex items-center gap-1.5 transition-colors"
               >
-                🔍 Bao quát tất cả ({attendees.length} SV)
+                <Search className="w-3.5 h-3.5 text-[#2563EB]" />
+                <span>Bao quát tất cả ({attendees.length} SV)</span>
               </button>
               <button
                 type="button"
@@ -401,39 +442,56 @@ export default function GoogleMapsLiveView({
                   if (onSelectStudent) onSelectStudent(null);
                   mapInstanceRef.current?.flyTo([centerLat, centerLon], 19, { duration: 0.6 });
                 }}
-                className="px-3 py-1.5 rounded-xl bg-slate-950/90 border border-slate-700 text-slate-200 text-[11px] font-bold shadow-lg hover:bg-slate-900 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200 text-[#1E3A5F] hover:bg-blue-50 text-[13px] font-semibold shadow-md cursor-pointer inline-flex items-center gap-1.5 transition-colors"
               >
-                🏫 Về tâm phòng {sessionConfig?.room}
+                <Building2 className="w-3.5 h-3.5 text-[#1E3A5F]" />
+                <span>Về tâm phòng {roomLabel}</span>
               </button>
             </div>
 
-            {/* Chú giải trực quan góc dưới trái */}
-            <div className="absolute bottom-3 left-3 z-[400] text-[10.5px] font-mono text-slate-200 bg-slate-950/90 px-3 py-2 rounded-xl border border-slate-800 shadow-lg space-y-0.5">
-              <p className="text-cyan-300 font-bold m-0">🏫 Tâm phòng ({sessionConfig?.room}) • Vòng xanh R ≤ {maxRadiusMeters}m</p>
-              <p className="text-emerald-400 m-0">🟢 Chấm xanh: Sinh viên trong phòng (&le; {maxRadiusMeters}m)</p>
-              <p className="text-rose-400 m-0">⚠️ Chấm đỏ: Sinh viên ngoài bán kính (&gt; {maxRadiusMeters}m)</p>
+            {/* Chú giải trực quan sáng góc dưới trái */}
+            <div className="absolute bottom-3.5 left-3.5 z-[400] text-xs font-medium text-slate-700 bg-white/95 backdrop-blur-md px-4 py-3 rounded-xl border border-slate-200 shadow-md space-y-1.5">
+              <div className="flex items-center gap-2 font-semibold text-[#1E3A5F]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] ring-2 ring-blue-200 shrink-0" />
+                <span>
+                  Tâm phòng ({roomLabel}) • Vòng xanh R ≤ {maxRadiusMeters}m
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0" />
+                <span>Sinh viên trong phòng (≤ {maxRadiusMeters}m)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#E11D48] shrink-0" />
+                <span>Sinh viên ngoài bán kính (&gt; {maxRadiusMeters}m)</span>
+              </div>
             </div>
           </>
         ) : (
-          <div className="w-full h-full min-h-[320px] flex flex-col relative">
-            <div className="bg-slate-950/90 px-3 py-2 border-b border-slate-800 flex items-center justify-between text-xs">
-              <span className="font-mono text-cyan-300 font-bold">
-                📌 Đang định vị Google Maps: <span className="text-white">{iframeTargetLabel}</span> ({iframeTargetLat.toFixed(6)}, {iframeTargetLon.toFixed(6)})
+          <div className="w-full h-full flex flex-col">
+            <div className="bg-white/95 px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[13px] text-slate-700">
+              <span className="font-medium">
+                Đang định vị:{' '}
+                <strong className="text-[#1E3A5F]">{iframeTargetLabel}</strong>{' '}
+                <span className="font-mono text-xs text-slate-500">
+                  ({iframeTargetLat.toFixed(6)}, {iframeTargetLon.toFixed(6)})
+                </span>
               </span>
               <a
                 href={`https://www.google.com/maps?q=${iframeTargetLat},${iframeTargetLon}`}
                 target="_blank"
                 rel="noreferrer"
-                className="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-[11px] font-bold no-underline hover:bg-cyan-500/30"
+                className="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#1D4ED8] text-xs font-semibold no-underline inline-flex items-center gap-1.5 transition-colors"
               >
-                ↗ Mở Google Maps Toàn Màn Hình
+                <span>Mở Google Maps</span>
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
             <iframe
               title="Google Maps Student Live Locator"
               width="100%"
               height="100%"
-              style={{ border: 0, flex: 1, minHeight: '285px' }}
+              style={{ border: 0, flex: 1 }}
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
@@ -445,21 +503,23 @@ export default function GoogleMapsLiveView({
         )}
       </div>
 
-      {/* Thanh định vị nhanh từng Sinh viên trên Bản đồ (Bấm vào tên ai là bản đồ zoom thẳng tới vị trí người đó) */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
-        <span className="text-[10.5px] font-mono text-slate-400 whitespace-nowrap font-bold">
-          🎯 Định vị nhanh SV:
+      {/* Thanh định vị nhanh từng Sinh viên */}
+      <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
+        <span className="text-[13px] font-semibold text-slate-600 whitespace-nowrap inline-flex items-center gap-1.5">
+          <Crosshair className="w-4 h-4 text-[#2563EB]" />
+          <span>Định vị nhanh SV:</span>
         </span>
         <button
           type="button"
           onClick={() => onSelectStudent && onSelectStudent(null)}
-          className={`px-2.5 py-1 rounded-xl text-[11px] font-mono font-bold whitespace-nowrap transition-all cursor-pointer border ${
+          className={`px-3.5 py-2 rounded-xl text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer border inline-flex items-center gap-1.5 ${
             !focusedStudentId
-              ? 'bg-cyan-400 text-slate-950 border-cyan-300 shadow-sm'
-              : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-cyan-500/40'
+              ? 'bg-[#1E3A5F] text-white border-[#1E3A5F] shadow-xs'
+              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
           }`}
         >
-          🏫 Tâm {sessionConfig?.room} (0m)
+          <Building2 className="w-3.5 h-3.5" />
+          <span>Tâm {roomLabel} (0m)</span>
         </button>
 
         {attendees.map((s) => {
@@ -470,17 +530,21 @@ export default function GoogleMapsLiveView({
               key={s.studentId}
               type="button"
               onClick={() => onSelectStudent && onSelectStudent(s.studentId)}
-              className={`px-2.5 py-1 rounded-xl text-[11px] font-mono font-bold whitespace-nowrap transition-all cursor-pointer border flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 rounded-xl text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer border inline-flex items-center gap-1.5 ${
                 isSelected
-                  ? 'bg-cyan-400 text-slate-950 border-cyan-300 shadow-sm'
+                  ? 'bg-[#2563EB] text-white border-[#2563EB] shadow-xs'
                   : isOutside
-                  ? 'bg-rose-950/40 text-rose-300 border-rose-500/50 hover:bg-rose-950/60'
-                  : 'bg-slate-950 text-emerald-300 border-emerald-500/30 hover:border-emerald-400'
+                  ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'
+                  : 'bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50'
               }`}
             >
-              <span>{isOutside ? '🔴' : '🟢'}</span>
+              <span
+                className={`w-2 h-2 rounded-full shrink-0 ${
+                  isSelected ? 'bg-white' : isOutside ? 'bg-rose-500' : 'bg-emerald-500'
+                }`}
+              />
               <span>{s.name}</span>
-              <span className="opacity-80">({s.distance}m)</span>
+              <span className="font-mono text-xs opacity-80">({s.distance}m)</span>
             </button>
           );
         })}
@@ -488,4 +552,3 @@ export default function GoogleMapsLiveView({
     </div>
   );
 }
-
