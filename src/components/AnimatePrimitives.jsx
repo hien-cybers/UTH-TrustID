@@ -209,28 +209,21 @@ export function AnimatedNumber({
  */
 export function AnimatedPage({ pageKey, className = '', children }) {
   const reduce = useShouldReduceMotion();
-  const { spring, transition } = useMotionTokens();
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={pageKey}
-        initial={{ opacity: 0, y: reduce ? 0 : 8 }}
-        animate={{
-          opacity: 1,
-          y: 0,
-          transition: { ...spring.dialog, opacity: transition.dialogFade }
-        }}
-        exit={{
-          opacity: 0,
-          y: reduce ? 0 : -4,
-          transition: transition.dismiss
-        }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      key={pageKey}
+      initial={reduce ? false : { opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={
+        reduce
+          ? { duration: 0 }
+          : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }
+      }
+      className={className}
+    >
+      {children}
+    </motion.div>
   );
 }
 

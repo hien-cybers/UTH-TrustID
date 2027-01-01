@@ -768,10 +768,21 @@ export default function FacultyPortalView({
         )}
       </aside>
 
-      {/* ==================== CỘT PHẢI: TOPBAR SÁNG + KHÔNG GIAN LÀM VIỆC CUỘN ĐỘC LẬP ==================== */}
-      <div className="uth-portal-workspace flex-1 min-w-0 flex flex-col lg:h-full">
+      {/* ==================== CỘT PHẢI: TOPBAR SÁNG + KHÔNG GIAN LÀM VIỆC NỀN TRƯỜNG UTH ==================== */}
+      <div className="uth-portal-workspace relative flex-1 min-w-0 flex flex-col lg:h-full">
+        {/* Ảnh nền mờ nhẹ Trường UTH */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 lg:left-[264px] xl:left-[280px] z-0 bg-cover bg-[center_42%] opacity-[0.14]"
+          style={{ backgroundImage: "url('/uth-campus-banner.jpg')" }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 lg:left-[264px] xl:left-[280px] z-0 bg-[#F4F7FA]/82"
+        />
+
         {/* TOPBAR TRẮNG CHUẨN DESKTOP (68PX) */}
-        <header className="sticky top-0 z-20 min-h-[68px] px-5 sm:px-6 lg:px-8 py-2.5 bg-white/95 backdrop-blur-xs border-b border-slate-200/90 flex flex-wrap items-center justify-between gap-4 shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <header className="sticky top-0 z-20 min-h-[68px] px-5 sm:px-6 lg:px-8 py-2.5 bg-white/96 border-b border-slate-200/90 flex flex-wrap items-center justify-between gap-4 shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex items-center gap-3 flex-1 min-w-[220px] max-w-lg">
             <button
               type="button"
@@ -867,7 +878,7 @@ export default function FacultyPortalView({
         </header>
 
         {/* NỘI DUNG CHÍNH RỘNG RÃI VỪA KHUNG DESKTOP */}
-        <main className="flex-1 min-w-0 w-full max-w-[1720px] mx-auto px-5 sm:px-6 lg:px-8 py-6 lg:py-7 flex flex-col gap-6">
+        <main className="relative z-10 flex-1 min-w-0 w-full max-w-[1720px] mx-auto px-5 sm:px-6 lg:px-8 py-6 lg:py-7 flex flex-col gap-6">
           {/* Thông báo Toast (Animate UI spring enter + dismiss exit) */}
           <AnimatedToast
             visible={Boolean(portalToast || statusBannerMsg)}

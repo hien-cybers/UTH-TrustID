@@ -145,26 +145,30 @@ export default function PortalLoginScreen({
   const displayError = localError || authError;
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-gradient-to-br from-[#EAFBF6] via-[#F2F7FE] to-[#E3ECFA] text-[#0F172A] font-sans flex flex-col antialiased">
-      {/* Ambient Pastel Glows */}
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#EEF4FA] text-[#0F172A] font-sans flex flex-col antialiased">
+      {/* Ảnh nền Trường ĐH Giao thông Vận tải TP.HCM (UTH) toàn màn hình — GPU composited mượt mà */}
+      <img
+        src="/uth-campus-banner.jpg"
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className="pointer-events-none fixed inset-0 w-full h-full object-cover object-[center_42%]"
+      />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 overflow-hidden"
-      >
-        <div className="absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-[#B9F3E4]/45 blur-[110px]" />
-        <div className="absolute -bottom-32 right-[-60px] w-[560px] h-[560px] rounded-full bg-[#C7DDFC]/50 blur-[120px]" />
-      </div>
+        className="pointer-events-none fixed inset-0 bg-gradient-to-br from-white/76 via-[#F2F7FE]/70 to-[#E5EEFB]/76"
+      />
 
       {/* Header Tối Giản Rộng Rãi */}
       <header className="relative z-20 w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 pt-7 pb-2 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-white/92 border border-white shadow-[0_6px_20px_rgba(15,23,42,0.06)]">
           <img
             src="/uth-logo.png"
             alt="UTH - University of Transport Ho Chi Minh City"
-            className="h-11 sm:h-[52px] w-auto object-contain block"
+            className="h-9 sm:h-11 w-auto object-contain block"
           />
         </div>
-        <span className="hidden sm:inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white text-[#1E3A5F] text-[14px] font-semibold shadow-[0_6px_20px_rgba(15,23,42,0.06)]">
+        <span className="hidden sm:inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/92 border border-white text-[#1E3A5F] text-[14px] font-semibold shadow-[0_6px_20px_rgba(15,23,42,0.06)]">
           <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] uth-status-dot" />
           <span>Học kỳ I • 2026–2027 • Khoa Công nghệ Thông tin</span>
         </span>
@@ -180,7 +184,7 @@ export default function PortalLoginScreen({
               maxTilt={3}
               perspective={1200}
               glareColor="rgba(255, 255, 255, 0.24)"
-              className="rounded-[32px] bg-white/90 backdrop-blur-md p-3.5 sm:p-4 border border-white shadow-[0_32px_80px_-20px_rgba(15,23,42,0.18)]"
+              className="rounded-[32px] bg-white/95 p-3.5 sm:p-4 border border-white shadow-[0_28px_70px_-20px_rgba(15,23,42,0.18)]"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-slate-100">
                 <img
@@ -198,7 +202,7 @@ export default function PortalLoginScreen({
             {/* Floating Badge 1: Top-Left — FIDO2 Passkey */}
             <motion.div
               {...floatIn(0.16)}
-              className="hidden sm:flex items-center gap-3.5 absolute top-8 -left-1 lg:-left-5 z-30 px-5 py-3.5 rounded-2xl bg-white/94 backdrop-blur-xl border border-white shadow-[0_18px_44px_-10px_rgba(15,23,42,0.18)]"
+              className="hidden sm:flex items-center gap-3.5 absolute top-8 -left-1 lg:-left-5 z-30 px-5 py-3.5 rounded-2xl bg-white/96 border border-white shadow-[0_18px_44px_-10px_rgba(15,23,42,0.18)]"
             >
               <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0">
                 <ScanFace className="w-6 h-6" />
@@ -214,7 +218,7 @@ export default function PortalLoginScreen({
             {/* Floating Badge 2: Top-Right — GPS Geofence */}
             <motion.div
               {...floatIn(0.22)}
-              className="hidden sm:inline-flex items-center gap-2 absolute top-8 right-8 z-30 px-4 py-2.5 rounded-xl bg-white/90 backdrop-blur-xl border border-white text-[#0F172A] text-[14px] font-semibold shadow-[0_14px_32px_-8px_rgba(15,23,42,0.15)]"
+              className="hidden sm:inline-flex items-center gap-2 absolute top-8 right-8 z-30 px-4 py-2.5 rounded-xl bg-white/95 border border-white text-[#0F172A] text-[14px] font-semibold shadow-[0_14px_32px_-8px_rgba(15,23,42,0.15)]"
             >
               <MapPin className="w-4 h-4 text-[#2563EB]" />
               <span>GPS Geofence ≤ 35m</span>
@@ -223,7 +227,7 @@ export default function PortalLoginScreen({
             {/* Floating Badge 3: Bottom-Left — Checklist Card */}
             <motion.div
               {...floatIn(0.28)}
-              className="hidden sm:block absolute -bottom-1 left-0 lg:-left-5 z-30 px-6 py-5 rounded-2xl bg-white/94 backdrop-blur-xl border border-white shadow-[0_22px_50px_-12px_rgba(15,23,42,0.19)] space-y-2.5"
+              className="hidden sm:block absolute -bottom-1 left-0 lg:-left-5 z-30 px-6 py-5 rounded-2xl bg-white/96 border border-white shadow-[0_22px_50px_-12px_rgba(15,23,42,0.19)] space-y-2.5"
             >
               {FEATURE_CHECKS.map((text) => (
                 <div
@@ -239,7 +243,7 @@ export default function PortalLoginScreen({
             {/* Floating Badge 4: Bottom-Right — Live Presence Pill */}
             <motion.div
               {...floatIn(0.34)}
-              className="hidden sm:inline-flex items-center gap-2.5 absolute bottom-14 right-8 z-30 px-5 py-2.5 rounded-full bg-white/94 backdrop-blur-xl border border-white text-[#0F172A] text-[14.5px] font-semibold shadow-[0_16px_36px_-8px_rgba(15,23,42,0.18)]"
+              className="hidden sm:inline-flex items-center gap-2.5 absolute bottom-14 right-8 z-30 px-5 py-2.5 rounded-full bg-white/96 border border-white text-[#0F172A] text-[14.5px] font-semibold shadow-[0_16px_36px_-8px_rgba(15,23,42,0.18)]"
             >
               <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] uth-status-dot" />
               <span>Hiện diện: 48/50 sinh viên</span>
