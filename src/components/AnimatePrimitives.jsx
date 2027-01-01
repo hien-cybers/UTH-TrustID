@@ -583,9 +583,9 @@ export function RevealSection({ className = '', delay = 0, children }) {
 }
 
 /**
- * Balanced 4-layer 3D Campus Showcase (`Hero3DShowcase`)
- * Displays `/uth-campus-banner.jpg` inside an `aspect-[16/10]` frame with interactive
- * spring tilt and floating hologram badges (`translateZ`).
+ * 4-layer 3D Glassmorphism Showcase (`Hero3DShowcase`)
+ * Floating isometric UTH campus building + frosted W3C Verifiable Credential card +
+ * hologram badges & Face ID icon reacting smoothly to pointer position (`useSpring`).
  */
 export function Hero3DShowcase({ onOpenLogin }) {
   const reduce = useShouldReduceMotion();
@@ -593,22 +593,37 @@ export function Hero3DShowcase({ onOpenLogin }) {
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
-  const springCfg = { stiffness: 190, damping: 24, mass: 0.7 };
+  const glareX = useMotionValue(50);
+  const glareY = useMotionValue(35);
+  const glareOpacity = useMotionValue(0);
+
+  const springCfg = { stiffness: 185, damping: 24, mass: 0.7 };
   const rotateX = useSpring(rawX, springCfg);
   const rotateY = useSpring(rawY, springCfg);
+  const smoothGlareOpacity = useSpring(glareOpacity, { stiffness: 220, damping: 28 });
+
+  const glareBg = useTransform(
+    [glareX, glareY],
+    ([gx, gy]) =>
+      `radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.68) 0%, rgba(191,219,254,0.22) 38%, rgba(255,255,255,0) 70%)`
+  );
 
   const handlePointerMove = (e) => {
     if (reduce || !stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    rawX.set(-py * 12);
-    rawY.set(px * 14);
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    rawX.set((0.5 - py) * 14);
+    rawY.set((px - 0.5) * 16);
+    glareX.set(px * 100);
+    glareY.set(py * 100);
+    glareOpacity.set(1);
   };
 
   const handlePointerLeave = () => {
     rawX.set(0);
     rawY.set(0);
+    glareOpacity.set(0);
   };
 
   return (
@@ -617,8 +632,8 @@ export function Hero3DShowcase({ onOpenLogin }) {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onClick={() => onOpenLogin && onOpenLogin('FACULTY')}
-      style={{ perspective: '1200px' }}
-      className="relative w-full max-w-[540px] mx-auto py-5 px-2 sm:px-5 cursor-pointer select-none group"
+      style={{ perspective: '1250px' }}
+      className="relative w-full max-w-[560px] min-h-[340px] sm:min-h-[395px] mx-auto flex items-center justify-center cursor-pointer select-none group"
       title="Nhấn để truy cập Cổng Giảng viên & Quản trị viên"
     >
       <motion.div
@@ -632,62 +647,148 @@ export function Hero3DShowcase({ onOpenLogin }) {
               }
         }
         whileTap={reduce ? undefined : { scale: 0.99 }}
-        className="relative w-full"
+        className="relative w-full h-[340px] sm:h-[390px] flex items-center justify-center"
       >
-        {/* Tầng 1 (-20px): Hào quang xanh dương & khung lưới điểm nền */}
-        <div
+        {/* Tầng 1 (-18px): Vòng hào quang & đường kết nối mạng lưới mờ */}
+        <svg
           aria-hidden="true"
-          style={{
-            transform: reduce ? undefined : 'translateZ(-20px)',
-            backgroundImage:
-              'radial-gradient(rgba(37, 99, 235, 0.16) 1px, transparent 1px)',
-            backgroundSize: '18px 18px'
-          }}
-          className="pointer-events-none absolute -inset-4 rounded-[32px] bg-blue-50/70 opacity-80"
-        />
+          style={{ transform: reduce ? undefined : 'translateZ(-18px)' }}
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-65"
+          viewBox="0 0 560 390"
+          fill="none"
+        >
+          <circle cx="255" cy="210" r="150" fill="url(#heroGlowOrb)" />
+          <circle cx="255" cy="210" r="142" stroke="#BFDBFE" strokeWidth="1.2" strokeDasharray="6 6" />
+          <circle cx="255" cy="210" r="185" stroke="#DDD6FE" strokeWidth="1" />
+          <path d="M90 215 Q160 190 210 210" stroke="#93C5FD" strokeWidth="1.2" strokeDasharray="4 4" />
+          <path d="M365 235 Q420 265 470 250" stroke="#A5B4FC" strokeWidth="1.2" strokeDasharray="4 4" />
+          <circle cx="110" cy="205" r="5" fill="#60A5FA" />
+          <circle cx="445" cy="260" r="4" fill="#818CF8" />
+          <defs>
+            <radialGradient id="heroGlowOrb" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#DBEAFE" stopOpacity="0.85" />
+              <stop offset="60%" stopColor="#EDE9FE" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+        </svg>
 
-        {/* Tầng 2 (0px): Khung ảnh trường UTH chuẩn tỷ lệ 16:10, sắc nét & cân xứng */}
-        <div className="relative rounded-3xl overflow-hidden bg-white border-2 border-white shadow-[0_24px_56px_-16px_rgba(15,23,42,0.22)]">
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-            <img
-              src="/uth-campus-banner.jpg"
-              alt="Trường Đại học Giao thông Vận tải TP.HCM (UTH)"
-              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+        {/* Tầng 2 (+8px): Ảnh 3D Isometric tòa nhà chính UTH góc trên-phải */}
+        <div
+          style={{ transform: reduce ? undefined : 'translateZ(8px)' }}
+          className="pointer-events-none absolute -top-2 right-0 sm:right-2 w-[210px] sm:w-[258px]"
+        >
+          <img
+            src="/uth-campus-3d-iso.jpg"
+            alt="Mô hình 3D Trường ĐH Giao thông Vận tải TP.HCM (UTH)"
+            className="w-full h-auto object-contain mix-blend-multiply drop-shadow-[0_18px_24px_rgba(15,23,42,0.12)] transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
+
+        {/* Tầng 3 (+28px): Thẻ Định danh Số Kính Mờ 3D (W3C Verifiable Credential) */}
+        <div
+          style={{ transform: reduce ? undefined : 'translateZ(28px) rotateZ(-3deg)' }}
+          className="relative -ml-6 sm:-ml-10 mt-14 sm:mt-16 w-[300px] sm:w-[355px] rounded-3xl p-4 sm:p-5 bg-white/75 backdrop-blur-md border border-white/95 shadow-[0_26px_54px_-14px_rgba(37,99,235,0.24),0_0_0_1px_rgba(147,197,253,0.45)] overflow-hidden"
+        >
+          {/* Viền ánh cầu vồng mềm bên trong */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-3xl"
+            style={{
+              background:
+                'linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(191,219,254,0.22) 45%, rgba(221,214,254,0.34) 75%, rgba(251,207,232,0.22) 100%)'
+            }}
+          />
+          {!reduce && (
+            <motion.div
+              aria-hidden="true"
+              style={{ background: glareBg, opacity: smoothGlareOpacity }}
+              className="pointer-events-none absolute inset-0 rounded-3xl"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-[#0F172A]/10 to-transparent" />
-            <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-3">
+          )}
+
+          <div className="relative z-10 space-y-3.5">
+            {/* Header thẻ + chip kim loại vàng */}
+            <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <div className="text-[13px] sm:text-sm font-bold text-white truncate">
-                  Trường ĐH Giao thông Vận tải TP.HCM (UTH)
+                <div className="text-[11px] sm:text-[11.5px] font-bold tracking-tight text-[#0F172A] truncate">
+                  ĐH GIAO THÔNG VẬN TẢI TP.HCM
                 </div>
-                <div className="text-[11px] text-slate-200 truncate">
-                  Hệ thống định danh &amp; điểm danh số tại giảng đường
+                <div className="text-[9.5px] font-mono font-semibold text-[#64748B] tracking-wider uppercase">
+                  W3C VERIFIABLE CREDENTIAL
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 text-[#0F172A] text-[11px] font-semibold shrink-0 shadow-xs">
-                <span className="w-2 h-2 rounded-full bg-[#10B981]" />
-                Hệ thống sẵn sàng
-              </span>
+              <div
+                aria-hidden="true"
+                className="w-8 h-6 rounded-md border border-amber-300/80 shrink-0 shadow-inner"
+                style={{
+                  background:
+                    'linear-gradient(135deg, #FEF3C7 0%, #FCD34D 45%, #F59E0B 100%)'
+                }}
+              />
+            </div>
+
+            {/* Thân thẻ: Ảnh đại diện + Thông tin sinh viên */}
+            <div className="flex items-center gap-3.5">
+              <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+                alt="Ảnh thẻ sinh viên mẫu"
+                className="w-15 h-18 sm:w-16 sm:h-20 rounded-xl object-cover border-2 border-white shadow-sm shrink-0 bg-slate-100"
+              />
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="text-[15px] sm:text-[16.5px] font-extrabold text-[#0F172A] tracking-tight truncate">
+                  NGUYỄN ĐỨC HIỂN
+                </div>
+                <div className="text-[11.5px] font-mono font-semibold text-slate-700">
+                  MSSV: 2251120000
+                </div>
+                <div className="text-[11.5px] text-slate-600">
+                  An toàn Thông tin
+                </div>
+              </div>
+            </div>
+
+            {/* Chân thẻ: DID + Con dấu Hologram tròn */}
+            <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+              <div className="text-[10.5px] font-mono text-slate-600 truncate">
+                DID: <span className="font-semibold text-[#1D4ED8]">0xc6De...e645</span>
+              </div>
+              <div
+                aria-hidden="true"
+                className="w-10 h-10 rounded-full flex flex-col items-center justify-center text-[8px] font-extrabold text-[#1E3A8A] leading-none shrink-0 border border-white shadow-sm"
+                style={{
+                  background:
+                    'conic-gradient(from 120deg, #93C5FD, #C4B5FD, #A7F3D0, #FBCFE8, #93C5FD)'
+                }}
+              >
+                <span>W3C</span>
+                <span>VC</span>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Tầng 3 (+36px): Huy hiệu khiên bảo mật xanh dương góc trên-phải */}
+        {/* Tầng 4 (+48px): Biểu tượng quét Face ID nổi */}
         <div
           aria-hidden="true"
-          style={{ transform: reduce ? undefined : 'translateZ(36px)' }}
-          className="pointer-events-none absolute -top-4 -right-2 sm:-right-4 w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#1D4ED8] to-[#2563EB] border-2 border-white shadow-[0_14px_30px_rgba(37,99,235,0.4)] flex items-center justify-center"
+          style={{ transform: reduce ? undefined : 'translateZ(48px)' }}
+          className="pointer-events-none hidden sm:flex absolute top-6 left-[42%] w-11 h-11 rounded-2xl bg-white/90 backdrop-blur-md border border-blue-100 shadow-[0_12px_26px_rgba(37,99,235,0.16)] items-center justify-center text-[#2563EB]"
         >
-          <svg className="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            <path d="m9 12 2 2 4-4" />
+          <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+            <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+            <path d="M9 10v.01" />
+            <path d="M15 10v.01" />
+            <path d="M9 15c.8.8 1.9 1.2 3 1.2s2.2-.4 3-1.2" />
           </svg>
         </div>
 
-        {/* Tầng 4 (+50px): 2 thẻ kính nổi hologram tách lớp */}
+        {/* Tầng 4 (+50px): 3 thẻ kính nổi Hologram */}
         <div
-          style={{ transform: reduce ? undefined : 'translateZ(50px)' }}
-          className="pointer-events-none hidden sm:flex absolute top-5 -left-6 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_16px_34px_rgba(15,23,42,0.12)] items-center gap-2"
+          style={{ transform: reduce ? undefined : 'translateZ(52px)' }}
+          className="pointer-events-none hidden sm:flex absolute top-9 left-0 px-3.5 py-2 rounded-2xl bg-white/92 backdrop-blur-md border border-slate-200/80 shadow-[0_14px_30px_rgba(15,23,42,0.1)] items-center gap-2"
         >
           <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] shrink-0" />
           <div>
@@ -701,8 +802,8 @@ export function Hero3DShowcase({ onOpenLogin }) {
         </div>
 
         <div
-          style={{ transform: reduce ? undefined : 'translateZ(48px)' }}
-          className="pointer-events-none hidden sm:flex absolute -bottom-4 left-6 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur-md border border-emerald-200/90 shadow-[0_16px_34px_rgba(16,185,129,0.16)] items-center gap-2"
+          style={{ transform: reduce ? undefined : 'translateZ(50px)' }}
+          className="pointer-events-none hidden sm:flex absolute bottom-3 left-2 sm:left-6 px-3.5 py-2 rounded-2xl bg-white/92 backdrop-blur-md border border-emerald-200/80 shadow-[0_14px_30px_rgba(16,185,129,0.14)] items-center gap-2"
         >
           <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0" />
           <div>
@@ -713,6 +814,16 @@ export function Hero3DShowcase({ onOpenLogin }) {
               Lưu vết toàn vẹn trên chuỗi
             </div>
           </div>
+        </div>
+
+        <div
+          style={{ transform: reduce ? undefined : 'translateZ(46px)' }}
+          className="pointer-events-none flex absolute bottom-16 right-0 sm:right-2 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-emerald-200/90 shadow-[0_12px_24px_rgba(15,23,42,0.1)] items-center gap-1.5"
+        >
+          <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" />
+          <span className="text-[11px] font-semibold text-[#0F172A] whitespace-nowrap">
+            Hệ thống sẵn sàng
+          </span>
         </div>
       </motion.div>
     </div>

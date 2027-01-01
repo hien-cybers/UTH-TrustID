@@ -13,7 +13,6 @@ import {
   ArrowUp,
   Play,
   Layers,
-  Zap,
   Fingerprint,
   IdCard,
   GitBranch,
@@ -43,7 +42,7 @@ function GitHubIcon({ className = 'w-4 h-4' }) {
 
 const NAV_ITEMS = [
   { id: 'HOME', label: 'Trang chủ' },
-  { id: 'TECH', label: 'Công nghệ' },
+  { id: 'TECH', label: 'Công nghệ 3D' },
   { id: 'SYSTEM', label: 'Phân hệ' },
   { id: 'RESULTS', label: 'Kết quả' },
   { id: 'TEAM', label: 'Đơn vị' }
@@ -211,27 +210,19 @@ export default function LandingPage({ onOpenLogin }) {
       className="min-h-screen w-full bg-[#F4F7FA] text-[#0F172A] font-sans overflow-x-clip relative flex flex-col antialiased"
     >
       {/* ==================== 1. STICKY NAVBAR CHUẨN DESKTOP (64PX) ==================== */}
-      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-xs border-b border-slate-200/90 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+      <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-5">
           <button
             type="button"
             onClick={() => handleNavClick('HOME')}
-            className="flex items-center gap-3.5 bg-transparent border-none cursor-pointer p-0 shrink-0"
+            className="flex items-center bg-transparent border-none cursor-pointer p-0 shrink-0"
+            aria-label="UTH-TrustID Trang chủ"
           >
             <img
               src="/uth-logo.png"
               alt="UTH - University of Transport Ho Chi Minh City"
               className="h-8 w-auto object-contain block"
             />
-            <span className="hidden sm:inline-block h-6 w-px bg-slate-200" />
-            <div className="hidden sm:flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#2563EB] flex items-center justify-center shadow-xs">
-                <ShieldCheck className="w-4 h-4 text-white" />
-              </div>
-              <span className="text-[17px] font-bold tracking-tight text-[#0F172A]">
-                UTH-TrustID
-              </span>
-            </div>
           </button>
 
           <nav className="hidden lg:flex items-center gap-8">
@@ -273,7 +264,7 @@ export default function LandingPage({ onOpenLogin }) {
             <button
               type="button"
               onClick={() => onOpenLogin && onOpenLogin('FACULTY')}
-              className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-[13.5px] font-semibold border-none shadow-sm cursor-pointer inline-flex items-center gap-1.5 transition-all duration-150 hover:-translate-y-px active:scale-[0.985]"
+              className="px-4 py-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#6366F1] hover:brightness-105 text-white text-[13.5px] font-semibold border-none shadow-[0_6px_18px_rgba(59,130,246,0.28)] cursor-pointer inline-flex items-center gap-1.5 transition-all duration-150 hover:-translate-y-px active:scale-[0.985]"
             >
               <span>Đăng nhập</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -282,35 +273,43 @@ export default function LandingPage({ onOpenLogin }) {
         </div>
       </header>
 
-      {/* ==================== 2. HERO BANNER 12 CỘT CÂN XỨNG + SÂN KHẤU 3D ĐA LỚP ==================== */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8FAFC] to-[#F4F7FA] border-b border-slate-200/80">
+      {/* ==================== 2. HERO BANNER PASTEL AURORA + SÂN KHẤU KÍNH 3D ==================== */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#FCFBF7] via-[#F3F7FF] to-[#F3EEFF] border-b border-slate-200/70">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 w-[560px] h-[560px] rounded-full opacity-55"
+          className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full opacity-60"
           style={{
             background:
-              'radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 72%)'
+              'radial-gradient(circle, rgba(254, 243, 199, 0.55) 0%, transparent 70%)'
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 right-0 w-[560px] h-[560px] rounded-full opacity-65"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(37, 99, 235, 0.08) 45%, transparent 72%)'
           }}
         />
 
         <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12 uth-page-enter">
           {/* Cột Trái (6 cột) */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1D4ED8] text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-xs border border-slate-200/80 text-[#0F172A] text-xs font-semibold shadow-2xs">
               <Building2 className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Hệ thống Định danh &amp; Điểm danh Số • Trường ĐH GTVT TP.HCM</span>
             </div>
 
             <div className="space-y-2.5">
-              <h1 className="text-4xl sm:text-[46px] xl:text-[52px] font-extrabold tracking-tight leading-[1.08] m-0 bg-gradient-to-r from-[#0F172A] via-[#1D4ED8] to-[#2563EB] bg-clip-text text-transparent">
+              <h1 className="text-4xl sm:text-[46px] xl:text-[54px] font-extrabold tracking-tight leading-[1.06] m-0 bg-gradient-to-r from-[#1D4ED8] via-[#3B5BDB] to-[#6366F1] bg-clip-text text-transparent">
                 UTH-TrustID
               </h1>
-              <p className="text-[17px] sm:text-[19px] font-bold text-[#0F172A] m-0 leading-snug">
+              <p className="text-[17px] sm:text-[19px] font-bold text-[#0F172A] m-0 leading-snug max-w-[500px]">
                 Nền tảng định danh số và điểm danh thông minh tại giảng đường
               </p>
             </div>
 
-            <p className="text-[14.5px] sm:text-[15px] text-slate-600 leading-[1.7] m-0 max-w-[530px]">
+            <p className="text-[14.5px] sm:text-[15px] text-slate-600 leading-[1.7] m-0 max-w-[520px]">
               Giải pháp hỗ trợ Giảng viên và Nhà trường tổ chức điểm danh nhanh gọn, chính xác và minh bạch nhờ định danh chuẩn <strong className="text-[#0F172A]">W3C DID</strong>, xác thực sinh trắc học <strong className="text-[#0F172A]">Passkey</strong> và lưu vết toàn vẹn bằng <strong className="text-[#0F172A]">Merkle Tree</strong>.
             </p>
 
@@ -318,7 +317,7 @@ export default function LandingPage({ onOpenLogin }) {
               <button
                 type="button"
                 onClick={() => onOpenLogin && onOpenLogin('FACULTY')}
-                className="group px-5 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-[14px] font-semibold border-none shadow-sm cursor-pointer transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.985] inline-flex items-center gap-2"
+                className="group px-5.5 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#6366F1] hover:brightness-105 text-white text-[14px] font-semibold border-none shadow-[0_8px_22px_rgba(59,130,246,0.3)] cursor-pointer transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.985] inline-flex items-center gap-2"
               >
                 <span>Bắt đầu sử dụng</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -327,7 +326,7 @@ export default function LandingPage({ onOpenLogin }) {
               <button
                 type="button"
                 onClick={() => setShowIntroModal(true)}
-                className="px-4.5 py-3 rounded-xl bg-white hover:bg-[#F4F7FA] text-[#0F172A] text-[14px] font-semibold border border-slate-200 shadow-2xs cursor-pointer transition-colors inline-flex items-center gap-2"
+                className="px-4.5 py-3 rounded-xl bg-white/90 hover:bg-white text-[#0F172A] text-[14px] font-semibold border border-slate-200 shadow-2xs cursor-pointer transition-colors inline-flex items-center gap-2"
               >
                 <span className="w-5 h-5 rounded-full bg-blue-50 text-[#2563EB] flex items-center justify-center shrink-0">
                   <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
@@ -338,23 +337,21 @@ export default function LandingPage({ onOpenLogin }) {
 
             <div className="flex flex-wrap items-center gap-5 pt-2 text-[13px] font-semibold text-[#0F172A]">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#10B981]" />
+                <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
                 <span>Chính xác &amp; An toàn</span>
               </span>
-              <span className="h-3.5 w-px bg-slate-200" />
               <span className="inline-flex items-center gap-1.5">
-                <Layers className="w-4 h-4 text-[#2563EB]" />
+                <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
                 <span>Minh bạch dữ liệu</span>
               </span>
-              <span className="h-3.5 w-px bg-slate-200" />
               <span className="inline-flex items-center gap-1.5">
-                <Zap className="w-4 h-4 text-[#F59E0B]" />
+                <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
                 <span>Thao tác nhanh gọn</span>
               </span>
             </div>
           </div>
 
-          {/* Cột Phải (6 cột): Sân khấu 3D cân xứng chuẩn 16:10 */}
+          {/* Cột Phải (6 cột): Sân khấu Kính Mờ 3D + Tòa nhà UTH Isometric */}
           <div className="lg:col-span-6 flex items-center justify-center">
             <Hero3DShowcase onOpenLogin={onOpenLogin} />
           </div>
@@ -362,13 +359,13 @@ export default function LandingPage({ onOpenLogin }) {
       </section>
 
       {/* ==================== 3. BA TRỤ CỘT CÔNG NGHỆ & LUỒNG TỔNG QUAN ==================== */}
-      <section id="landing-section-TECH" className="scroll-mt-20 w-full bg-[#F4F7FA] py-12 lg:py-16">
+      <section id="landing-section-TECH" className="scroll-mt-20 w-full bg-white py-12 lg:py-16">
         <RevealSection className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10">
           <div className="max-w-2xl mx-auto text-center space-y-2">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-slate-200 text-[#2563EB] text-[11px] font-bold tracking-wider uppercase">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#2563EB] text-[11px] font-bold tracking-wider uppercase">
               Công nghệ cốt lõi
             </span>
-            <h2 className="text-2xl sm:text-[26px] font-bold text-[#0F172A] m-0">
+            <h2 className="text-2xl sm:text-[28px] font-bold text-[#0F172A] m-0">
               Ba nền tảng bảo mật giúp việc điểm danh minh bạch và tin cậy
             </h2>
           </div>
@@ -379,35 +376,38 @@ export default function LandingPage({ onOpenLogin }) {
                 key={card.id}
                 onClick={() => handleNavClick('SYSTEM')}
                 maxTilt={6}
-                glareColor="rgba(37, 99, 235, 0.12)"
-                className="group h-full bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-[0_6px_22px_rgba(15,23,42,0.04)] hover:border-blue-200 hover:shadow-[0_16px_32px_rgba(37,99,235,0.1)] transition-[box-shadow,border-color] duration-200 cursor-pointer"
+                glareColor="rgba(59, 130, 246, 0.12)"
+                className="group h-full bg-white rounded-2xl border border-slate-200/85 shadow-[0_8px_28px_rgba(15,23,42,0.05)] hover:border-blue-200 hover:shadow-[0_18px_36px_rgba(59,130,246,0.12)] transition-[box-shadow,border-color] duration-200 cursor-pointer"
               >
-                <div className="space-y-3">
-                  <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
-                    {card.icon}
+                <div className="h-[3px] w-full bg-gradient-to-r from-[#60A5FA] via-[#818CF8] to-[#F472B6]" />
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
+                      {card.icon}
+                    </div>
+                    <div className="space-y-1.5">
+                      <h3 className="text-[17px] font-bold text-[#0F172A] m-0 group-hover:text-[#2563EB] transition-colors">
+                        {card.title}
+                      </h3>
+                      <p className="text-[13.5px] text-slate-600 m-0 leading-relaxed">{card.desc}</p>
+                    </div>
                   </div>
-                  <div className="space-y-1.5">
-                    <h3 className="text-[17px] font-bold text-[#0F172A] m-0 group-hover:text-[#2563EB] transition-colors">
-                      {card.title}
-                    </h3>
-                    <p className="text-[13.5px] text-slate-600 m-0 leading-relaxed">{card.desc}</p>
-                  </div>
-                </div>
 
-                <div className="flex items-center justify-between gap-3 pt-4 mt-4 border-t border-slate-100">
-                  <div className="flex flex-wrap gap-1.5">
-                    {card.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-0.5 rounded-md bg-blue-50 text-[#1D4ED8] text-[11.5px] font-semibold"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  <div className="flex items-center justify-between gap-3 pt-4 mt-4 border-t border-slate-100">
+                    <div className="flex flex-wrap gap-1.5">
+                      {card.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11.5px] font-semibold"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="w-7 h-7 rounded-full bg-slate-50 group-hover:bg-[#2563EB] text-[#2563EB] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
                   </div>
-                  <span className="w-7 h-7 rounded-full bg-blue-50 group-hover:bg-[#2563EB] text-[#2563EB] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
                 </div>
               </Tilt3DCard>
             ))}
