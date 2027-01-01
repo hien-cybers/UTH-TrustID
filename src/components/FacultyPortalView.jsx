@@ -657,16 +657,16 @@ export default function FacultyPortalView({
     displayCourses.find((c) => c.courseCode === sessionForm.courseCode) || activeCourseObj;
 
   return (
-    <div className="uth-light-portal min-h-screen w-full bg-[#F3F6FB] text-slate-800 font-sans flex flex-col lg:flex-row antialiased">
-      {/* ==================== SIDEBAR TRÁI XANH NAVY UTH (9 MỤC CHÍNH THỨC) ==================== */}
+    <div className="uth-light-portal min-h-screen lg:h-screen lg:overflow-hidden w-full bg-[#F3F6FB] text-slate-800 font-sans flex flex-col lg:flex-row antialiased">
+      {/* ==================== SIDEBAR TRÁI XANH NAVY UTH (9 MỤC VỪA KHÍT CHIỀU CAO DESKTOP) ==================== */}
       <aside
         className={`${
-          sidebarCollapsed ? 'lg:w-[82px]' : 'lg:w-[258px] xl:w-[268px]'
-        } w-full shrink-0 lg:sticky lg:top-0 lg:h-screen bg-gradient-to-b from-[#16345E] via-[#173663] to-[#12294D] text-white flex flex-col justify-between relative overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-30 shadow-xl`}
+          sidebarCollapsed ? 'lg:w-[74px]' : 'lg:w-[234px] xl:w-[246px]'
+        } w-full shrink-0 lg:h-full bg-gradient-to-b from-[#16345E] via-[#173663] to-[#12294D] text-white flex flex-col justify-between relative overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-30 shadow-xl`}
       >
-        {/* Hình bóng mờ tòa nhà UTH ở chân Sidebar đúng theo thiết kế mẫu */}
+        {/* Hình bóng mờ tòa nhà UTH ở chân Sidebar */}
         <div
-          className="hidden lg:block absolute inset-x-0 bottom-0 h-44 pointer-events-none opacity-20 bg-cover bg-bottom"
+          className="hidden lg:block absolute inset-x-0 bottom-0 h-40 pointer-events-none opacity-20 bg-cover bg-bottom"
           style={{
             backgroundImage: "url('/uth-campus-banner.jpg')",
             maskImage: 'linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 100%)',
@@ -675,38 +675,38 @@ export default function FacultyPortalView({
         />
 
         <div className="relative z-10 flex flex-col min-h-0 flex-1">
-          {/* Logo Thương hiệu Chính thức UTH - Đại học Giao thông Vận tải TP.HCM */}
+          {/* Logo Thương hiệu Chính thức UTH */}
           <div
             onClick={() => setSidebarTab('HOME')}
-            className="px-4 pt-5 pb-4 border-b border-white/10 cursor-pointer shrink-0"
+            className="px-3.5 pt-4 pb-3 border-b border-white/10 cursor-pointer shrink-0"
           >
             {!sidebarCollapsed ? (
-              <div className="space-y-2.5">
+              <div className="space-y-1.5">
                 <div className="px-1">
                   <img
                     src="/uth-logo.png"
                     alt="UTH - University of Transport Ho Chi Minh City"
-                    className="w-full max-w-[214px] h-auto mx-auto block object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
+                    className="w-full max-w-[178px] h-auto mx-auto block object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]"
                   />
                 </div>
                 <div className="text-center pt-0.5">
-                  <div className="text-[17px] font-bold text-white leading-tight">
+                  <div className="text-[15.5px] font-bold text-white leading-tight">
                     UTH-TrustID
                   </div>
-                  <div className="text-xs font-medium text-sky-200/85 mt-0.5">
+                  <div className="text-[11.5px] font-medium text-sky-200/85 mt-0.5">
                     Giảng viên Portal
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="flex flex-col items-center">
-                <span className="text-lg font-bold text-[#1ECAD3]">UTH</span>
+              <div className="flex flex-col items-center py-0.5">
+                <span className="text-base font-bold text-[#1ECAD3]">UTH</span>
               </div>
             )}
           </div>
 
-          {/* 9 Mục Điều hướng Sidebar */}
-          <nav className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-y-auto p-3 flex-1">
+          {/* 9 Mục Điều hướng Sidebar gọn gàng */}
+          <nav className="flex lg:flex-col gap-0.5 overflow-x-auto lg:overflow-y-auto p-2.5 flex-1">
             {sidebarItems.map((item) => {
               const isActive =
                 sidebarTab === item.id ||
@@ -723,11 +723,11 @@ export default function FacultyPortalView({
                       setSidebarTab(item.id);
                     }
                   }}
-                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium cursor-pointer border-none transition-all flex items-center ${
+                  className={`uth-nav-item ${isActive ? 'is-active' : ''} px-3 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none flex items-center ${
                     sidebarCollapsed ? 'lg:justify-center' : ''
-                  } gap-3 whitespace-nowrap text-left shrink-0 ${
+                  } gap-2.5 whitespace-nowrap text-left shrink-0 ${
                     isActive
-                      ? 'bg-[#2563EB] text-white font-semibold shadow-[0_6px_18px_rgba(37,99,235,0.45)]'
+                      ? 'bg-[#2563EB] text-white font-semibold shadow-[0_4px_14px_rgba(37,99,235,0.4)]'
                       : 'bg-transparent text-slate-200/90 hover:text-white hover:bg-white/10'
                   }`}
                 >
@@ -741,32 +741,32 @@ export default function FacultyPortalView({
 
         {/* Trạng thái Node DID ở đáy Sidebar */}
         {!sidebarCollapsed && (
-          <div className="hidden lg:flex relative z-10 mx-3.5 mb-3.5 px-3.5 py-2.5 rounded-xl bg-white/[0.08] border border-white/15 backdrop-blur-sm items-center justify-between text-xs">
+          <div className="hidden lg:flex relative z-10 mx-3 mb-3 px-3 py-2 rounded-xl bg-white/[0.08] border border-white/15 items-center justify-between text-[11.5px]">
             <span className="text-sky-100 font-medium">Node W3C DID</span>
             <span className="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 uth-status-dot" />
               Online
             </span>
           </div>
         )}
       </aside>
 
-      {/* ==================== CỘT PHẢI: TOPBAR SÁNG + KHÔNG GIAN LÀM VIỆC CHÍNH ==================== */}
-      <div className="flex-1 min-w-0 flex flex-col min-h-screen">
-        {/* TOPBAR TRẮNG SẠCH ĐẸP */}
-        <header className="sticky top-0 z-20 min-h-[68px] px-4 sm:px-6 lg:px-8 py-2.5 bg-white border-b border-slate-200/90 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-          <div className="flex items-center gap-3 flex-1 min-w-[200px] max-w-lg">
+      {/* ==================== CỘT PHẢI: TOPBAR SÁNG + KHÔNG GIAN LÀM VIỆC CUỘN ĐỘC LẬP ==================== */}
+      <div className="uth-portal-workspace flex-1 min-w-0 flex flex-col lg:h-full">
+        {/* TOPBAR TRẮNG CHUẨN DESKTOP (58PX) */}
+        <header className="sticky top-0 z-20 min-h-[58px] px-4 sm:px-5 lg:px-6 py-2 bg-white/95 backdrop-blur-xs border-b border-slate-200/90 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="flex items-center gap-2.5 flex-1 min-w-[200px] max-w-md">
             <button
               type="button"
               onClick={() => setSidebarCollapsed((p) => !p)}
               title="Thu gọn / mở rộng thanh điều hướng"
-              className="hidden lg:flex w-9 h-9 rounded-xl bg-transparent hover:bg-slate-100 border-none text-slate-600 items-center justify-center cursor-pointer transition-colors shrink-0"
+              className="hidden lg:flex w-8 h-8 rounded-lg bg-transparent hover:bg-slate-100 border-none text-slate-600 items-center justify-center cursor-pointer transition-colors shrink-0"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4.5 h-4.5" />
             </button>
 
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={globalSearch}
@@ -779,19 +779,19 @@ export default function FacultyPortalView({
                   }
                 }}
                 placeholder="Tìm kiếm lớp học, sinh viên..."
-                className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#F1F5F9] border border-slate-200/80 text-sm text-slate-800 placeholder-slate-400 outline-none focus:bg-white focus:border-blue-500 transition-colors"
+                className="w-full pl-9 pr-3.5 py-1.5 rounded-xl bg-[#F1F5F9] border border-slate-200/80 text-[13.5px] text-slate-800 placeholder-slate-400 outline-none focus:bg-white focus:border-blue-500"
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {isCreated && (
               <button
                 type="button"
                 onClick={() => setSidebarTab('LIVE_SESSION')}
-                className="hidden xl:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold cursor-pointer hover:bg-emerald-100 transition-colors"
+                className="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold cursor-pointer hover:bg-emerald-100 transition-colors"
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 uth-status-dot" />
                 <span>Phiên đang mở: {sessionConfig.courseCode}</span>
               </button>
             )}
@@ -803,23 +803,23 @@ export default function FacultyPortalView({
                 setLiveStageToolTab('IDS');
               }}
               title="Cảnh báo bảo mật & thông báo lớp học"
-              className="relative w-10 h-10 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-700 cursor-pointer transition-colors"
+              className="relative w-9 h-9 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-700 cursor-pointer transition-colors"
             >
-              <Bell className="w-[18px] h-[18px]" />
-              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-[11px] font-bold text-white flex items-center justify-center tabular-nums">
+              <Bell className="w-4 h-4" />
+              <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-[10.5px] font-bold text-white flex items-center justify-center tabular-nums">
                 {Math.max(3, securityAlerts?.length || 0)}
               </span>
             </button>
 
-            <div className="flex items-center gap-2.5 pl-3 border-l border-slate-200">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#1D4ED8] to-[#0EA5E9] text-white flex items-center justify-center text-xs font-bold shadow-sm shrink-0">
+            <div className="flex items-center gap-2 pl-2.5 border-l border-slate-200">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1D4ED8] to-[#0EA5E9] text-white flex items-center justify-center text-[11.5px] font-bold shadow-2xs shrink-0">
                 NM
               </div>
               <div className="hidden sm:block text-left">
-                <div className="text-sm font-semibold text-slate-800 leading-tight">
+                <div className="text-[13px] font-semibold text-slate-800 leading-tight">
                   {lecturerDisplayName}
                 </div>
-                <div className="text-xs text-slate-500 leading-tight mt-0.5">
+                <div className="text-[11.5px] text-slate-500 leading-tight mt-0.5">
                   Giảng viên
                 </div>
               </div>
@@ -828,7 +828,7 @@ export default function FacultyPortalView({
             <button
               type="button"
               onClick={() => handleQuickSwitchAccount && handleQuickSwitchAccount('admin@uth.edu.vn')}
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap"
+              className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap"
             >
               ⇄ Cổng Admin
             </button>
@@ -837,19 +837,19 @@ export default function FacultyPortalView({
               type="button"
               onClick={handleLogout}
               title="Đăng xuất"
-              className="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+              className="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Đăng xuất</span>
             </button>
           </div>
         </header>
 
-        {/* NỘI DUNG CHÍNH */}
-        <main className="flex-1 min-w-0 w-full max-w-[1560px] mx-auto p-4 sm:p-6 lg:p-7 flex flex-col gap-6">
+        {/* NỘI DUNG CHÍNH VỪA KHUNG DESKTOP */}
+        <main className="flex-1 min-w-0 w-full max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-6 py-4 lg:py-5 flex flex-col gap-4">
           {/* Thông báo Toast */}
           {(portalToast || statusBannerMsg) && (
-            <div className="px-4 py-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-sm font-medium flex items-center justify-between gap-3 uth-toast-enter shadow-xs">
+            <div className="px-3.5 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-[13px] font-medium flex items-center justify-between gap-3 uth-toast-enter shadow-2xs">
               <span>{portalToast || statusBannerMsg}</span>
               <button
                 type="button"
@@ -865,15 +865,14 @@ export default function FacultyPortalView({
           )}
 
           {/* =========================================================================
-              MÀN HÌNH 1: TRANG CHỦ (ĐÚNG CHUẨN ẢNH 1 — HERO UTH + 4 KPI PASTEL + 3 KHỐI)
+              MÀN HÌNH 1: TRANG CHỦ (GỌN TRỌN TRONG 1 MÀN HÌNH MÁY TÍNH)
              ========================================================================= */}
           {sidebarTab === 'HOME' && (
-            <div className="flex flex-col gap-6 uth-page-enter">
-              {/* Hero Banner Sáng với Ảnh Thật Trường Đại học Giao thông Vận tải TP.HCM (UTH) */}
-              <section className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-white via-[#F1F7FF] to-[#DBEAFE] border border-slate-200/80 shadow-sm min-h-[178px] sm:min-h-[205px] flex items-center">
-                {/* Ảnh thật mặt tiền trường UTH bên phải hòa mượt sang nền sáng bên trái */}
+            <div className="flex flex-col gap-4 uth-page-enter">
+              {/* Hero Banner Sáng vừa vặn tỷ lệ màn hình Desktop */}
+              <section className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-white via-[#F1F7FF] to-[#DBEAFE] border border-slate-200/80 shadow-2xs min-h-[124px] xl:min-h-[138px] flex items-center">
                 <div
-                  className="absolute inset-y-0 right-0 w-full md:w-[68%] bg-cover pointer-events-none"
+                  className="absolute inset-y-0 right-0 w-full md:w-[66%] bg-cover pointer-events-none"
                   style={{
                     backgroundImage: "url('/uth-campus-banner.jpg')",
                     backgroundPosition: 'center 42%',
@@ -883,34 +882,33 @@ export default function FacultyPortalView({
                       'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 18%, rgba(0,0,0,0.92) 44%, black 100%)'
                   }}
                 />
-                {/* Lớp phủ sáng nhẹ bên trái để chữ chào mừng luôn rõ nét tuyệt đối */}
                 <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 md:via-white/40 to-transparent pointer-events-none" />
 
-                <div className="relative z-10 px-6 sm:px-8 py-7 max-w-lg">
-                  <h1 className="text-2xl sm:text-[30px] font-bold text-[#0F294E] m-0 leading-tight">
+                <div className="relative z-10 px-5 sm:px-7 py-4 max-w-lg">
+                  <h1 className="text-xl sm:text-[22px] xl:text-[24px] font-bold text-[#0F294E] m-0 leading-tight">
                     Xin chào, {lecturerDisplayName}!
                   </h1>
-                  <p className="text-sm sm:text-[15px] text-slate-600 mt-2 mb-0 font-medium">
+                  <p className="text-[13px] sm:text-[13.5px] text-slate-600 mt-1.5 mb-0 font-medium">
                     Chào mừng bạn đến với UTH-TrustID Giảng viên Portal
                   </p>
-                  <div className="w-12 h-1 rounded-full bg-[#2563EB] mt-4" />
+                  <div className="w-10 h-1 rounded-full bg-[#2563EB] mt-3" />
                 </div>
               </section>
 
-              {/* 4 Thẻ KPI Pastel (6 Lớp | 284 Sinh viên | 12 Phiên 7 ngày | 96,1% Tỷ lệ TB) */}
-              <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+              {/* 4 Thẻ KPI Pastel (Luôn dàn 4 cột trên màn hình máy tính >= 1024px) */}
+              <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 xl:gap-4 uth-stagger">
                 <div
                   onClick={() => setSidebarTab('CLASSES')}
-                  className="p-5 rounded-2xl bg-[#F0F7FF] border border-blue-200/70 uth-card-lift flex items-center gap-4 cursor-pointer"
+                  className="p-4 rounded-2xl bg-[#F0F7FF] border border-blue-200/70 uth-card-lift flex items-center gap-3.5 cursor-pointer"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-blue-500/15 text-[#2563EB] flex items-center justify-center shrink-0">
-                    <Users className="w-6 h-6" />
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-[#2563EB] flex items-center justify-center shrink-0">
+                    <Users className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs sm:text-[13px] font-semibold text-slate-600">
+                    <div className="text-xs font-semibold text-slate-600">
                       Tổng số lớp học
                     </div>
-                    <div className="text-2xl sm:text-[28px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
+                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
                       {totalCoursesCount}
                     </div>
                   </div>
@@ -918,16 +916,16 @@ export default function FacultyPortalView({
 
                 <div
                   onClick={() => setSidebarTab('STUDENTS')}
-                  className="p-5 rounded-2xl bg-[#ECFDF5] border border-emerald-200/70 uth-card-lift flex items-center gap-4 cursor-pointer"
+                  className="p-4 rounded-2xl bg-[#ECFDF5] border border-emerald-200/70 uth-card-lift flex items-center gap-3.5 cursor-pointer"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 text-[#10B981] flex items-center justify-center shrink-0">
-                    <GraduationCap className="w-6 h-6" />
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-[#10B981] flex items-center justify-center shrink-0">
+                    <GraduationCap className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs sm:text-[13px] font-semibold text-slate-600">
+                    <div className="text-xs font-semibold text-slate-600">
                       Tổng số sinh viên
                     </div>
-                    <div className="text-2xl sm:text-[28px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
+                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
                       {totalStudentsCount}
                     </div>
                   </div>
@@ -937,16 +935,16 @@ export default function FacultyPortalView({
                   onClick={() =>
                     setSidebarTab(isCreated ? 'LIVE_SESSION' : 'CREATE_SESSION')
                   }
-                  className="p-5 rounded-2xl bg-[#FFFBEB] border border-amber-200/75 uth-card-lift flex items-center gap-4 cursor-pointer"
+                  className="p-4 rounded-2xl bg-[#FFFBEB] border border-amber-200/75 uth-card-lift flex items-center gap-3.5 cursor-pointer"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-amber-500/15 text-[#D97706] flex items-center justify-center shrink-0">
-                    <QrCode className="w-6 h-6" />
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-[#D97706] flex items-center justify-center shrink-0">
+                    <QrCode className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs sm:text-[13px] font-semibold text-slate-600">
+                    <div className="text-xs font-semibold text-slate-600">
                       Phiên điểm danh (7 ngày)
                     </div>
-                    <div className="text-2xl sm:text-[28px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
+                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
                       {totalSessions7Days}
                     </div>
                   </div>
@@ -954,49 +952,49 @@ export default function FacultyPortalView({
 
                 <div
                   onClick={() => setSidebarTab('REPORTS')}
-                  className="p-5 rounded-2xl bg-[#F5F3FF] border border-violet-200/75 uth-card-lift flex items-center gap-4 cursor-pointer"
+                  className="p-4 rounded-2xl bg-[#F5F3FF] border border-violet-200/75 uth-card-lift flex items-center gap-3.5 cursor-pointer"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-violet-500/15 text-[#7C3AED] flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-6 h-6" />
+                  <div className="w-10 h-10 rounded-xl bg-violet-500/15 text-[#7C3AED] flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs sm:text-[13px] font-semibold text-slate-600">
+                    <div className="text-xs font-semibold text-slate-600">
                       Tỷ lệ điểm danh trung bình
                     </div>
-                    <div className="text-2xl sm:text-[28px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
+                    <div className="text-xl xl:text-[23px] font-bold text-[#0F294E] leading-tight mt-0.5 tabular-nums">
                       96,1%
                     </div>
                   </div>
                 </div>
               </section>
 
-              {/* Hàng Dưới 3 Khối: Lớp học của tôi (5 cột) | Thống kê điểm danh (4 cột) | Thao tác nhanh (3 cột) */}
-              <section className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+              {/* Hàng Dưới 3 Khối (Luôn chia 5:4:3 trên màn hình máy tính >= 1024px) */}
+              <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
                 {/* Cột 1: Lớp học của tôi */}
-                <div className="xl:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col gap-4">
+                <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-base sm:text-lg font-bold text-[#0F294E] m-0">
+                    <h2 className="text-[15px] xl:text-base font-bold text-[#0F294E] m-0">
                       Lớp học của tôi
                     </h2>
                     <button
                       type="button"
                       onClick={() => setSidebarTab('CLASSES')}
-                      className="text-xs sm:text-sm font-semibold text-[#2563EB] hover:text-blue-800 bg-transparent border-none cursor-pointer inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-[#2563EB] hover:text-blue-800 bg-transparent border-none cursor-pointer inline-flex items-center gap-1"
                     >
                       <span>Xem tất cả</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
-                  <div className="overflow-x-auto rounded-xl border border-slate-100">
-                    <table className="w-full text-left border-collapse text-sm">
+                  <div className="overflow-x-auto rounded-xl border border-slate-100 flex-1">
+                    <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="bg-slate-50 border-b border-slate-200/80 text-slate-600 text-xs whitespace-nowrap">
-                          <th className="py-2.5 px-3 font-semibold">Mã lớp</th>
-                          <th className="py-2.5 px-3 font-semibold">Tên lớp học</th>
-                          <th className="py-2.5 px-3 font-semibold text-center">Số SV</th>
-                          <th className="py-2.5 px-3 font-semibold">Lịch học</th>
-                          <th className="py-2.5 px-3 font-semibold text-center">Thao tác</th>
+                        <tr className="bg-slate-50 border-b border-slate-200/80 text-slate-600 whitespace-nowrap">
+                          <th className="!py-2 !px-2.5 !text-xs font-semibold">Mã lớp</th>
+                          <th className="!py-2 !px-2.5 !text-xs font-semibold">Tên lớp học</th>
+                          <th className="!py-2 !px-2 !text-xs font-semibold text-center">Số SV</th>
+                          <th className="!py-2 !px-2.5 !text-xs font-semibold">Lịch học</th>
+                          <th className="!py-2 !px-2 !text-xs font-semibold text-center">Xem</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
@@ -1005,26 +1003,26 @@ export default function FacultyPortalView({
                             key={c.courseId || c.id || c.courseCode}
                             className="hover:bg-blue-50/40 transition-colors"
                           >
-                            <td className="py-3 px-3 font-mono font-semibold text-[#0F294E] whitespace-nowrap">
+                            <td className="!py-2.5 !px-2.5 !text-[12.5px] font-mono font-semibold text-[#0F294E] whitespace-nowrap">
                               {c.courseCode}
                             </td>
-                            <td className="py-3 px-3 font-medium text-slate-800">
+                            <td className="!py-2.5 !px-2.5 !text-[12.5px] font-medium text-slate-800">
                               {c.courseName}
                             </td>
-                            <td className="py-3 px-3 text-center font-semibold text-slate-700 tabular-nums">
+                            <td className="!py-2.5 !px-2 !text-[12.5px] text-center font-semibold text-slate-700 tabular-nums">
                               {c.totalStudents || 45}
                             </td>
-                            <td className="py-3 px-3 text-slate-500 text-xs whitespace-nowrap">
+                            <td className="!py-2.5 !px-2.5 text-slate-500 !text-xs whitespace-nowrap">
                               {c.schedule || 'Thứ 2, 08:00 – 10:00'}
                             </td>
-                            <td className="py-3 px-3 text-center">
+                            <td className="!py-2.5 !px-2 text-center">
                               <button
                                 type="button"
                                 title="Xem & điểm danh lớp này"
                                 onClick={() => handleOpenCreateSessionScreen(c)}
-                                className="w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] border-none cursor-pointer inline-flex items-center justify-center transition-colors"
+                                className="w-7 h-7 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] border-none cursor-pointer inline-flex items-center justify-center transition-colors"
                               >
-                                <Eye className="w-4 h-4" />
+                                <Eye className="w-3.5 h-3.5" />
                               </button>
                             </td>
                           </tr>
@@ -1034,16 +1032,16 @@ export default function FacultyPortalView({
                   </div>
                 </div>
 
-                {/* Cột 2: Thống kê điểm danh (Biểu đồ 2 đường Có mặt / Vắng mặt) */}
-                <div className="xl:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col justify-between gap-4">
+                {/* Cột 2: Thống kê điểm danh */}
+                <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 flex flex-col justify-between gap-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-base sm:text-lg font-bold text-[#0F294E] m-0">
+                    <h2 className="text-[15px] xl:text-base font-bold text-[#0F294E] m-0">
                       Thống kê điểm danh
                     </h2>
                     <select
                       value={trendRange}
                       onChange={(e) => setTrendRange(e.target.value)}
-                      className="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 outline-none"
+                      className="px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 !text-xs font-medium text-slate-700 outline-none"
                     >
                       <option value="7D">7 ngày gần nhất</option>
                       <option value="30D">30 ngày gần nhất</option>
@@ -1052,17 +1050,17 @@ export default function FacultyPortalView({
 
                   <div className="flex items-center justify-center gap-5 text-xs font-medium text-slate-600">
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="w-3 h-1 rounded-full bg-[#2563EB]" />
+                      <span className="w-2.5 h-1 rounded-full bg-[#2563EB]" />
                       <span>Có mặt</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="w-3 h-1 rounded-full bg-[#EF4444]" />
+                      <span className="w-2.5 h-1 rounded-full bg-[#EF4444]" />
                       <span>Vắng mặt</span>
                     </span>
                   </div>
 
-                  <div className="w-full flex-1 flex items-center pt-1">
-                    <svg className="w-full h-[240px] sm:h-[268px] overflow-visible" viewBox="0 0 460 235">
+                  <div className="w-full flex-1 flex items-center">
+                    <svg className="w-full h-[185px] xl:h-[205px] overflow-visible" viewBox="0 0 460 235">
                       <defs>
                         <linearGradient id="facultyPresentArea" x1="0%" y1="0%" x2="0%" y2="100%">
                           <stop offset="0%" stopColor="#2563EB" stopOpacity="0.16" />
@@ -1155,31 +1153,31 @@ export default function FacultyPortalView({
                 </div>
 
                 {/* Cột 3: Thao tác nhanh (Lưới 2x2) */}
-                <div className="xl:col-span-3 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col gap-4">
-                  <h2 className="text-base sm:text-lg font-bold text-[#0F294E] m-0">
+                <div className="lg:col-span-3 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 flex flex-col gap-3">
+                  <h2 className="text-[15px] xl:text-base font-bold text-[#0F294E] m-0">
                     Thao tác nhanh
                   </h2>
 
-                  <div className="grid grid-cols-2 gap-3 flex-1">
+                  <div className="grid grid-cols-2 gap-2.5 flex-1">
                     {[
                       {
                         label: 'Tạo phiên điểm danh',
-                        icon: <QrCode className="w-6 h-6 text-[#2563EB]" />,
+                        icon: <QrCode className="w-5 h-5 text-[#2563EB]" />,
                         onClick: () => handleOpenCreateSessionScreen(activeCourseObj)
                       },
                       {
                         label: 'Xem kết quả',
-                        icon: <BarChart3 className="w-6 h-6 text-[#2563EB]" />,
+                        icon: <BarChart3 className="w-5 h-5 text-[#2563EB]" />,
                         onClick: () => setSidebarTab('RESULTS')
                       },
                       {
                         label: 'Quản lý lớp học',
-                        icon: <BookOpen className="w-6 h-6 text-[#2563EB]" />,
+                        icon: <BookOpen className="w-5 h-5 text-[#2563EB]" />,
                         onClick: () => setSidebarTab('CLASSES')
                       },
                       {
                         label: 'Danh sách sinh viên',
-                        icon: <Users className="w-6 h-6 text-[#2563EB]" />,
+                        icon: <Users className="w-5 h-5 text-[#2563EB]" />,
                         onClick: () => setSidebarTab('STUDENTS')
                       }
                     ].map((qa) => (
@@ -1187,9 +1185,9 @@ export default function FacultyPortalView({
                         key={qa.label}
                         type="button"
                         onClick={qa.onClick}
-                        className="p-3.5 rounded-2xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200/80 hover:border-blue-300 flex flex-col items-center justify-center text-center gap-2.5 cursor-pointer transition-all"
+                        className="p-3 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200/80 hover:border-blue-300 uth-card-lift flex flex-col items-center justify-center text-center gap-2 cursor-pointer"
                       >
-                        <div className="w-11 h-11 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                        <div className="w-9 h-9 rounded-xl bg-blue-500/10 flex items-center justify-center">
                           {qa.icon}
                         </div>
                         <span className="text-xs font-semibold text-slate-700 leading-snug">
@@ -1204,11 +1202,11 @@ export default function FacultyPortalView({
           )}
 
           {/* =========================================================================
-              MÀN HÌNH 2: QUẢN LÝ LỚP HỌC (ĐÚNG CHUẨN ẢNH 2, Ô 2)
+              MÀN HÌNH 2: QUẢN LÝ LỚP HỌC
              ========================================================================= */}
           {sidebarTab === 'CLASSES' && (
-            <div className="space-y-5 uth-page-enter">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#0F294E] m-0">
+            <div className="space-y-4 uth-page-enter">
+              <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">
                 Quản lý lớp học
               </h1>
 
@@ -1462,28 +1460,28 @@ export default function FacultyPortalView({
               MÀN HÌNH 3: TẠO PHIÊN ĐIỂM DANH (ĐÚNG CHUẨN ẢNH 2, Ô 3 — CÓ XEM TRƯỚC QR)
              ========================================================================= */}
           {sidebarTab === 'CREATE_SESSION' && (
-            <div className="space-y-5 uth-page-enter">
+            <div className="space-y-4 uth-page-enter">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-xl sm:text-2xl font-bold text-[#0F294E] m-0">
+                <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">
                   Tạo phiên điểm danh
                 </h1>
                 {isCreated && (
                   <button
                     type="button"
                     onClick={() => setSidebarTab('LIVE_SESSION')}
-                    className="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-semibold cursor-pointer inline-flex items-center gap-2"
+                    className="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-semibold cursor-pointer inline-flex items-center gap-2"
                   >
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 uth-status-dot" />
                     <span>Quay về phiên đang mở ({sessionConfig.courseCode})</span>
                   </button>
                 )}
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 {/* Cột trái: Form cấu hình phiên điểm danh */}
                 <form
                   onSubmit={handleConfirmCreateSession}
-                  className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-5"
+                  className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5 space-y-4"
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
                     <label className="sm:col-span-4 text-sm font-semibold text-slate-700">
@@ -1643,18 +1641,18 @@ export default function FacultyPortalView({
                 </form>
 
                 {/* Cột phải: Thẻ Xem trước QR Code */}
-                <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 flex flex-col items-center text-center space-y-4">
-                  <div className="w-full text-left text-base font-bold text-[#0F294E] border-b border-slate-100 pb-3">
+                <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5 flex flex-col items-center text-center space-y-3.5">
+                  <div className="w-full text-left text-[15px] font-bold text-[#0F294E] border-b border-slate-100 pb-2.5">
                     Xem trước
                   </div>
 
-                  <div className="relative p-4 rounded-2xl bg-white border-2 border-slate-200 shadow-xs">
+                  <div className="relative p-3.5 rounded-2xl bg-white border-2 border-slate-200 shadow-2xs">
                     <QRCodeCanvas
                       value={
                         qrPayloadString ||
                         `UTH_ID:${previewCourse.courseCode}:PREVIEW:${currentNonce}`
                       }
-                      size={210}
+                      size={180}
                       level="H"
                       includeMargin={false}
                     />
@@ -1687,17 +1685,17 @@ export default function FacultyPortalView({
               MÀN HÌNH 4: PHIÊN ĐIỂM DANH ĐANG MỞ (ĐÚNG CHUẨN ẢNH 2, Ô 4 + GPS RADAR + IDS)
              ========================================================================= */}
           {sidebarTab === 'LIVE_SESSION' && (
-            <div className="space-y-5 uth-page-enter">
-              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-6 space-y-6">
+            <div className="space-y-4 uth-page-enter">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 space-y-4">
                 {/* Header Phiên điểm danh */}
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
-                  <div className="space-y-1.5">
-                    <h1 className="text-xl sm:text-2xl font-bold text-[#0F294E] m-0">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+                  <div className="space-y-1">
+                    <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">
                       Phiên điểm danh – {sessionConfig.courseCode || activeCourseObj.courseCode}
                     </h1>
-                    <div className="flex flex-wrap items-center gap-3 text-sm">
+                    <div className="flex flex-wrap items-center gap-2.5 text-[13px]">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                           isSessionOpen || !isCreated
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                             : 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -1705,7 +1703,7 @@ export default function FacultyPortalView({
                       >
                         <span
                           className={`w-2 h-2 rounded-full ${
-                            isSessionOpen || !isCreated ? 'bg-emerald-500 animate-ping' : 'bg-amber-500'
+                            isSessionOpen || !isCreated ? 'bg-emerald-500 uth-status-dot' : 'bg-amber-500'
                           }`}
                         />
                         <span>{isSessionOpen || !isCreated ? 'Đang mở' : 'Tạm khóa QR'}</span>
@@ -1771,23 +1769,23 @@ export default function FacultyPortalView({
                 </div>
 
                 {liveStageToolTab === 'QR' && (
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                    {/* Cột trái: Mã QR lớn */}
-                    <div className="lg:col-span-5 p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex flex-col items-center justify-center text-center space-y-4">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    {/* Cột trái: Mã QR vừa khít khung */}
+                    <div className="lg:col-span-5 p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex flex-col items-center justify-center text-center space-y-3.5">
                       <div
                         onClick={() => setIsProjectorFullscreen(true)}
                         title="Nhấp để phóng to toàn màn chiếu"
-                        className="relative p-4 bg-white rounded-2xl border-2 border-slate-200 shadow-sm cursor-pointer hover:border-blue-400 transition-colors"
+                        className="relative p-3.5 bg-white rounded-2xl border-2 border-slate-200 shadow-2xs cursor-pointer hover:border-blue-400 transition-colors"
                       >
                         <QRCodeCanvas
                           value={
                             qrPayloadString ||
                             `UTH_ID:${sessionId || 'SES_CT101'}:${currentNonce}`
                           }
-                          size={260}
+                          size={216}
                           level="H"
                           includeMargin={false}
-                          style={{ width: '100%', height: 'auto', maxWidth: '260px' }}
+                          style={{ width: '100%', height: 'auto', maxWidth: '216px' }}
                         />
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                           <div className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 shadow-sm flex items-center justify-center">
@@ -2038,12 +2036,12 @@ export default function FacultyPortalView({
               MÀN HÌNH 5: KẾT QUẢ ĐIỂM DANH (ĐÚNG CHUẨN ẢNH 2, Ô 5)
              ========================================================================= */}
           {sidebarTab === 'RESULTS' && (
-            <div className="space-y-5 uth-page-enter">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#0F294E] m-0">
+            <div className="space-y-4 uth-page-enter">
+              <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">
                 Kết quả điểm danh
               </h1>
 
-              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-6 space-y-5">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 space-y-4">
                 {/* Bộ lọc Lớp học, Ngày điểm danh, Tìm kiếm & Xuất Excel */}
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div className="flex flex-wrap items-end gap-3 flex-1">
@@ -2114,32 +2112,32 @@ export default function FacultyPortalView({
                   </div>
                 </div>
 
-                {/* 4 Thẻ thống kê Pastel (45 Tổng SV | 42 Có mặt | 3 Vắng mặt | 93,3% Tỷ lệ) */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-xl bg-[#EFF6FF] border border-blue-200/70">
+                {/* 4 Thẻ thống kê Pastel */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 uth-stagger">
+                  <div className="p-3.5 rounded-xl bg-[#EFF6FF] border border-blue-200/70">
                     <div className="text-xs font-semibold text-slate-600">Tổng số SV</div>
-                    <div className="text-2xl font-bold text-[#1E3A8A] mt-1 tabular-nums">
+                    <div className="text-xl font-bold text-[#1E3A8A] mt-0.5 tabular-nums">
                       {classTotalSize}
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#ECFDF5] border border-emerald-200/70">
+                  <div className="p-3.5 rounded-xl bg-[#ECFDF5] border border-emerald-200/70">
                     <div className="text-xs font-semibold text-emerald-700">Có mặt</div>
-                    <div className="text-2xl font-bold text-emerald-700 mt-1 tabular-nums">
+                    <div className="text-xl font-bold text-emerald-700 mt-0.5 tabular-nums">
                       {liveAuthenticatedCount}
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#FEF2F2] border border-rose-200/70">
+                  <div className="p-3.5 rounded-xl bg-[#FEF2F2] border border-rose-200/70">
                     <div className="text-xs font-semibold text-rose-700">Vắng mặt</div>
-                    <div className="text-2xl font-bold text-rose-600 mt-1 tabular-nums">
+                    <div className="text-xl font-bold text-rose-600 mt-0.5 tabular-nums">
                       {liveNotCheckedCount}
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#F5F3FF] border border-violet-200/70">
+                  <div className="p-3.5 rounded-xl bg-[#F5F3FF] border border-violet-200/70">
                     <div className="text-xs font-semibold text-violet-700">Tỷ lệ điểm danh</div>
-                    <div className="text-2xl font-bold text-violet-700 mt-1 tabular-nums">
+                    <div className="text-xl font-bold text-violet-700 mt-0.5 tabular-nums">
                       {String(liveAuthenticatedPct).replace('.', ',')}%
                     </div>
                   </div>
@@ -2203,9 +2201,9 @@ export default function FacultyPortalView({
               MÀN HÌNH 6: DANH SÁCH SINH VIÊN (ĐÚNG CHUẨN ẢNH 2, Ô 6)
              ========================================================================= */}
           {sidebarTab === 'STUDENTS' && (
-            <div className="space-y-5 uth-page-enter">
+            <div className="space-y-4 uth-page-enter">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-xl sm:text-2xl font-bold text-[#0F294E] m-0">
+                <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">
                   Danh sách sinh viên – {activeCourseObj.courseCode}
                 </h1>
                 <select
@@ -2356,12 +2354,12 @@ export default function FacultyPortalView({
               MÀN HÌNH 7: QUẢN LÝ DID (ĐÚNG CHUẨN ẢNH 2, Ô 7)
              ========================================================================= */}
           {sidebarTab === 'DID' && (
-            <div className="space-y-5 uth-page-enter">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#0F294E] m-0">
+            <div className="space-y-4 uth-page-enter">
+              <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">
                 Quản lý DID
               </h1>
 
-              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-6 space-y-5">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="relative flex-1 min-w-[240px] max-w-md">
                     <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -2453,12 +2451,12 @@ export default function FacultyPortalView({
               MÀN HÌNH 8: CHỨNG CHỈ SỐ (VC) (ĐÚNG CHUẨN ẢNH 2, Ô 8 — 3 TAB)
              ========================================================================= */}
           {sidebarTab === 'VC' && (
-            <div className="space-y-5 uth-page-enter">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#0F294E] m-0">
+            <div className="space-y-4 uth-page-enter">
+              <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">
                 Chứng chỉ số (VC)
               </h1>
 
-              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-6 space-y-5">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 space-y-4">
                 {/* 3 Tab + Nút Cấp chứng chỉ */}
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200">
                   <div className="flex items-center gap-6">
@@ -2471,7 +2469,7 @@ export default function FacultyPortalView({
                         key={tab.id}
                         type="button"
                         onClick={() => setVcSubTab(tab.id)}
-                        className={`pb-3 text-sm font-semibold bg-transparent border-none cursor-pointer relative transition-colors ${
+                        className={`uth-tab-btn pb-2.5 text-[13.5px] font-semibold bg-transparent border-none cursor-pointer relative transition-colors ${
                           vcSubTab === tab.id
                             ? 'text-[#2563EB]'
                             : 'text-slate-500 hover:text-slate-800'
@@ -2584,12 +2582,12 @@ export default function FacultyPortalView({
               MÀN HÌNH 9: BÁO CÁO & THỐNG KÊ (ĐÚNG CHUẨN ẢNH 2, Ô 9)
              ========================================================================= */}
           {sidebarTab === 'REPORTS' && (
-            <div className="space-y-5 uth-page-enter">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#0F294E] m-0">
+            <div className="space-y-4 uth-page-enter">
+              <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">
                 Báo cáo &amp; Thống kê
               </h1>
 
-              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-6 space-y-6">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 space-y-5">
                 {/* 3 Sub-Tabs + Bộ lọc Học kỳ + Xuất báo cáo */}
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200">
                   <div className="flex items-center gap-6">
@@ -2602,7 +2600,7 @@ export default function FacultyPortalView({
                         key={tab.id}
                         type="button"
                         onClick={() => setReportSubTab(tab.id)}
-                        className={`pb-3 text-sm font-semibold bg-transparent border-none cursor-pointer relative ${
+                        className={`uth-tab-btn pb-2.5 text-[13.5px] font-semibold bg-transparent border-none cursor-pointer relative ${
                           reportSubTab === tab.id
                             ? 'text-[#2563EB]'
                             : 'text-slate-500 hover:text-slate-800'
@@ -2637,61 +2635,61 @@ export default function FacultyPortalView({
                   </div>
                 </div>
 
-                {/* 3 Thẻ KPI Pastel: 527 Tổng lượt điểm danh | 96,1% Tỷ lệ TB | 527 Tổng VC đã cấp */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-5 rounded-2xl bg-[#F0F7FF] border border-blue-200/70 flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-blue-500/15 text-[#2563EB] flex items-center justify-center shrink-0">
-                      <Users className="w-6 h-6" />
+                {/* 3 Thẻ KPI Pastel */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 uth-stagger">
+                  <div className="p-4 rounded-2xl bg-[#F0F7FF] border border-blue-200/70 flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-[#2563EB] flex items-center justify-center shrink-0">
+                      <Users className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="text-xs font-semibold text-slate-600">
                         Tổng số lượt điểm danh
                       </div>
-                      <div className="text-2xl font-bold text-[#0F294E] mt-0.5 tabular-nums">
+                      <div className="text-xl font-bold text-[#0F294E] mt-0.5 tabular-nums">
                         527
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-[#ECFDF5] border border-emerald-200/70 flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0">
-                      <CheckCircle2 className="w-6 h-6" />
+                  <div className="p-4 rounded-2xl bg-[#ECFDF5] border border-emerald-200/70 flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="text-xs font-semibold text-slate-600">
                         Tỷ lệ điểm danh TB
                       </div>
-                      <div className="text-2xl font-bold text-[#0F294E] mt-0.5 tabular-nums">
+                      <div className="text-xl font-bold text-[#0F294E] mt-0.5 tabular-nums">
                         96,1%
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-[#F5F3FF] border border-violet-200/70 flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-violet-500/15 text-violet-600 flex items-center justify-center shrink-0">
-                      <Award className="w-6 h-6" />
+                  <div className="p-4 rounded-2xl bg-[#F5F3FF] border border-violet-200/70 flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-600 flex items-center justify-center shrink-0">
+                      <Award className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="text-xs font-semibold text-slate-600">
                         Tổng VC đã cấp
                       </div>
-                      <div className="text-2xl font-bold text-[#0F294E] mt-0.5 tabular-nums">
+                      <div className="text-xl font-bold text-[#0F294E] mt-0.5 tabular-nums">
                         527
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* 2 Biểu đồ: Donut Tỷ lệ điểm danh theo lớp + Cột Số lượt điểm danh theo tuần (Phóng to vừa khít khung) */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                {/* 2 Biểu đồ cân đối vừa khít khung Desktop */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                   {/* Donut Chart */}
-                  <div className="lg:col-span-5 p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 flex flex-col justify-between gap-5">
-                    <h3 className="text-base sm:text-lg font-bold text-[#0F294E] m-0">
+                  <div className="lg:col-span-5 p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 flex flex-col justify-between gap-4">
+                    <h3 className="text-[15px] sm:text-base font-bold text-[#0F294E] m-0">
                       Tỷ lệ điểm danh theo lớp
                     </h3>
 
-                    <div className="flex flex-wrap items-center justify-center gap-8 my-auto py-4">
-                      <div className="uth-donut-reveal relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center shrink-0">
+                    <div className="flex flex-wrap items-center justify-center gap-6 my-auto py-2">
+                      <div className="uth-donut-reveal relative w-44 h-44 xl:w-48 xl:h-48 flex items-center justify-center shrink-0">
                         <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
                           <circle cx="60" cy="60" r="44" fill="transparent" stroke="#F97316" strokeWidth="18" />
                           <circle
@@ -2716,20 +2714,20 @@ export default function FacultyPortalView({
                           />
                         </svg>
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
-                          <span className="text-3xl font-bold text-[#0F294E] tabular-nums">96,1%</span>
-                          <span className="text-sm text-slate-500 mt-1">Có mặt</span>
+                          <span className="text-2xl font-bold text-[#0F294E] tabular-nums">96,1%</span>
+                          <span className="text-xs text-slate-500 mt-0.5">Có mặt</span>
                         </div>
                       </div>
 
-                      <div className="space-y-4 text-sm sm:text-base">
-                        <div className="flex items-center gap-3">
-                          <span className="w-3.5 h-3.5 rounded-full bg-[#2563EB] shrink-0" />
+                      <div className="space-y-3 text-[13.5px]">
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-3 h-3 rounded-full bg-[#2563EB] shrink-0" />
                           <span className="text-slate-600">
                             Có mặt: <strong className="text-[#0F294E] tabular-nums">96,1%</strong>
                           </span>
                         </div>
-                        <div className="flex items-center gap-3">
-                          <span className="w-3.5 h-3.5 rounded-full bg-[#F97316] shrink-0" />
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-3 h-3 rounded-full bg-[#F97316] shrink-0" />
                           <span className="text-slate-600">
                             Vắng mặt: <strong className="text-[#0F294E] tabular-nums">3,9%</strong>
                           </span>
@@ -2739,13 +2737,13 @@ export default function FacultyPortalView({
                   </div>
 
                   {/* Bar Chart: Số lượt điểm danh theo tuần (T1..T7) */}
-                  <div className="lg:col-span-7 p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 flex flex-col justify-between gap-5">
-                    <h3 className="text-base sm:text-lg font-bold text-[#0F294E] m-0">
+                  <div className="lg:col-span-7 p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 flex flex-col justify-between gap-4">
+                    <h3 className="text-[15px] sm:text-base font-bold text-[#0F294E] m-0">
                       Số lượt điểm danh theo tuần
                     </h3>
 
-                    <div className="flex items-stretch gap-4 pt-2 flex-1">
-                      <div className="flex flex-col justify-between h-[280px] sm:h-[310px] text-xs sm:text-sm font-medium text-slate-500 pr-2 tabular-nums">
+                    <div className="flex items-stretch gap-3.5 pt-1 flex-1">
+                      <div className="flex flex-col justify-between h-[205px] xl:h-[225px] text-xs font-medium text-slate-500 pr-1.5 tabular-nums">
                         <span>160</span>
                         <span>120</span>
                         <span>80</span>
@@ -2754,7 +2752,7 @@ export default function FacultyPortalView({
                       </div>
 
                       <div className="flex-1 relative">
-                        <div className="absolute inset-x-0 top-0 h-[280px] sm:h-[310px] flex flex-col justify-between pointer-events-none">
+                        <div className="absolute inset-x-0 top-0 h-[205px] xl:h-[225px] flex flex-col justify-between pointer-events-none">
                           {[0, 1, 2, 3, 4].map((idx) => (
                             <div
                               key={idx}
@@ -2765,21 +2763,21 @@ export default function FacultyPortalView({
                           ))}
                         </div>
 
-                        <div className="relative z-10 grid grid-cols-7 gap-3 sm:gap-5">
+                        <div className="relative z-10 grid grid-cols-7 gap-2.5 sm:gap-4">
                           {WEEKLY_ATTENDANCE_BARS.map((w, idx) => {
                             const hPct = Math.round((w.count / 160) * 100);
                             return (
                               <div key={w.week} className="flex flex-col items-center group">
-                                <div className="w-full max-w-[58px] h-[280px] sm:h-[310px] flex flex-col justify-end items-center">
-                                  <span className="text-xs sm:text-sm font-semibold text-slate-600 mb-1.5 group-hover:text-[#2563EB] tabular-nums">
+                                <div className="w-full max-w-[48px] h-[205px] xl:h-[225px] flex flex-col justify-end items-center">
+                                  <span className="text-xs font-semibold text-slate-600 mb-1 group-hover:text-[#2563EB] tabular-nums">
                                     {w.count}
                                   </span>
                                   <div
-                                    className="uth-bar-grow w-full rounded-t-xl bg-gradient-to-t from-[#1D4ED8] to-[#3B82F6] shadow-xs group-hover:brightness-110"
-                                    style={{ height: `${hPct}%`, animationDelay: `${idx * 55}ms` }}
+                                    className="uth-bar-grow w-full rounded-t-lg bg-gradient-to-t from-[#1D4ED8] to-[#3B82F6] shadow-2xs group-hover:brightness-110"
+                                    style={{ height: `${hPct}%`, animationDelay: `${idx * 45}ms` }}
                                   />
                                 </div>
-                                <span className="text-xs sm:text-sm font-semibold text-slate-600 mt-3">
+                                <span className="text-xs font-semibold text-slate-600 mt-2">
                                   {w.week}
                                 </span>
                               </div>
@@ -2798,14 +2796,14 @@ export default function FacultyPortalView({
               MÀN HÌNH 10: CÀI ĐẶT (ĐỒNG BỘ TOÀN BỘ THAM SỐ XÁC THỰC GIẢNG VIÊN)
              ========================================================================= */}
           {sidebarTab === 'SETTINGS' && (
-            <div className="space-y-5 uth-page-enter">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#0F294E] m-0">
+            <div className="space-y-4 uth-page-enter">
+              <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">
                 Cài đặt xác thực &amp; Phòng học thông minh
               </h1>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-3.5">
-                  <div className="text-base font-bold text-[#0F294E]">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs space-y-3">
+                  <div className="text-[15px] font-bold text-[#0F294E]">
                     Chu kỳ xoay mã QR Nonce chống chụp màn hình
                   </div>
                   <p className="text-xs sm:text-sm text-slate-500 m-0">
