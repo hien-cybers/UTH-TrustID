@@ -351,26 +351,26 @@ export default function StudentWalletPro({
       {/* HEADER */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
         <div>
-          <div style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 600, letterSpacing: '0.3px' }}>
-            SINH VIÊN • XÁC THỰC KHÔNG MẬT KHẨU
+          <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, letterSpacing: '0.2px' }}>
+            Sinh viên • Xác thực không mật khẩu
           </div>
-          <h1 style={{ fontSize: '18px', fontWeight: 700, margin: '2px 0 0', color: '#0F172A' }}>
-            {walletSubTab === 'HISTORY' ? 'Lịch Sử Chuyên Cần' : 'Ví Danh Tính DID'}
+          <h1 className="font-academic" style={{ fontSize: '21px', fontWeight: 700, margin: '2px 0 0', color: '#1E3A5F' }}>
+            {walletSubTab === 'HISTORY' ? 'Lịch Sử Chuyên Cần' : 'Ví Sinh Viên'}
           </h1>
         </div>
         <div style={{
           display: 'inline-flex',
           alignItems: 'center',
-          gap: '5px',
-          padding: '4px 10px',
+          gap: '6px',
+          padding: '5px 11px',
           borderRadius: '999px',
-          fontSize: '10.5px',
+          fontSize: '11px',
           fontWeight: 600,
-          background: credential ? '#ECFDF5' : '#FEF2F2',
-          color: credential ? '#10B981' : '#DC2626',
-          border: credential ? '1px solid #A7F3D0' : '1px solid #FECACA'
+          background: credential ? '#F0FDFA' : '#FEF2F2',
+          color: credential ? '#0F766E' : '#B91C1C',
+          border: credential ? '1px solid #99F6E4' : '1px solid #FECACA'
         }}>
-          <span className={credential ? 'w-1.5 h-1.5 rounded-full bg-[#10B981]' : 'w-1.5 h-1.5 rounded-full bg-red-600'} />
+          <span className={credential ? 'w-1.5 h-1.5 rounded-full bg-[#0D9488]' : 'w-1.5 h-1.5 rounded-full bg-red-600'} />
           {walletSubTab === 'HISTORY' ? 'Chữ ký EIP-191' : credential ? 'Đã kích hoạt' : 'Chưa nạp thẻ'}
         </div>
       </div>
@@ -867,121 +867,121 @@ export default function StudentWalletPro({
             ) : null;
           })()}
 
-          {/* KHỐI GOM GỌN: BẢO MẬT SINH TRẮC HỌC FIDO2 & TIẾT LỘ CÓ CHỌN LỌC (ZKP-LITE) */}
+          {/* KHỐI BẢO MẬT SINH TRẮC HỌC & ẨN DANH ZKP (UI/UX PRO MAX — PHỐI MÀU DỊU MẮT) */}
           {walletSubTab === 'CARD' && (
-            <div className="stagger-3 card-interactive rounded-[26px] p-4 border shadow-md transition-colors duration-200 bg-white border-slate-200 text-slate-700 space-y-3">
-              {/* Header chung */}
-              <div className="flex justify-between items-center pb-2.5 border-b border-slate-200">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#2563EB]">
-                    <Fingerprint size={15} />
+            <div className="stagger-3 card-interactive rounded-[24px] p-4 border shadow-[0_8px_24px_-12px_rgba(15,23,42,0.08)] transition-colors duration-200 bg-white border-slate-200/90 text-[#0F172A] space-y-3.5">
+              {/* Header */}
+              <div className="flex justify-between items-center pb-2.5 border-b border-slate-100">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-slate-100 border border-slate-200/80 flex items-center justify-center text-[#1E3A5F]">
+                    <Fingerprint size={16} />
                   </div>
-                  <h3 className="text-xs font-extrabold m-0 text-[#0F172A]">
-                    Bảo Mật Sinh Trắc Học &amp; Ẩn Danh ZKP
+                  <h3 className="text-[13px] font-bold m-0 text-[#0F172A]">
+                    Bảo mật &amp; Ẩn danh ZKP
                   </h3>
                 </div>
-                <span className="text-[9.5px] font-mono font-bold text-[#2563EB] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
-                  {bioHardwareInfo?.label || 'Face ID'} Native
+                <span className="text-[11px] font-semibold text-[#1E3A5F] bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200/80">
+                  {bioHardwareInfo?.label || 'Face ID'}
                 </span>
               </div>
 
-              {/* 2 Ô Công Tắc Mềm Mại (Lấy cảm hứng từ nút gạt hiện đại của ảnh mẫu nhưng giữ chuẩn chức năng UTH) */}
+              {/* 2 Ô công tắc màu hài hòa, tương phản rõ */}
               <div className="grid grid-cols-2 gap-2.5">
-                {/* Ô 1: Chế độ ẩn danh ZKP-Lite */}
+                {/* Ô 1: Ẩn danh ZKP */}
                 <div
                   onClick={handleToggleZkp}
                   className={`p-3 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between gap-2.5 ${
                     zkpMode
-                      ? 'bg-gradient-to-br from-[#2563EB]/20 to-cyan-500/10 border-blue-200'
-                      : 'bg-[#F4F7FA] border-slate-200 hover:border-slate-200'
+                      ? 'bg-[#F0FDFA] border-[#99F6E4]'
+                      : 'bg-[#F8FAFC] border-slate-200 hover:border-slate-300'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <div className={`w-7 h-7 rounded-xl flex items-center justify-center ${zkpMode ? 'bg-blue-50 text-[#2563EB]' : 'bg-slate-100 text-slate-600'}`}>
+                    <div className={`w-7 h-7 rounded-xl flex items-center justify-center ${zkpMode ? 'bg-teal-100/80 text-[#0F766E]' : 'bg-white border border-slate-200 text-slate-500'}`}>
                       {zkpMode ? <EyeOff size={14} /> : <Eye size={14} />}
                     </div>
-                    <span className={`text-[9.5px] font-mono font-bold ${zkpMode ? 'text-[#2563EB]' : 'text-slate-500'}`}>
-                      {zkpMode ? 'ON' : 'OFF'}
+                    <span className={`text-[11px] font-semibold ${zkpMode ? 'text-[#0F766E]' : 'text-slate-500'}`}>
+                      {zkpMode ? 'Bật' : 'Tắt'}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] font-bold text-[#0F172A] truncate">
-                      Ẩn Danh ZKP
+                    <span className="text-[12px] font-semibold text-[#0F172A] truncate">
+                      Ẩn danh ZKP
                     </span>
-                    <div className={`w-9 h-5 rounded-full p-0.5 flex items-center transition-all ${zkpMode ? 'bg-[#2563EB] justify-end' : 'bg-slate-100 justify-start'}`}>
-                      <span className={`w-4 h-4 rounded-full block ${zkpMode ? 'bg-white' : 'bg-slate-400'}`} />
+                    <div className={`w-9 h-5 rounded-full p-0.5 flex items-center transition-all ${zkpMode ? 'bg-[#0D9488] justify-end' : 'bg-slate-300 justify-start'}`}>
+                      <span className="w-4 h-4 rounded-full block bg-white shadow-xs" />
                     </div>
                   </div>
                 </div>
 
-                {/* Ô 2: Mở khóa Face ID / Vân Tay */}
+                {/* Ô 2: Khóa Face ID */}
                 <div
                   onClick={() => setBioEnabled(v => !v)}
                   className={`p-3 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between gap-2.5 ${
                     bioEnabled
-                      ? 'bg-gradient-to-br from-[#2563EB]/15 to-cyan-500/5 border-blue-200'
-                      : 'bg-[#F4F7FA] border-slate-200 hover:border-slate-200'
+                      ? 'bg-[#F0FDFA] border-[#99F6E4]'
+                      : 'bg-[#F8FAFC] border-slate-200 hover:border-slate-300'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <div className={`w-7 h-7 rounded-xl flex items-center justify-center ${bioEnabled ? 'bg-blue-50 text-[#2563EB]' : 'bg-slate-100 text-slate-600'}`}>
+                    <div className={`w-7 h-7 rounded-xl flex items-center justify-center ${bioEnabled ? 'bg-teal-100/80 text-[#0F766E]' : 'bg-white border border-slate-200 text-slate-500'}`}>
                       <Fingerprint size={14} />
                     </div>
-                    <span className={`text-[9.5px] font-mono font-bold ${bioEnabled ? 'text-[#2563EB]' : 'text-slate-500'}`}>
-                      {bioEnabled ? 'ON' : 'OFF'}
+                    <span className={`text-[11px] font-semibold ${bioEnabled ? 'text-[#0F766E]' : 'text-slate-500'}`}>
+                      {bioEnabled ? 'Bật' : 'Tắt'}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[11px] font-bold text-[#0F172A] truncate">
+                    <span className="text-[12px] font-semibold text-[#0F172A] truncate">
                       Khóa Face ID
                     </span>
-                    <div className={`w-9 h-5 rounded-full p-0.5 flex items-center transition-all ${bioEnabled ? 'bg-[#2563EB] justify-end' : 'bg-slate-100 justify-start'}`}>
-                      <span className={`w-4 h-4 rounded-full block ${bioEnabled ? 'bg-white' : 'bg-slate-400'}`} />
+                    <div className={`w-9 h-5 rounded-full p-0.5 flex items-center transition-all ${bioEnabled ? 'bg-[#0D9488] justify-end' : 'bg-slate-300 justify-start'}`}>
+                      <span className="w-4 h-4 rounded-full block bg-white shadow-xs" />
                     </div>
                   </div>
                 </div>
               </div>
 
               {zkpMode && (
-                <div className="animate-fade-scale p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-[10.5px] text-[#2563EB] font-bold">
+                <div className="animate-fade-scale p-2.5 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] text-[11.5px] text-[#0F766E] font-semibold">
                   {zkpVerifiedBadge || 'Hợp lệ: Sinh viên UTH (Active)'}
                 </div>
               )}
 
-              {/* 3. Nút Thử Nghiệm Face ID Ngay & Thông Tin PIN */}
+              {/* Nút thử Face ID & Mã PIN */}
               <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={handleTriggerFaceIdTest}
-                  className="col-span-2 py-2.5 px-3 rounded-2xl bg-blue-50 border border-blue-200 text-[#2563EB] text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
+                  className="col-span-2 py-2.5 px-3 rounded-xl bg-[#F1F5F9] hover:bg-slate-200/80 border border-slate-200 text-[#1E3A5F] text-[12px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.985] transition-all"
                 >
-                  <Fingerprint size={13} />
-                  <span>Thử Quét Face ID</span>
+                  <Fingerprint size={14} />
+                  <span>Thử quét Face ID</span>
                 </button>
 
-                <div className="bg-[#F4F7FA] border border-slate-200 rounded-2xl py-1.5 px-2 text-center flex flex-col justify-center">
-                  <span className="text-[9px] text-slate-500">Mã PIN</span>
-                  <span className="text-[11px] font-bold font-mono text-[#2563EB]">123456</span>
+                <div className="bg-[#F8FAFC] border border-slate-200 rounded-xl py-1.5 px-2 text-center flex flex-col justify-center">
+                  <span className="text-[10.5px] text-slate-500">Mã PIN</span>
+                  <span className="text-[12px] font-bold font-mono text-[#1E3A5F]">123456</span>
                 </div>
               </div>
 
               {bioTestSuccessMsg && (
-                <div className="p-2 rounded-xl bg-emerald-50 border border-emerald-800 text-emerald-600 text-[10px] font-semibold">
+                <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11.5px] font-semibold">
                   {bioTestSuccessMsg}
                 </div>
               )}
 
               {/* Footer Merkle Root & Gỡ thẻ */}
-              <div className="pt-2 border-t border-slate-200 flex items-center justify-between gap-2">
-                <span className="text-[9.5px] text-[#2563EB] font-mono truncate">
-                  Merkle Root: {(credential?.merkleRoot || '0x3b06a0bf378a29b4ffaa94ff397a421cb25df46676cec28ee971ecc33f4dfaf2').slice(0, 22)}...
+              <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                <span className="text-[11px] text-[#475569] font-mono truncate">
+                  Merkle: {(credential?.merkleRoot || '0x3b06a0bf378a29b4ffaa94ff397a421cb25df46676cec28ee971ecc33f4dfaf2').slice(0, 18)}...
                 </span>
                 <button
                   type="button"
                   onClick={handleRevokeLocal}
-                  className="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 rounded-xl text-rose-400 text-[10px] font-semibold flex items-center gap-1 cursor-pointer flex-shrink-0 transition-all"
+                  className="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg text-rose-700 text-[11px] font-semibold flex items-center gap-1 cursor-pointer flex-shrink-0 transition-colors"
                 >
-                  <Trash2 size={11} /> Gỡ thẻ
+                  <Trash2 size={12} /> Gỡ thẻ
                 </button>
               </div>
             </div>

@@ -134,17 +134,17 @@ html:not(.dark) .pro-input::placeholder {
   color: #94A3B8;
 }
 
-/* Light Mode: nền pastel xanh ngọc–xanh dương dịu mắt & khung điện thoại flagship */
+/* Light Mode: nền xám xanh học thuật dịu mắt & khung điện thoại tinh tế */
 html:not(.dark) #root,
 [data-theme="light"] #root {
-  background: linear-gradient(135deg, #EAFBF6 0%, #F2F7FE 52%, #E3ECFA 100%) !important;
+  background: linear-gradient(160deg, #F1F5F9 0%, #EEF4FA 50%, #F8FAFC 100%) !important;
 }
 
 html:not(.dark) .mobile-viewport,
 html:not(.dark) .app-container {
-  border-radius: 38px !important;
-  border: 6px solid #0F172A !important;
-  box-shadow: 0 32px 80px -18px rgba(15, 23, 42, 0.28) !important;
+  border-radius: 36px !important;
+  border: 4px solid #1E293B !important;
+  box-shadow: 0 24px 64px -16px rgba(15, 23, 42, 0.22) !important;
 }
 
 *, *::before, *::after {
