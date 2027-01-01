@@ -735,30 +735,31 @@ button, input, select {
   background: #94a3b8;
 }
 
-/* Chuẩn hóa mật độ bảng & cỡ chữ trên máy tính: gọn, sắc nét, vừa khung 1366px - 1920px */
+/* Chuẩn hóa mật độ bảng & cỡ chữ trên máy tính: rộng rãi, rõ nét, dễ đọc */
 .uth-light-portal table thead th {
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   letter-spacing: 0.01em;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 14px;
-  padding-right: 14px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  padding-left: 18px;
+  padding-right: 18px;
 }
 
 .uth-light-portal table tbody td {
-  font-size: 13.25px;
-  line-height: 1.45;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 14px;
-  padding-right: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  padding-left: 18px;
+  padding-right: 18px;
 }
 
 .uth-light-portal input:not([type="checkbox"]):not([type="radio"]),
 .uth-light-portal select,
 .uth-light-portal textarea {
-  font-size: 13.5px;
+  font-size: 15px;
+  min-height: 44px;
   transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
 

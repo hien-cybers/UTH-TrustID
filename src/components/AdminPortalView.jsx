@@ -454,39 +454,39 @@ export default function AdminPortalView({
   ).join(' ');
 
   const sidebarItems = [
-    { id: 'HOME', label: 'Trang chủ', icon: <Home className="w-[18px] h-[18px] shrink-0" /> },
+    { id: 'HOME', label: 'Trang chủ', icon: <Home className="w-5 h-5 shrink-0" /> },
     {
       id: 'USERS',
       label: 'Quản lý người dùng',
-      icon: <Users className="w-[18px] h-[18px] shrink-0" />
+      icon: <Users className="w-5 h-5 shrink-0" />
     },
-    { id: 'DID', label: 'Quản lý DID', icon: <IdCard className="w-[18px] h-[18px] shrink-0" /> },
-    { id: 'VC', label: 'Quản lý VC', icon: <Award className="w-[18px] h-[18px] shrink-0" /> },
+    { id: 'DID', label: 'Quản lý DID', icon: <IdCard className="w-5 h-5 shrink-0" /> },
+    { id: 'VC', label: 'Quản lý VC', icon: <Award className="w-5 h-5 shrink-0" /> },
     {
       id: 'WEBAUTHN',
       label: 'WebAuthn (Passkey)',
-      icon: <Fingerprint className="w-[18px] h-[18px] shrink-0" />
+      icon: <Fingerprint className="w-5 h-5 shrink-0" />
     },
     {
       id: 'MERKLE',
       label: 'Merkle Tree',
-      icon: <GitBranch className="w-[18px] h-[18px] shrink-0" />
+      icon: <GitBranch className="w-5 h-5 shrink-0" />
     },
-    { id: 'BLOCKCHAIN', label: 'Blockchain', icon: <Box className="w-[18px] h-[18px] shrink-0" /> },
+    { id: 'BLOCKCHAIN', label: 'Blockchain', icon: <Box className="w-5 h-5 shrink-0" /> },
     {
       id: 'AUDIT',
       label: 'Nhật ký & Giám sát',
-      icon: <FileText className="w-[18px] h-[18px] shrink-0" />
+      icon: <FileText className="w-5 h-5 shrink-0" />
     },
     {
       id: 'REPORTS',
       label: 'Báo cáo & Thống kê',
-      icon: <BarChart3 className="w-[18px] h-[18px] shrink-0" />
+      icon: <BarChart3 className="w-5 h-5 shrink-0" />
     },
     {
       id: 'SETTINGS',
       label: 'Cấu hình hệ thống',
-      icon: <Settings className="w-[18px] h-[18px] shrink-0" />
+      icon: <Settings className="w-5 h-5 shrink-0" />
     }
   ];
 
@@ -497,42 +497,42 @@ export default function AdminPortalView({
       {/* ==================== SIDEBAR TRÁI SÁNG HIỆN ĐẠI (10 MỤC ĐỒNG BỘ LIGHT APP SHELL) ==================== */}
       <aside
         className={`${
-          sidebarCollapsed ? 'lg:w-[74px]' : 'lg:w-[238px] xl:w-[248px]'
+          sidebarCollapsed ? 'lg:w-[80px]' : 'lg:w-[264px] xl:w-[280px]'
         } w-full shrink-0 lg:h-full bg-white border-b lg:border-b-0 lg:border-r border-slate-200/90 text-[#0F172A] flex flex-col justify-between relative overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-30 shadow-[2px_0_12px_rgba(15,23,42,0.03)]`}
       >
         <div className="relative z-10 flex flex-col min-h-0 flex-1">
           {/* Logo Thương hiệu Chính thức UTH trên nền trắng sắc nét */}
           <div
             onClick={() => setActiveMenu('HOME')}
-            className="px-4 pt-4 pb-3 border-b border-slate-100 cursor-pointer shrink-0"
+            className="px-5 pt-5 pb-4 border-b border-slate-100 cursor-pointer shrink-0"
           >
             {!sidebarCollapsed ? (
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <div className="px-1">
                   <img
                     src="/uth-logo.png"
                     alt="UTH - University of Transport Ho Chi Minh City"
-                    className="w-full max-w-[172px] h-auto mx-auto block object-contain"
+                    className="w-full max-w-[196px] h-auto mx-auto block object-contain"
                   />
                 </div>
                 <div className="text-center pt-0.5">
-                  <div className="text-[14.5px] font-bold text-[#0F172A] leading-tight">
+                  <div className="text-base font-bold text-[#0F172A] leading-tight">
                     UTH-TrustID
                   </div>
-                  <div className="text-[11px] font-medium text-slate-500 mt-0.5">
+                  <div className="text-xs font-medium text-slate-500 mt-0.5">
                     Cổng Quản trị
                   </div>
                 </div>
               </div>
             ) : (
               <div className="flex flex-col items-center py-0.5">
-                <span className="text-base font-bold text-[#2563EB]">UTH</span>
+                <span className="text-lg font-bold text-[#2563EB]">UTH</span>
               </div>
             )}
           </div>
 
-          {/* 10 Mục Sidebar gọn đều, hiển thị trọn 100% không cần cuộn trên laptop */}
-          <nav className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-y-auto p-2.5 flex-1">
+          {/* 10 Mục Sidebar rộng rãi, rõ nét */}
+          <nav className="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-y-auto p-3 flex-1">
             {sidebarItems.map((item) => {
               const isActive = activeMenu === item.id;
               return (
@@ -541,9 +541,9 @@ export default function AdminPortalView({
                   type="button"
                   title={item.label}
                   onClick={() => setActiveMenu(item.id)}
-                  className={`relative uth-nav-item ${isActive ? 'is-active' : ''} px-3 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none flex items-center ${
+                  className={`relative uth-nav-item ${isActive ? 'is-active' : ''} px-4 py-3 rounded-xl text-[15px] font-medium cursor-pointer border-none flex items-center ${
                     sidebarCollapsed ? 'lg:justify-center' : ''
-                  } gap-2.5 whitespace-nowrap text-left shrink-0 ${
+                  } gap-3 whitespace-nowrap text-left shrink-0 ${
                     isActive
                       ? 'text-white font-semibold'
                       : 'bg-transparent text-slate-600 hover:text-[#0F172A] hover:bg-[#F4F7FA]'
@@ -581,20 +581,20 @@ export default function AdminPortalView({
 
       {/* ==================== CỘT PHẢI: TOPBAR SÁNG + 10 MÀN HÌNH QUẢN TRỊ CUỘN ĐỘC LẬP ==================== */}
       <div className="uth-portal-workspace flex-1 min-w-0 flex flex-col lg:h-full">
-        {/* TOPBAR TRẮNG SÁNG ĐỒNG BỘ 100% VỚI CỔNG GIẢNG VIÊN (58PX) */}
-        <header className="sticky top-0 z-20 min-h-[58px] px-4 sm:px-5 lg:px-6 py-2 bg-white/95 backdrop-blur-xs border-b border-slate-200/90 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-          <div className="flex items-center gap-2.5 flex-1 min-w-[200px] max-w-md">
+        {/* TOPBAR TRẮNG SÁNG ĐỒNG BỘ 100% VỚI CỔNG GIẢNG VIÊN (68PX) */}
+        <header className="sticky top-0 z-20 min-h-[68px] px-5 sm:px-6 lg:px-8 py-2.5 bg-white/95 backdrop-blur-xs border-b border-slate-200/90 flex flex-wrap items-center justify-between gap-4 shrink-0 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="flex items-center gap-3 flex-1 min-w-[220px] max-w-lg">
             <button
               type="button"
               onClick={() => setSidebarCollapsed((p) => !p)}
               title="Thu gọn / mở rộng thanh điều hướng"
-              className="hidden lg:flex w-8 h-8 rounded-lg bg-transparent hover:bg-slate-100 border-none text-slate-600 items-center justify-center cursor-pointer transition-colors shrink-0"
+              className="hidden lg:flex w-10 h-10 rounded-lg bg-transparent hover:bg-slate-100 border-none text-slate-600 items-center justify-center cursor-pointer transition-colors shrink-0"
             >
-              <Menu className="w-4.5 h-4.5" />
+              <Menu className="w-5 h-5" />
             </button>
 
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={globalSearch}
@@ -606,37 +606,37 @@ export default function AdminPortalView({
                   }
                 }}
                 placeholder="Tìm kiếm người dùng, lớp học, mã DID..."
-                className="w-full pl-9 pr-3.5 py-1.5 rounded-xl bg-[#F1F5F9] border border-slate-200/80 text-[13.5px] text-slate-800 placeholder-slate-400 outline-none focus:bg-white focus:border-blue-500"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F1F5F9] border border-slate-200/80 text-[15px] text-slate-800 placeholder-slate-400 outline-none focus:bg-white focus:border-blue-500"
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F1F5F9] border border-[#CBD5E1] text-[#1E3A5F] text-[11.5px] font-semibold whitespace-nowrap">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#B45309]" />
+          <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+            <span className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#F1F5F9] border border-[#CBD5E1] text-[#1E3A5F] text-xs font-semibold whitespace-nowrap">
+              <ShieldCheck className="w-4 h-4 text-[#B45309]" />
               <span>HK1 • 2026–2027</span>
             </span>
             <button
               type="button"
               onClick={() => setActiveMenu('AUDIT')}
               title="Nhật ký & cảnh báo bảo mật"
-              className="relative w-9 h-9 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-700 cursor-pointer transition-colors"
+              className="relative w-10 h-10 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-700 cursor-pointer transition-colors"
             >
-              <Bell className="w-4 h-4" />
-              <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-[10.5px] font-bold text-white flex items-center justify-center tabular-nums">
+              <Bell className="w-4.5 h-4.5" />
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-[11px] font-bold text-white flex items-center justify-center tabular-nums">
                 {Math.max(3, (securityAlerts || []).length)}
               </span>
             </button>
 
-            <div className="flex items-center gap-2 pl-2.5 border-l border-slate-200">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#16345E] to-[#2563EB] text-white flex items-center justify-center font-bold text-[11.5px] shadow-2xs shrink-0">
+            <div className="flex items-center gap-2.5 pl-3 border-l border-slate-200">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#16345E] to-[#2563EB] text-white flex items-center justify-center font-bold text-xs shadow-2xs shrink-0">
                 AD
               </div>
               <div className="hidden sm:block text-left">
-                <div className="text-[13px] font-semibold text-slate-800 leading-tight">
+                <div className="text-[14.5px] font-semibold text-slate-800 leading-tight">
                   Admin UTH
                 </div>
-                <div className="text-[11.5px] text-slate-500 leading-tight mt-0.5">
+                <div className="text-xs text-slate-500 leading-tight mt-0.5">
                   Quản trị viên
                 </div>
               </div>
@@ -647,7 +647,7 @@ export default function AdminPortalView({
               onClick={() =>
                 handleQuickSwitchAccount && handleQuickSwitchAccount('giangvien@uth.edu.vn')
               }
-              className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap"
+              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-[13.5px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
             >
               ⇄ Cổng Giảng Viên
             </button>
@@ -655,16 +655,16 @@ export default function AdminPortalView({
             <button
               type="button"
               onClick={handleLogout}
-              className="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+              className="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 text-[13.5px] font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
-              <LogOut className="w-3.5 h-3.5" />
+              <LogOut className="w-4 h-4" />
               <span className="hidden sm:inline">Đăng xuất</span>
             </button>
           </div>
         </header>
 
-        {/* VÙNG NỘI DUNG CHÍNH VỪA KHUNG DESKTOP */}
-        <main className="flex-1 min-w-0 w-full max-w-[1440px] mx-auto px-4 sm:px-5 lg:px-6 py-4 lg:py-5 flex flex-col gap-4">
+        {/* VÙNG NỘI DUNG CHÍNH RỘNG RÃI VỪA KHUNG DESKTOP */}
+        <main className="flex-1 min-w-0 w-full max-w-[1720px] mx-auto px-5 sm:px-6 lg:px-8 py-6 lg:py-7 flex flex-col gap-6">
           <AnimatedToast
             visible={Boolean(toastMsg || adminStatusMsg)}
             message={toastMsg || adminStatusMsg}
@@ -674,49 +674,49 @@ export default function AdminPortalView({
             }}
           />
 
-          <AnimatedPage pageKey={activeMenu} className="flex-1 flex flex-col gap-4">
+          <AnimatedPage pageKey={activeMenu} className="flex-1 flex flex-col gap-6">
           {/* =========================================================================
-              MÀN HÌNH 1: BẢNG ĐIỀU KHIỂN QUẢN TRỊ HỆ THỐNG (VỪA KHUNG DESKTOP)
+              MÀN HÌNH 1: BẢNG ĐIỀU KHIỂN QUẢN TRỊ HỆ THỐNG (RỘNG RÃI, RÕ NÉT)
              ========================================================================= */}
           {activeMenu === 'HOME' && (
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h1 className="text-lg sm:text-[20px] xl:text-[22px] font-bold text-[#0F294E] m-0">
+                  <h1 className="font-academic text-2xl sm:text-[26px] xl:text-[28px] font-bold text-[#1E3A5F] m-0">
                     Tổng quan quản trị hệ thống
                   </h1>
-                  <p className="text-[13px] text-slate-500 mt-0.5 mb-0">
+                  <p className="text-[15px] text-slate-500 mt-1 mb-0">
                     Theo dõi số liệu người dùng, định danh số và trạng thái vận hành toàn trường
                   </p>
                 </div>
 
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 uth-status-dot" />
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[13px] font-semibold">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 uth-status-dot" />
                   <span>Hệ thống vận hành ổn định</span>
                 </span>
               </div>
 
-              {/* 4 Thẻ KPI Nghiêng 3D Mượt Mà (Luôn dàn 4 cột trên màn hình máy tính >= 1024px) */}
-              <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 xl:gap-4 uth-stagger items-stretch">
+              {/* 4 Thẻ KPI Nghiêng 3D Rộng Rãi */}
+              <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 uth-stagger items-stretch">
                 <Tilt3DCard
                   onClick={() => setActiveMenu('USERS')}
                   maxTilt={6}
                   glareColor="rgba(37, 99, 235, 0.13)"
-                  className="h-full p-4 rounded-2xl bg-white border border-slate-200/85 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
+                  className="h-full p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/85 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
                 >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-[#2563EB] flex items-center justify-center shrink-0">
-                      <Users className="w-5 h-5" />
+                  <div className="flex items-center gap-4">
+                    <div className="w-13 h-13 rounded-2xl bg-blue-50 border border-blue-100 text-[#2563EB] flex items-center justify-center shrink-0">
+                      <Users className="w-6 h-6" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-slate-500">Tổng người dùng</div>
-                      <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                      <div className="text-sm font-semibold text-slate-500">Tổng người dùng</div>
+                      <div className="text-2xl xl:text-[30px] font-bold text-[#0F294E] leading-tight mt-1">
                         <AnimatedNumber
                           value={12548 + Math.max(0, usersList.length - INITIAL_USERS.length)}
                           from={12100}
                         />
                       </div>
-                      <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
+                      <div className="text-[13px] font-semibold text-emerald-600 mt-1 tabular-nums">
                         ↑ 6,2% • {directoryCount} lớp đồng bộ
                       </div>
                     </div>
@@ -727,21 +727,21 @@ export default function AdminPortalView({
                   onClick={() => setActiveMenu('DID')}
                   maxTilt={6}
                   glareColor="rgba(124, 58, 237, 0.13)"
-                  className="h-full p-4 rounded-2xl bg-white border border-slate-200/85 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
+                  className="h-full p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/85 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
                 >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-violet-50 border border-violet-100 text-[#7C3AED] flex items-center justify-center shrink-0">
-                      <IdCard className="w-5 h-5" />
+                  <div className="flex items-center gap-4">
+                    <div className="w-13 h-13 rounded-2xl bg-violet-50 border border-violet-100 text-[#7C3AED] flex items-center justify-center shrink-0">
+                      <IdCard className="w-6 h-6" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-slate-500">Định danh số đã cấp</div>
-                      <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                      <div className="text-sm font-semibold text-slate-500">Định danh số đã cấp</div>
+                      <div className="text-2xl xl:text-[30px] font-bold text-[#0F294E] leading-tight mt-1">
                         <AnimatedNumber
                           value={12548 + Math.max(0, usersList.length - INITIAL_USERS.length)}
                           from={12100}
                         />
                       </div>
-                      <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
+                      <div className="text-[13px] font-semibold text-emerald-600 mt-1 tabular-nums">
                         ↑ 5,1% • Chuẩn W3C DID
                       </div>
                     </div>
@@ -752,21 +752,21 @@ export default function AdminPortalView({
                   onClick={() => setActiveMenu('VC')}
                   maxTilt={6}
                   glareColor="rgba(16, 185, 129, 0.13)"
-                  className="h-full p-4 rounded-2xl bg-white border border-slate-200/85 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
+                  className="h-full p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/85 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
                 >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                      <ShieldCheck className="w-5 h-5" />
+                  <div className="flex items-center gap-4">
+                    <div className="w-13 h-13 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                      <ShieldCheck className="w-6 h-6" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-slate-500">Chứng chỉ số đã cấp</div>
-                      <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                      <div className="text-sm font-semibold text-slate-500">Chứng chỉ số đã cấp</div>
+                      <div className="text-2xl xl:text-[30px] font-bold text-[#0F294E] leading-tight mt-1">
                         <AnimatedNumber
                           value={26937 + Math.max(0, vcList.length - INITIAL_VC_LIST.length)}
                           from={26200}
                         />
                       </div>
-                      <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
+                      <div className="text-[13px] font-semibold text-emerald-600 mt-1 tabular-nums">
                         ↑ 8,7% • Ký số bảo mật
                       </div>
                     </div>
@@ -777,21 +777,21 @@ export default function AdminPortalView({
                   onClick={() => setActiveMenu('BLOCKCHAIN')}
                   maxTilt={6}
                   glareColor="rgba(217, 119, 6, 0.13)"
-                  className="h-full p-4 rounded-2xl bg-white border border-slate-200/85 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
+                  className="h-full p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/85 shadow-2xs hover:shadow-md transition-shadow cursor-pointer"
                 >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-                      <Box className="w-5 h-5" />
+                  <div className="flex items-center gap-4">
+                    <div className="w-13 h-13 rounded-2xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                      <Box className="w-6 h-6" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-slate-500">Bản ghi toàn vẹn</div>
-                      <div className="text-xl xl:text-[22px] font-bold text-[#0F294E] leading-tight mt-0.5">
+                      <div className="text-sm font-semibold text-slate-500">Bản ghi toàn vẹn</div>
+                      <div className="text-2xl xl:text-[30px] font-bold text-[#0F294E] leading-tight mt-1">
                         <AnimatedNumber
                           value={184731 + Math.max(0, merkleBatches.length - INITIAL_MERKLE_BATCHES.length)}
                           from={182000}
                         />
                       </div>
-                      <div className="text-[11.5px] font-semibold text-emerald-600 mt-0.5 tabular-nums">
+                      <div className="text-[13px] font-semibold text-emerald-600 mt-1 tabular-nums">
                         ↑ 12,3% • Đã lưu chuỗi
                       </div>
                     </div>
@@ -800,30 +800,30 @@ export default function AdminPortalView({
               </section>
 
               {/* Hàng giữa: Tổng quan hệ thống (7 cột) + Trạng thái dịch vụ (5 cột) */}
-              <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 flex flex-col justify-between gap-3">
+              <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-6 sm:p-7 flex flex-col justify-between gap-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-[15px] xl:text-base font-bold text-[#0F294E] m-0">
+                    <h2 className="text-lg xl:text-[20px] font-bold text-[#0F294E] m-0">
                       Tổng quan hệ thống
                     </h2>
-                    <div className="flex items-center gap-4 text-xs font-medium text-slate-600">
+                    <div className="flex items-center gap-5 text-sm font-medium text-slate-600">
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="w-2.5 h-1 rounded-full bg-[#2563EB]" />
+                        <span className="w-3 h-1.5 rounded-full bg-[#2563EB]" />
                         <span>Người dùng</span>
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="w-2.5 h-1 rounded-full bg-[#7C3AED]" />
+                        <span className="w-3 h-1.5 rounded-full bg-[#7C3AED]" />
                         <span>DID</span>
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="w-2.5 h-1 rounded-full bg-[#10B981]" />
+                        <span className="w-3 h-1.5 rounded-full bg-[#10B981]" />
                         <span>VC</span>
                       </span>
                     </div>
                   </div>
 
                   <div className="w-full flex-1 flex items-center pt-1">
-                    <svg className="w-full h-[195px] xl:h-[215px] overflow-visible" viewBox="0 0 560 255">
+                    <svg className="w-full h-[260px] xl:h-[300px] overflow-visible" viewBox="0 0 560 255">
                       <defs>
                         <linearGradient id="adminUsersArea" x1="0%" y1="0%" x2="0%" y2="100%">
                           <stop offset="0%" stopColor="#2563EB" stopOpacity="0.14" />
@@ -900,12 +900,12 @@ export default function AdminPortalView({
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 flex flex-col justify-between gap-3">
-                  <h2 className="text-[15px] xl:text-base font-bold text-[#0F294E] m-0">
+                <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-6 sm:p-7 flex flex-col justify-between gap-4">
+                  <h2 className="text-lg xl:text-[20px] font-bold text-[#0F294E] m-0">
                     Trạng thái dịch vụ
                   </h2>
 
-                  <div className="space-y-2.5 flex-1 flex flex-col justify-center">
+                  <div className="space-y-3 flex-1 flex flex-col justify-center">
                     {[
                       { label: 'Dịch vụ Định danh số (DID)', target: 'DID' },
                       { label: 'Xác thực Passkey (WebAuthn)', target: 'WEBAUTHN' },
@@ -915,13 +915,13 @@ export default function AdminPortalView({
                       <div
                         key={svc.label}
                         onClick={() => setActiveMenu(svc.target)}
-                        className="px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] hover:bg-blue-50/70 border border-slate-200/75 uth-card-lift flex items-center justify-between gap-3 cursor-pointer"
+                        className="px-5 py-4 rounded-xl bg-[#F8FAFC] hover:bg-blue-50/70 border border-slate-200/75 uth-card-lift flex items-center justify-between gap-3 cursor-pointer"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <CheckCircle2 className="w-4.5 h-4.5 text-emerald-500 shrink-0" />
-                          <span className="text-[13.5px] font-semibold text-slate-800">{svc.label}</span>
+                        <div className="flex items-center gap-3">
+                          <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                          <span className="text-[15px] font-semibold text-slate-800">{svc.label}</span>
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                        <span className="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
                           Hoạt động
                         </span>
                       </div>
@@ -931,59 +931,59 @@ export default function AdminPortalView({
               </section>
 
               {/* Hàng tóm tắt hoạt động gần đây & cảnh báo bảo mật */}
-              <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 space-y-2.5">
+              <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-6 space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-[14.5px] font-bold text-[#0F294E] m-0">Hoạt động gần đây</h3>
+                    <h3 className="text-[17px] font-bold text-[#0F294E] m-0">Hoạt động gần đây</h3>
                     <button
                       type="button"
                       onClick={() => setActiveMenu('AUDIT')}
-                      className="text-xs font-semibold text-[#2563EB] hover:text-blue-800 bg-transparent border-none cursor-pointer"
+                      className="text-sm font-semibold text-[#2563EB] hover:text-blue-800 bg-transparent border-none cursor-pointer"
                     >
                       Xem nhật ký →
                     </button>
                   </div>
                   <div className="divide-y divide-slate-100">
                     {SYSTEM_AUDIT_ROWS.map((row) => (
-                      <div key={row.id} className="py-2 flex items-center justify-between gap-3 text-[13px]">
+                      <div key={row.id} className="py-3 flex items-center justify-between gap-3 text-[14.5px]">
                         <div className="min-w-0">
                           <span className="font-semibold text-slate-800">{row.action}</span>
                           <span className="text-xs text-slate-400 font-mono ml-2">({row.user})</span>
                         </div>
-                        <span className="text-xs font-mono text-slate-500 shrink-0">{row.time}</span>
+                        <span className="text-[13px] font-mono text-slate-500 shrink-0">{row.time}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 space-y-2.5">
+                <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-6 space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-[14.5px] font-bold text-[#0F294E] m-0">Cảnh báo bảo mật gần đây</h3>
+                    <h3 className="text-[17px] font-bold text-[#0F294E] m-0">Cảnh báo bảo mật gần đây</h3>
                     <button
                       type="button"
                       onClick={() => setActiveMenu('AUDIT')}
-                      className="text-xs font-semibold text-[#2563EB] hover:text-blue-800 bg-transparent border-none cursor-pointer"
+                      className="text-sm font-semibold text-[#2563EB] hover:text-blue-800 bg-transparent border-none cursor-pointer"
                     >
                       Chi tiết bảo mật →
                     </button>
                   </div>
-                  <div className="space-y-2">
-                    <div className="p-2.5 px-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center gap-2.5">
-                      <AlertTriangle className="w-4.5 h-4.5 text-amber-600 shrink-0" />
+                  <div className="space-y-3">
+                    <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-center gap-3">
+                      <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
                       <div className="min-w-0">
-                        <div className="text-[13px] font-semibold text-amber-900 truncate">
+                        <div className="text-[14.5px] font-semibold text-amber-900 truncate">
                           Đã chặn 3 lượt quét mã QR quá hạn
                         </div>
-                        <div className="text-[11.5px] text-amber-700/80">18/11/2026 14:18</div>
+                        <div className="text-xs text-amber-700/80 mt-0.5">18/11/2026 14:18</div>
                       </div>
                     </div>
-                    <div className="p-2.5 px-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5">
-                      <CheckCircle2 className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
+                    <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
                       <div className="min-w-0">
-                        <div className="text-[13px] font-semibold text-emerald-900 truncate">
+                        <div className="text-[14.5px] font-semibold text-emerald-900 truncate">
                           Đã đồng bộ mã băm Merkle lên Blockchain
                         </div>
-                        <div className="text-[11.5px] font-mono text-emerald-700/80 truncate">{rootDisplay}</div>
+                        <div className="text-xs font-mono text-emerald-700/80 truncate mt-0.5">{rootDisplay}</div>
                       </div>
                     </div>
                   </div>
@@ -998,13 +998,13 @@ export default function AdminPortalView({
           {activeMenu === 'USERS' && (
             <div className="space-y-4 uth-page-enter">
               <div>
-                <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">Quản lý người dùng</h1>
-                <p className="text-[13px] text-slate-500 mt-0.5 mb-0">
+                <h1 className="font-academic text-2xl sm:text-[26px] font-bold text-[#1E3A5F] m-0">Quản lý người dùng</h1>
+                <p className="text-[14.5px] text-slate-500 mt-1 mb-0">
                   Quản lý tài khoản và phân quyền trong hệ thống
                 </p>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 space-y-4">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-6 sm:p-7 space-y-6">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div className="flex flex-wrap items-end gap-3 flex-1">
                     <div>
@@ -1114,9 +1114,9 @@ export default function AdminPortalView({
                                   onClick={() =>
                                     triggerToast(`Đang chỉnh sửa tài khoản ${u.name} (${u.code})`)
                                   }
-                                  className="p-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] border-none cursor-pointer"
+                                  className="p-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] border-none cursor-pointer"
                                 >
-                                  <Edit3 className="w-3.5 h-3.5" />
+                                  <Edit3 className="w-4 h-4" />
                                 </button>
                                 <button
                                   type="button"
@@ -1133,9 +1133,9 @@ export default function AdminPortalView({
                                       )
                                     )
                                   }
-                                  className="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border-none cursor-pointer"
+                                  className="p-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border-none cursor-pointer"
                                 >
-                                  <Trash2 className="w-3.5 h-3.5" />
+                                  <Trash2 className="w-4 h-4" />
                                 </button>
                               </div>
                             </td>
@@ -1156,14 +1156,14 @@ export default function AdminPortalView({
                     <span>/ 12.548 người dùng</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <button type="button" className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-400 flex items-center justify-center cursor-pointer">
+                    <button type="button" className="w-10 h-10 rounded-lg bg-white border border-slate-200 text-slate-400 flex items-center justify-center cursor-pointer">
                       <ChevronLeft className="w-4 h-4" />
                     </button>
                     {[1, 2, 3, 4, 5].map((p) => (
                       <button
                         key={p}
                         type="button"
-                        className={`w-8 h-8 rounded-lg text-xs font-semibold border cursor-pointer ${
+                        className={`w-10 h-10 rounded-lg text-sm font-semibold border cursor-pointer ${
                           p === 1
                             ? 'bg-[#2563EB] text-white border-[#2563EB]'
                             : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -1172,7 +1172,7 @@ export default function AdminPortalView({
                         {p}
                       </button>
                     ))}
-                    <button type="button" className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-400 flex items-center justify-center cursor-pointer">
+                    <button type="button" className="w-10 h-10 rounded-lg bg-white border border-slate-200 text-slate-400 flex items-center justify-center cursor-pointer">
                       <ChevronRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -1187,13 +1187,13 @@ export default function AdminPortalView({
           {activeMenu === 'DID' && (
             <div className="space-y-4 uth-page-enter">
               <div>
-                <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">Quản lý DID</h1>
-                <p className="text-[13px] text-slate-500 mt-0.5 mb-0">
+                <h1 className="font-academic text-2xl sm:text-[26px] font-bold text-[#1E3A5F] m-0">Quản lý DID</h1>
+                <p className="text-[14.5px] text-slate-500 mt-1 mb-0">
                   Quản lý định danh phi tập trung (Decentralized Identifier)
                 </p>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 space-y-4">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-6 sm:p-7 space-y-6">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div className="flex flex-wrap items-end gap-3 flex-1">
                     <div>
@@ -1306,9 +1306,9 @@ export default function AdminPortalView({
                                   onClick={() =>
                                     triggerToast(`DID Document: ${u.did} (${u.name}) — Hợp lệ trên Smart Contract`)
                                   }
-                                  className="p-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] border-none cursor-pointer"
+                                  className="p-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] border-none cursor-pointer"
                                 >
-                                  <Eye className="w-3.5 h-3.5" />
+                                  <Eye className="w-4 h-4" />
                                 </button>
                                 <button
                                   type="button"
@@ -1325,9 +1325,9 @@ export default function AdminPortalView({
                                       )
                                     )
                                   }
-                                  className="p-2 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 border-none cursor-pointer"
+                                  className="p-2.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 border-none cursor-pointer"
                                 >
-                                  <Lock className="w-3.5 h-3.5" />
+                                  <Lock className="w-4 h-4" />
                                 </button>
                               </div>
                             </td>
@@ -1376,7 +1376,7 @@ export default function AdminPortalView({
                       <button
                         key={p}
                         type="button"
-                        className={`w-8 h-8 rounded-lg text-xs font-semibold border cursor-pointer ${
+                        className={`w-10 h-10 rounded-lg text-sm font-semibold border cursor-pointer ${
                           p === 1
                             ? 'bg-[#2563EB] text-white border-[#2563EB]'
                             : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -1397,13 +1397,13 @@ export default function AdminPortalView({
           {activeMenu === 'VC' && (
             <div className="space-y-4 uth-page-enter">
               <div>
-                <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">Chứng chỉ số (VC)</h1>
-                <p className="text-[13px] text-slate-500 mt-0.5 mb-0">
+                <h1 className="font-academic text-2xl sm:text-[26px] font-bold text-[#1E3A5F] m-0">Chứng chỉ số (VC)</h1>
+                <p className="text-[14.5px] text-slate-500 mt-1 mb-0">
                   Quản lý phát hành và thu hồi Verifiable Credential
                 </p>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 space-y-4">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-6 sm:p-7 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200">
                   <div className="flex items-center gap-6">
                     {[
@@ -1415,7 +1415,7 @@ export default function AdminPortalView({
                         key={tab.id}
                         type="button"
                         onClick={() => setVcSubTab(tab.id)}
-                        className={`uth-tab-btn pb-2.5 text-[13.5px] font-semibold bg-transparent border-none cursor-pointer relative ${
+                        className={`uth-tab-btn pb-3 text-[15px] font-semibold bg-transparent border-none cursor-pointer relative ${
                           vcSubTab === tab.id
                             ? 'text-[#2563EB]'
                             : 'text-slate-500 hover:text-slate-800'
@@ -1531,9 +1531,9 @@ export default function AdminPortalView({
                                   type="button"
                                   onClick={() => handleDownloadVcFile(vc)}
                                   title="Tải W3C VC (.json)"
-                                  className="p-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] border-none cursor-pointer"
+                                  className="p-2.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] border-none cursor-pointer"
                                 >
-                                  <Download className="w-3.5 h-3.5" />
+                                  <Download className="w-4 h-4" />
                                 </button>
                                 <button
                                   type="button"
@@ -1550,9 +1550,9 @@ export default function AdminPortalView({
                                       )
                                     )
                                   }
-                                  className="p-2 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 border-none cursor-pointer"
+                                  className="p-2.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 border-none cursor-pointer"
                                 >
-                                  <Lock className="w-3.5 h-3.5" />
+                                  <Lock className="w-4 h-4" />
                                 </button>
                               </div>
                             </td>
@@ -1569,7 +1569,7 @@ export default function AdminPortalView({
                       <button
                         key={p}
                         type="button"
-                        className={`w-8 h-8 rounded-lg text-xs font-semibold border cursor-pointer ${
+                        className={`w-10 h-10 rounded-lg text-sm font-semibold border cursor-pointer ${
                           p === 1
                             ? 'bg-[#2563EB] text-white border-[#2563EB]'
                             : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -1590,13 +1590,13 @@ export default function AdminPortalView({
           {activeMenu === 'WEBAUTHN' && (
             <div className="space-y-4 uth-page-enter">
               <div>
-                <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">WebAuthn (Passkey)</h1>
-                <p className="text-[13px] text-slate-500 mt-0.5 mb-0">
+                <h1 className="font-academic text-2xl sm:text-[26px] font-bold text-[#1E3A5F] m-0">WebAuthn (Passkey)</h1>
+                <p className="text-[14.5px] text-slate-500 mt-1 mb-0">
                   Quản lý thiết bị và khóa xác thực của người dùng
                 </p>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 space-y-4">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-6 sm:p-7 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200">
                   <div className="flex items-center gap-6">
                     {[
@@ -1607,7 +1607,7 @@ export default function AdminPortalView({
                         key={tab.id}
                         type="button"
                         onClick={() => setWebAuthnSubTab(tab.id)}
-                        className={`uth-tab-btn pb-2.5 text-[13.5px] font-semibold bg-transparent border-none cursor-pointer relative ${
+                        className={`uth-tab-btn pb-3 text-[15px] font-semibold bg-transparent border-none cursor-pointer relative ${
                           webAuthnSubTab === tab.id
                             ? 'text-[#2563EB]'
                             : 'text-slate-500 hover:text-slate-800'
@@ -1706,7 +1706,7 @@ export default function AdminPortalView({
                           <button
                             key={p}
                             type="button"
-                            className={`w-8 h-8 rounded-lg text-xs font-semibold border cursor-pointer ${
+                            className={`w-10 h-10 rounded-lg text-sm font-semibold border cursor-pointer ${
                               p === 1
                                 ? 'bg-[#2563EB] text-white border-[#2563EB]'
                                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -1782,8 +1782,8 @@ export default function AdminPortalView({
             <div className="space-y-4 uth-page-enter">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">Merkle Tree</h1>
-                  <p className="text-[13px] text-slate-500 mt-0.5 mb-0">
+                  <h1 className="font-academic text-2xl sm:text-[26px] font-bold text-[#1E3A5F] m-0">Merkle Tree</h1>
+                  <p className="text-[14.5px] text-slate-500 mt-1 mb-0">
                     Quản lý cây Merkle và xác minh tính toàn vẹn dữ liệu
                   </p>
                 </div>
@@ -1851,50 +1851,50 @@ export default function AdminPortalView({
                   <Tilt3DCard
                     maxTilt={4}
                     glareColor="rgba(99, 102, 241, 0.1)"
-                    className="h-full bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-5"
+                    className="h-full min-h-[340px] bg-white rounded-2xl border border-slate-200/80 shadow-xs p-7 sm:p-8 space-y-6 flex flex-col justify-center"
                   >
                     <div className="flex flex-col items-center space-y-4 my-auto w-full">
                     {/* Root (Tím nhạt) */}
-                    <div className="px-8 py-3 rounded-xl bg-[#EDE9FE] border border-[#C4B5FD] text-center shadow-xs">
-                      <div className="text-sm font-bold text-[#4C1D95]">Root</div>
-                      <div className="text-xs font-mono text-[#5B21B6] mt-0.5">{rootDisplay}</div>
+                    <div className="px-10 py-4 rounded-xl bg-[#EDE9FE] border border-[#C4B5FD] text-center shadow-xs">
+                      <div className="text-[15px] font-bold text-[#4C1D95]">Root</div>
+                      <div className="text-[13px] font-mono text-[#5B21B6] mt-0.5">{rootDisplay}</div>
                     </div>
 
                     {/* Nhánh nối tầng 1 -> tầng 2 */}
-                    <div className="w-3/5 h-5 border-t-2 border-l-2 border-r-2 border-slate-300 rounded-t-lg" />
+                    <div className="w-3/5 h-6 border-t-2 border-l-2 border-r-2 border-slate-300 rounded-t-lg" />
 
                     {/* H1 & H2 (Xanh dương nhạt) */}
-                    <div className="grid grid-cols-2 gap-6 w-full max-w-md">
+                    <div className="grid grid-cols-2 gap-6 w-full max-w-lg">
                       <div
-                        className={`p-3 rounded-xl border text-center transition-all ${
+                        className={`p-4 rounded-xl border text-center transition-all ${
                           activeLeafIdx < 2
                             ? 'bg-[#DBEAFE] border-[#3B82F6] shadow-xs'
                             : 'bg-[#EFF6FF] border-[#BFDBFE]'
                         }`}
                       >
-                        <div className="text-sm font-bold text-[#1E3A8A]">H1</div>
-                        <div className="text-xs font-mono text-blue-700 mt-0.5">3a7d...c1e2</div>
+                        <div className="text-[15px] font-bold text-[#1E3A8A]">H1</div>
+                        <div className="text-[13px] font-mono text-blue-700 mt-0.5">3a7d...c1e2</div>
                       </div>
                       <div
-                        className={`p-3 rounded-xl border text-center transition-all ${
+                        className={`p-4 rounded-xl border text-center transition-all ${
                           activeLeafIdx >= 2
                             ? 'bg-[#DBEAFE] border-[#3B82F6] shadow-xs'
                             : 'bg-[#EFF6FF] border-[#BFDBFE]'
                         }`}
                       >
-                        <div className="text-sm font-bold text-[#1E3A8A]">H2</div>
-                        <div className="text-xs font-mono text-blue-700 mt-0.5">9b8e...f4a0</div>
+                        <div className="text-[15px] font-bold text-[#1E3A8A]">H2</div>
+                        <div className="text-[13px] font-mono text-blue-700 mt-0.5">9b8e...f4a0</div>
                       </div>
                     </div>
 
                     {/* Nhánh nối tầng 2 -> tầng 3 */}
-                    <div className="grid grid-cols-2 gap-6 w-full max-w-md px-6">
-                      <div className="h-4 border-t-2 border-l-2 border-r-2 border-slate-300 rounded-t-md" />
-                      <div className="h-4 border-t-2 border-l-2 border-r-2 border-slate-300 rounded-t-md" />
+                    <div className="grid grid-cols-2 gap-6 w-full max-w-lg px-6">
+                      <div className="h-5 border-t-2 border-l-2 border-r-2 border-slate-300 rounded-t-md" />
+                      <div className="h-5 border-t-2 border-l-2 border-r-2 border-slate-300 rounded-t-md" />
                     </div>
 
                     {/* Tx1, Tx2, Tx3, Tx4 */}
-                    <div className="grid grid-cols-4 gap-3 w-full max-w-lg">
+                    <div className="grid grid-cols-4 gap-3.5 w-full max-w-xl">
                       {[
                         { label: 'Tx1', hash: '...a12f' },
                         { label: 'Tx2', hash: '...b7c4' },
@@ -1905,15 +1905,15 @@ export default function AdminPortalView({
                           key={tx.label}
                           type="button"
                           onClick={() => setSelectedMerkleLeafIdx(idx)}
-                          className={`p-2.5 rounded-xl border text-center cursor-pointer transition-all ${
+                          className={`p-3.5 rounded-xl border text-center cursor-pointer transition-all ${
                             activeLeafIdx === idx
                               ? 'bg-[#2563EB] border-[#2563EB] text-white shadow-sm'
                               : 'bg-[#F0F9FF] border-[#BAE6FD] text-[#0F294E] hover:bg-blue-50'
                           }`}
                         >
-                          <div className="text-xs font-bold">{tx.label}</div>
+                          <div className="text-sm font-bold">{tx.label}</div>
                           <div
-                            className={`text-[11px] font-mono mt-0.5 ${
+                            className={`text-xs font-mono mt-0.5 ${
                               activeLeafIdx === idx ? 'text-blue-100' : 'text-slate-500'
                             }`}
                           >
@@ -1949,13 +1949,13 @@ export default function AdminPortalView({
           {activeMenu === 'BLOCKCHAIN' && (
             <div className="space-y-4 uth-page-enter">
               <div>
-                <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">Blockchain</h1>
-                <p className="text-[13px] text-slate-500 mt-0.5 mb-0">
+                <h1 className="font-academic text-2xl sm:text-[26px] font-bold text-[#1E3A5F] m-0">Blockchain</h1>
+                <p className="text-[14.5px] text-slate-500 mt-1 mb-0">
                   Giám sát giao dịch và trạng thái blockchain
                 </p>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 space-y-4">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-6 sm:p-7 space-y-6">
                 <div className="flex items-center gap-6 border-b border-slate-200">
                   {[
                     { id: 'TX', label: 'Giao dịch' },
@@ -1966,7 +1966,7 @@ export default function AdminPortalView({
                       key={tab.id}
                       type="button"
                       onClick={() => setBlockchainSubTab(tab.id)}
-                      className={`uth-tab-btn pb-2.5 text-[13.5px] font-semibold bg-transparent border-none cursor-pointer relative ${
+                      className={`uth-tab-btn pb-3 text-[15px] font-semibold bg-transparent border-none cursor-pointer relative ${
                         blockchainSubTab === tab.id
                           ? 'text-[#2563EB]'
                           : 'text-slate-500 hover:text-slate-800'
@@ -2047,7 +2047,7 @@ export default function AdminPortalView({
                           <button
                             key={p}
                             type="button"
-                            className={`w-8 h-8 rounded-lg text-xs font-semibold border cursor-pointer ${
+                            className={`w-10 h-10 rounded-lg text-sm font-semibold border cursor-pointer ${
                               p === 1
                                 ? 'bg-[#2563EB] text-white border-[#2563EB]'
                                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -2135,8 +2135,8 @@ export default function AdminPortalView({
             <div className="space-y-4 uth-page-enter">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">Nhật ký &amp; Giám sát</h1>
-                  <p className="text-[13px] text-slate-500 mt-0.5 mb-0">
+                  <h1 className="font-academic text-2xl sm:text-[26px] font-bold text-[#1E3A5F] m-0">Nhật ký &amp; Giám sát</h1>
+                  <p className="text-[14.5px] text-slate-500 mt-1 mb-0">
                     Theo dõi hoạt động hệ thống và cảnh báo bảo mật
                   </p>
                 </div>
@@ -2287,7 +2287,7 @@ export default function AdminPortalView({
                           <button
                             key={p}
                             type="button"
-                            className={`w-8 h-8 rounded-lg text-xs font-semibold border cursor-pointer ${
+                            className={`w-10 h-10 rounded-lg text-sm font-semibold border cursor-pointer ${
                               p === 1
                                 ? 'bg-[#2563EB] text-white border-[#2563EB]'
                                 : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -2371,13 +2371,13 @@ export default function AdminPortalView({
           {activeMenu === 'REPORTS' && (
             <div className="space-y-4 uth-page-enter">
               <div>
-                <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">Báo cáo &amp; Thống kê</h1>
-                <p className="text-[13px] text-slate-500 mt-0.5 mb-0">
+                <h1 className="font-academic text-2xl sm:text-[26px] font-bold text-[#1E3A5F] m-0">Báo cáo &amp; Thống kê</h1>
+                <p className="text-[14.5px] text-slate-500 mt-1 mb-0">
                   Thống kê và xuất báo cáo hoạt động hệ thống
                 </p>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 sm:p-5 space-y-5">
+              <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-6 sm:p-7 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200">
                   <div className="flex flex-wrap items-center gap-6">
                     {[
@@ -2391,7 +2391,7 @@ export default function AdminPortalView({
                         key={tab.id}
                         type="button"
                         onClick={() => setReportSubTab(tab.id)}
-                        className={`uth-tab-btn pb-2.5 text-[13.5px] font-semibold bg-transparent border-none cursor-pointer relative ${
+                        className={`uth-tab-btn pb-3 text-[15px] font-semibold bg-transparent border-none cursor-pointer relative ${
                           reportSubTab === tab.id
                             ? 'text-[#2563EB]'
                             : 'text-slate-500 hover:text-slate-800'
@@ -2427,7 +2427,7 @@ export default function AdminPortalView({
                     </h2>
 
                     <div className="flex flex-wrap items-center justify-center gap-6 my-auto py-2">
-                      <div className="uth-donut-reveal relative w-44 h-44 xl:w-48 xl:h-48 flex items-center justify-center shrink-0">
+                      <div className="uth-donut-reveal relative w-52 h-52 xl:w-56 xl:h-56 flex items-center justify-center shrink-0">
                         <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
                           <circle cx="60" cy="60" r="44" fill="transparent" stroke="#E2E8F0" strokeWidth="18" />
                           {/* Sinh viên 88.4% (~244 / 276.46) */}
@@ -2504,7 +2504,7 @@ export default function AdminPortalView({
                     </h2>
 
                     <div className="flex items-stretch gap-3.5 pt-1 flex-1">
-                      <div className="flex flex-col justify-between h-[205px] xl:h-[225px] text-xs font-medium text-slate-500 pr-1.5 tabular-nums">
+                      <div className="flex flex-col justify-between h-[250px] xl:h-[280px] text-xs font-medium text-slate-500 pr-1.5 tabular-nums">
                         <span>8K</span>
                         <span>6K</span>
                         <span>4K</span>
@@ -2513,7 +2513,7 @@ export default function AdminPortalView({
                       </div>
 
                       <div className="flex-1 relative">
-                        <div className="absolute inset-x-0 top-0 h-[205px] xl:h-[225px] flex flex-col justify-between pointer-events-none">
+                        <div className="absolute inset-x-0 top-0 h-[250px] xl:h-[280px] flex flex-col justify-between pointer-events-none">
                           {[0, 1, 2, 3, 4].map((idx) => (
                             <div
                               key={idx}
@@ -2529,7 +2529,7 @@ export default function AdminPortalView({
                             const hPct = Math.round((d.value / 8000) * 100);
                             return (
                               <div key={d.day} className="flex flex-col items-center group">
-                                <div className="w-full max-w-[46px] h-[205px] xl:h-[225px] flex flex-col justify-end items-center">
+                                <div className="w-full max-w-[46px] h-[250px] xl:h-[280px] flex flex-col justify-end items-center">
                                   <span className="text-xs font-semibold text-slate-600 mb-1 group-hover:text-[#2563EB] tabular-nums">
                                     {(d.value / 1000).toFixed(1).replace('.', ',')}k
                                   </span>
@@ -2559,8 +2559,8 @@ export default function AdminPortalView({
           {activeMenu === 'SETTINGS' && (
             <div className="space-y-4 uth-page-enter">
               <div>
-                <h1 className="text-lg sm:text-[20px] font-bold text-[#0F294E] m-0">Cấu hình hệ thống</h1>
-                <p className="text-[13px] text-slate-500 mt-0.5 mb-0">
+                <h1 className="font-academic text-2xl sm:text-[26px] font-bold text-[#1E3A5F] m-0">Cấu hình hệ thống</h1>
+                <p className="text-[14.5px] text-slate-500 mt-1 mb-0">
                   Thiết lập chuẩn định danh W3C DID, chính sách WebAuthn FIDO2 và kết nối mạng Blockchain
                 </p>
               </div>

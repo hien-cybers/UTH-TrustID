@@ -219,8 +219,8 @@ export default function LandingPage({ onOpenLogin }) {
       className="min-h-screen w-full bg-[#F8FAFC] text-[#0F172A] font-sans overflow-x-clip relative flex flex-col antialiased"
     >
       {/* ==================== 0. THANH HỌC VỤ TRÊN CÙNG (INSTITUTIONAL UTILITY BAR) ==================== */}
-      <div className="w-full bg-[#1E3A5F] text-white/95 text-[12px] border-b border-white/10">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-8 flex items-center justify-between gap-4">
+      <div className="w-full bg-[#1E3A5F] text-white/95 text-[13px] border-b border-white/10">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 h-10 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 min-w-0 truncate">
             <GraduationCap className="w-3.5 h-3.5 text-amber-300 shrink-0" />
             <span className="font-medium truncate">
@@ -249,7 +249,7 @@ export default function LandingPage({ onOpenLogin }) {
 
       {/* ==================== 1. STICKY NAVBAR CHUẨN ĐẠI HỌC (64PX) ==================== */}
       <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-5">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 h-[72px] flex items-center justify-between gap-6">
           <button
             type="button"
             onClick={() => handleNavClick('HOME')}
@@ -327,7 +327,7 @@ export default function LandingPage({ onOpenLogin }) {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/75 to-transparent"
         />
 
-        <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12 uth-page-enter">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-14 uth-page-enter">
           {/* Cột Trái (6 cột) */}
           <div className="lg:col-span-6 space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white/95 border border-amber-300/80 text-[#1E3A5F] text-xs font-semibold shadow-2xs">
@@ -352,7 +352,7 @@ export default function LandingPage({ onOpenLogin }) {
               <button
                 type="button"
                 onClick={() => onOpenLogin && onOpenLogin('FACULTY')}
-                className="group px-5 py-3 rounded-lg bg-[#1E3A5F] hover:bg-[#162C4A] text-white text-[14px] font-semibold border-none shadow-sm cursor-pointer transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.985] inline-flex items-center gap-2"
+                className="group px-6 py-3.5 rounded-lg bg-[#1E3A5F] hover:bg-[#162C4A] text-white text-[15px] font-semibold border-none shadow-sm cursor-pointer transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.985] inline-flex items-center gap-2"
               >
                 <span>Vào Cổng Giảng viên</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -361,7 +361,7 @@ export default function LandingPage({ onOpenLogin }) {
               <button
                 type="button"
                 onClick={() => setShowIntroModal(true)}
-                className="px-4.5 py-3 rounded-lg bg-white/95 hover:bg-white text-[#1E3A5F] text-[14px] font-semibold border border-slate-300 shadow-2xs cursor-pointer transition-colors inline-flex items-center gap-2"
+                className="px-6 py-3.5 rounded-lg bg-white/95 hover:bg-white text-[#1E3A5F] text-[15px] font-semibold border border-slate-300 shadow-2xs cursor-pointer transition-colors inline-flex items-center gap-2"
               >
                 <Play className="w-3.5 h-3.5 text-[#2563EB] fill-current" />
                 <span>Xem quy trình 4 bước</span>
@@ -393,7 +393,7 @@ export default function LandingPage({ onOpenLogin }) {
 
       {/* ==================== 2.5 DẢI THỐNG KÊ HỌC VỤ (ACADEMIC TRUST STRIP) ==================== */}
       <section className="w-full bg-white border-b border-slate-200/90">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/80">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/80">
           {RESULT_METRICS.map((m, idx) => (
             <div key={idx} className={`text-center space-y-1 ${idx >= 2 ? 'pt-4 lg:pt-0' : ''} lg:px-4`}>
               <div className="text-2xl sm:text-[28px] font-bold text-[#1E3A5F] tabular-nums">
@@ -416,7 +416,7 @@ export default function LandingPage({ onOpenLogin }) {
 
       {/* ==================== 3. BA TRỤ CỘT NỀN TẢNG GIÁO DỤC & QUY TRÌNH ==================== */}
       <section id="landing-section-TECH" className="scroll-mt-20 w-full bg-[#F8FAFC] py-12 lg:py-16">
-        <RevealSection className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10">
+        <RevealSection className="max-w-[1440px] mx-auto px-6 sm:px-10 space-y-12">
           <div className="max-w-2xl mx-auto text-center space-y-2.5">
             <span className="inline-block px-3.5 py-1 rounded-md bg-white border border-slate-200 text-[#B45309] text-[11px] font-bold tracking-wider uppercase">
               Nền tảng Công nghệ Giáo dục
@@ -435,17 +435,17 @@ export default function LandingPage({ onOpenLogin }) {
                 glareColor="rgba(30, 58, 95, 0.08)"
                 className="group h-full bg-white rounded-xl border border-slate-200 shadow-[0_4px_18px_rgba(15,23,42,0.04)] hover:border-slate-300 hover:shadow-[0_12px_28px_rgba(30,58,95,0.1)] transition-[box-shadow,border-color] duration-200 cursor-pointer"
               >
-                <div className={`h-[3px] w-full ${card.topBar}`} />
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                  <div className="space-y-3">
-                    <div className={`w-11 h-11 rounded-lg border flex items-center justify-center shrink-0 ${card.iconBg}`}>
+                <div className={`h-[4px] w-full ${card.topBar}`} />
+                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                  <div className="space-y-4">
+                    <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${card.iconBg}`}>
                       {card.icon}
                     </div>
-                    <div className="space-y-1.5">
-                      <h3 className="text-[17px] font-bold text-[#1E3A5F] m-0 group-hover:text-[#2563EB] transition-colors">
+                    <div className="space-y-2">
+                      <h3 className="text-[19px] font-bold text-[#1E3A5F] m-0 group-hover:text-[#2563EB] transition-colors">
                         {card.title}
                       </h3>
-                      <p className="text-[13.5px] text-slate-600 m-0 leading-relaxed">{card.desc}</p>
+                      <p className="text-[15px] text-slate-600 m-0 leading-relaxed">{card.desc}</p>
                     </div>
                   </div>
 
@@ -469,34 +469,34 @@ export default function LandingPage({ onOpenLogin }) {
             ))}
           </div>
 
-          <div className="p-5 sm:p-6 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-5">
+          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="font-academic text-[20px] font-bold text-[#1E3A5F] m-0">
+                <h3 className="font-academic text-[23px] font-bold text-[#1E3A5F] m-0">
                   Quy trình một buổi học tại giảng đường
                 </h3>
                 <div className="w-12 h-[3px] rounded-full bg-[#B45309] mt-1.5" />
               </div>
-              <span className="text-[13px] font-medium text-slate-500">
+              <span className="text-[14px] font-medium text-slate-500">
                 4 bước khép kín từ lúc mở lớp đến khi xuất sổ điểm Excel
               </span>
             </div>
 
-            <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+            <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-4">
               {OVERVIEW_STEPS.map((step, idx) => (
                 <Fragment key={step.id}>
-                  <div className="flex-1 bg-[#F8FAFC] hover:bg-[#F1F5F9] transition-colors rounded-xl border border-slate-200 p-4 flex items-center gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0">
+                  <div className="flex-1 bg-[#F8FAFC] hover:bg-[#F1F5F9] transition-colors rounded-xl border border-slate-200 p-5 flex items-center gap-4 min-w-0">
+                    <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0">
                       {step.icon}
                     </div>
-                    <div className="min-w-0 space-y-0.5">
-                      <div className="text-[10.5px] font-mono font-bold text-[#B45309] uppercase tracking-wider">
+                    <div className="min-w-0 space-y-1">
+                      <div className="text-[11px] font-mono font-bold text-[#B45309] uppercase tracking-wider">
                         {step.stepNum}
                       </div>
-                      <div className="text-[13.5px] font-bold text-[#0F172A] truncate">
+                      <div className="text-[15px] font-bold text-[#0F172A] truncate">
                         {step.title}
                       </div>
-                      <div className="text-xs text-slate-600 truncate">{step.sub}</div>
+                      <div className="text-[13px] text-slate-600 truncate">{step.sub}</div>
                     </div>
                   </div>
                   {idx < OVERVIEW_STEPS.length - 1 && (
@@ -514,7 +514,7 @@ export default function LandingPage({ onOpenLogin }) {
         id="landing-section-SYSTEM"
         className="scroll-mt-20 py-12 lg:py-16 bg-white border-t border-slate-200/80"
       >
-        <RevealSection className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-9">
+        <RevealSection className="max-w-[1440px] mx-auto px-6 sm:px-10 space-y-10">
           <div className="max-w-2xl mx-auto text-center space-y-2">
             <span className="inline-block px-3.5 py-1 rounded-md bg-[#F1F5F9] border border-slate-200 text-[#1E3A5F] text-[11px] font-bold tracking-wider uppercase">
               Cổng Học vụ Chuyên biệt
@@ -537,30 +537,30 @@ export default function LandingPage({ onOpenLogin }) {
               >
                 <div>
                   <div className={`h-1.5 w-full ${mod.barColor}`} />
-                  <div className="p-6 sm:p-7 pb-3 space-y-4">
+                  <div className="p-6 sm:p-8 pb-4 space-y-5">
                     <div className="flex items-center justify-between gap-3">
-                      <div className={`w-11 h-11 rounded-lg ${mod.iconBg} flex items-center justify-center shadow-xs`}>
+                      <div className={`w-12 h-12 rounded-xl ${mod.iconBg} flex items-center justify-center shadow-xs`}>
                         {mod.icon}
                       </div>
-                      <span className="px-3 py-1 rounded-md bg-white border border-slate-200 text-xs font-semibold text-[#1E3A5F]">
+                      <span className="px-3.5 py-1.5 rounded-md bg-white border border-slate-200 text-xs font-semibold text-[#1E3A5F]">
                         {mod.badge}
                       </span>
                     </div>
 
                     <div className="space-y-1">
-                      <div className="text-[11px] font-bold text-[#B45309] tracking-wider uppercase">
+                      <div className="text-[11.5px] font-bold text-[#B45309] tracking-wider uppercase">
                         {mod.step} • {mod.role}
                       </div>
-                      <h3 className="font-academic text-[21px] font-bold text-[#1E3A5F] m-0">{mod.title}</h3>
+                      <h3 className="font-academic text-[23px] font-bold text-[#1E3A5F] m-0">{mod.title}</h3>
                     </div>
 
-                    <div className="space-y-2.5 pt-0.5">
+                    <div className="space-y-3 pt-0.5">
                       {mod.points.map((pt, i) => (
                         <div
                           key={i}
-                          className="flex items-start gap-2.5 text-[13.5px] sm:text-[14px] text-slate-700 leading-relaxed"
+                          className="flex items-start gap-3 text-[15px] text-slate-700 leading-relaxed"
                         >
-                          <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0 mt-1" />
+                          <CheckCircle2 className="w-4.5 h-4.5 text-[#0D9488] shrink-0 mt-1" />
                           <span>{pt}</span>
                         </div>
                       ))}
@@ -568,11 +568,11 @@ export default function LandingPage({ onOpenLogin }) {
                   </div>
                 </div>
 
-                <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-4 border-t border-slate-200/80">
+                <div className="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-slate-200/80">
                   <button
                     type="button"
                     onClick={() => onOpenLogin && onOpenLogin(mod.loginRole)}
-                    className={`px-4.5 py-2.5 rounded-lg border-none text-[13.5px] font-semibold cursor-pointer inline-flex items-center gap-2 transition-colors shadow-xs ${mod.btnClass}`}
+                    className={`px-6 py-3.5 rounded-lg border-none text-[15px] font-semibold cursor-pointer inline-flex items-center gap-2 transition-colors shadow-xs ${mod.btnClass}`}
                   >
                     <span>{mod.ctaLabel}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -589,7 +589,7 @@ export default function LandingPage({ onOpenLogin }) {
         id="landing-section-RESULTS"
         className="scroll-mt-20 py-12 lg:py-16 bg-[#F8FAFC] border-t border-slate-200/80"
       >
-        <RevealSection className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-8">
+        <RevealSection className="max-w-[1440px] mx-auto px-6 sm:px-10 space-y-10">
           <div className="max-w-2xl mx-auto text-center space-y-2">
             <span className="inline-block px-3.5 py-1 rounded-md bg-white border border-slate-200 text-[#B45309] text-[11px] font-bold tracking-wider uppercase">
               Đảm bảo Liêm chính Học thuật
@@ -599,18 +599,18 @@ export default function LandingPage({ onOpenLogin }) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
             {DEFENSE_SCENARIOS.map((sc) => (
               <div
                 key={sc.code}
-                className="p-5 rounded-xl bg-white border border-slate-200 border-t-[3px] border-t-[#B45309] shadow-2xs uth-card-lift space-y-2"
+                className="p-6 rounded-2xl bg-white border border-slate-200 border-t-[3px] border-t-[#B45309] shadow-2xs uth-card-lift space-y-2.5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10.5px] font-bold tracking-wide text-[#B45309]">{sc.code}</span>
-                  <ShieldAlert className="w-4 h-4 text-[#B45309] shrink-0" />
+                  <span className="text-[11px] font-bold tracking-wide text-[#B45309]">{sc.code}</span>
+                  <ShieldAlert className="w-4.5 h-4.5 text-[#B45309] shrink-0" />
                 </div>
-                <h4 className="text-[14.5px] font-bold text-[#1E3A5F] m-0">{sc.title}</h4>
-                <p className="text-[13px] text-slate-600 m-0 leading-relaxed">{sc.desc}</p>
+                <h4 className="text-[16.5px] font-bold text-[#1E3A5F] m-0">{sc.title}</h4>
+                <p className="text-[14.5px] text-slate-600 m-0 leading-relaxed">{sc.desc}</p>
               </div>
             ))}
           </div>
@@ -622,7 +622,7 @@ export default function LandingPage({ onOpenLogin }) {
         id="landing-section-TEAM"
         className="scroll-mt-20 py-12 lg:py-16 bg-white border-t border-slate-200/80"
       >
-        <RevealSection className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-8">
+        <RevealSection className="max-w-[1440px] mx-auto px-6 sm:px-10 space-y-10">
           <div className="max-w-2xl mx-auto text-center space-y-2">
             <span className="inline-block px-3.5 py-1 rounded-md bg-[#F1F5F9] border border-slate-200 text-[#1E3A5F] text-[11px] font-bold tracking-wider uppercase">
               Đơn vị Chủ trì &amp; Vận hành
@@ -632,48 +632,48 @@ export default function LandingPage({ onOpenLogin }) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-            <div className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200 uth-card-lift space-y-1.5">
-              <div className="text-[11px] font-bold text-[#1E3A5F] uppercase tracking-wider">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200 uth-card-lift space-y-2">
+              <div className="text-[11.5px] font-bold text-[#1E3A5F] uppercase tracking-wider">
                 Đơn vị chủ trì
               </div>
-              <div className="text-[15.5px] font-bold text-[#0F172A]">
+              <div className="text-[17px] font-bold text-[#0F172A]">
                 Khoa Công nghệ Thông tin – UTH
               </div>
-              <p className="text-[13.5px] text-slate-600 m-0 leading-relaxed">
+              <p className="text-[15px] text-slate-600 m-0 leading-relaxed">
                 Triển khai hạ tầng định danh số và xác thực hiện diện phòng học cho đội ngũ giảng dạy.
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200 uth-card-lift space-y-1.5">
-              <div className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider">
+            <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200 uth-card-lift space-y-2">
+              <div className="text-[11.5px] font-bold text-[#2563EB] uppercase tracking-wider">
                 Cổng Giảng viên
               </div>
-              <div className="text-[15.5px] font-bold text-[#0F172A]">TS. Nguyễn Thị Mai</div>
-              <p className="text-[13.5px] text-slate-600 m-0 leading-relaxed">
+              <div className="text-[17px] font-bold text-[#0F172A]">TS. Nguyễn Thị Mai</div>
+              <p className="text-[15px] text-slate-600 m-0 leading-relaxed">
                 Điều hành học phần, giám sát phiên QR động, bản đồ GPS phòng học và cấp chứng chỉ chuyên cần.
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200 uth-card-lift space-y-1.5">
-              <div className="text-[11px] font-bold text-[#0D9488] uppercase tracking-wider">
+            <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200 uth-card-lift space-y-2">
+              <div className="text-[11.5px] font-bold text-[#0D9488] uppercase tracking-wider">
                 Cổng Quản trị Đào tạo
               </div>
-              <div className="text-[15.5px] font-bold text-[#0F172A]">
+              <div className="text-[17px] font-bold text-[#0F172A]">
                 Ban Quản trị Hệ thống UTH
               </div>
-              <p className="text-[13.5px] text-slate-600 m-0 leading-relaxed">
+              <p className="text-[15px] text-slate-600 m-0 leading-relaxed">
                 Quản trị định danh W3C DID, chính sách WebAuthn, Merkle Tree và nhật ký kiểm toán.
               </p>
             </div>
           </div>
 
-          <div className="p-6 sm:p-8 rounded-xl bg-[#1E3A5F] text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6 border-b-4 border-[#B45309]">
-            <div className="space-y-1.5 text-center md:text-left">
-              <h3 className="font-academic text-xl sm:text-2xl font-bold m-0 text-white">
+          <div className="p-7 sm:p-10 rounded-2xl bg-[#1E3A5F] text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6 border-b-4 border-[#B45309]">
+            <div className="space-y-2 text-center md:text-left">
+              <h3 className="font-academic text-2xl sm:text-[26px] font-bold m-0 text-white">
                 Sẵn sàng mở phiên điểm danh cho học kỳ mới?
               </h3>
-              <p className="text-[13.5px] text-slate-200 m-0">
+              <p className="text-[15px] text-slate-200 m-0">
                 Đăng nhập bằng tài khoản cán bộ hoặc giảng viên UTH để quản lý lớp học và xuất báo cáo chuyên cần ngay.
               </p>
             </div>
@@ -682,7 +682,7 @@ export default function LandingPage({ onOpenLogin }) {
                 href={GITHUB_REPO_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white text-[13.5px] font-semibold no-underline inline-flex items-center gap-2 transition-colors"
+                className="px-5 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white text-[15px] font-semibold no-underline inline-flex items-center gap-2 transition-colors"
               >
                 <GitHubIcon className="w-4 h-4" />
                 <span>Xem mã nguồn</span>
@@ -690,7 +690,7 @@ export default function LandingPage({ onOpenLogin }) {
               <button
                 type="button"
                 onClick={() => onOpenLogin && onOpenLogin('FACULTY')}
-                className="px-5 py-2.5 rounded-lg bg-white hover:bg-slate-100 text-[#1E3A5F] text-[13.5px] font-bold border-none cursor-pointer inline-flex items-center gap-2 shadow-sm transition-transform hover:-translate-y-px"
+                className="px-6 py-3.5 rounded-lg bg-white hover:bg-slate-100 text-[#1E3A5F] text-[15px] font-bold border-none cursor-pointer inline-flex items-center gap-2 shadow-sm transition-transform hover:-translate-y-px"
               >
                 <span>Đăng nhập ngay</span>
                 <ArrowRight className="w-4 h-4" />
@@ -701,8 +701,8 @@ export default function LandingPage({ onOpenLogin }) {
       </section>
 
       {/* ==================== FOOTER ĐẠI HỌC CHUẨN MỰC ==================== */}
-      <footer className="w-full bg-[#F8FAFC] border-t border-slate-200 py-7">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-[13px] text-slate-600">
+      <footer className="w-full bg-[#F8FAFC] border-t border-slate-200 py-8">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-[14px] text-slate-600">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-3">
               <img src="/uth-logo.png" alt="UTH" className="h-6 w-auto object-contain block" />
