@@ -494,27 +494,17 @@ export default function AdminPortalView({
 
   return (
     <div className="uth-light-portal min-h-screen lg:h-screen lg:overflow-hidden w-full bg-[#F4F7FA] text-[#0F172A] font-sans flex flex-col lg:flex-row antialiased">
-      {/* ==================== SIDEBAR TRÁI XANH NAVY UTH (10 MỤC VỪA KHÍT CHIỀU CAO DESKTOP) ==================== */}
+      {/* ==================== SIDEBAR TRÁI SÁNG HIỆN ĐẠI (10 MỤC ĐỒNG BỘ LIGHT APP SHELL) ==================== */}
       <aside
         className={`${
-          sidebarCollapsed ? 'lg:w-[74px]' : 'lg:w-[234px] xl:w-[246px]'
-        } w-full shrink-0 lg:h-full bg-gradient-to-b from-[#16345E] via-[#173663] to-[#12294D] text-white flex flex-col justify-between relative overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-30 shadow-xl`}
+          sidebarCollapsed ? 'lg:w-[74px]' : 'lg:w-[238px] xl:w-[248px]'
+        } w-full shrink-0 lg:h-full bg-white border-b lg:border-b-0 lg:border-r border-slate-200/90 text-[#0F172A] flex flex-col justify-between relative overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-30 shadow-[2px_0_12px_rgba(15,23,42,0.03)]`}
       >
-        {/* Hình bóng mờ tòa nhà UTH ở chân Sidebar đồng bộ Cổng Giảng viên */}
-        <div
-          className="hidden lg:block absolute inset-x-0 bottom-0 h-40 pointer-events-none opacity-20 bg-cover bg-bottom"
-          style={{
-            backgroundImage: "url('/uth-campus-banner.jpg')",
-            maskImage: 'linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 100%)'
-          }}
-        />
-
         <div className="relative z-10 flex flex-col min-h-0 flex-1">
-          {/* Logo Thương hiệu Chính thức UTH */}
+          {/* Logo Thương hiệu Chính thức UTH trên nền trắng sắc nét */}
           <div
             onClick={() => setActiveMenu('HOME')}
-            className="px-3.5 pt-4 pb-3 border-b border-white/10 cursor-pointer shrink-0"
+            className="px-4 pt-4 pb-3 border-b border-slate-100 cursor-pointer shrink-0"
           >
             {!sidebarCollapsed ? (
               <div className="space-y-1.5">
@@ -522,27 +512,27 @@ export default function AdminPortalView({
                   <img
                     src="/uth-logo.png"
                     alt="UTH - University of Transport Ho Chi Minh City"
-                    className="w-full max-w-[178px] h-auto mx-auto block object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]"
+                    className="w-full max-w-[172px] h-auto mx-auto block object-contain"
                   />
                 </div>
                 <div className="text-center pt-0.5">
-                  <div className="text-[15.5px] font-bold text-white leading-tight">
+                  <div className="text-[14.5px] font-bold text-[#0F172A] leading-tight">
                     UTH-TrustID
                   </div>
-                  <div className="text-[11.5px] font-medium text-sky-200/85 mt-0.5">
+                  <div className="text-[11px] font-medium text-slate-500 mt-0.5">
                     Cổng Quản trị
                   </div>
                 </div>
               </div>
             ) : (
               <div className="flex flex-col items-center py-0.5">
-                <span className="text-base font-bold text-[#1ECAD3]">UTH</span>
+                <span className="text-base font-bold text-[#2563EB]">UTH</span>
               </div>
             )}
           </div>
 
           {/* 10 Mục Sidebar gọn đều, hiển thị trọn 100% không cần cuộn trên laptop */}
-          <nav className="flex lg:flex-col gap-0.5 overflow-x-auto lg:overflow-y-auto p-2.5 flex-1">
+          <nav className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-y-auto p-2.5 flex-1">
             {sidebarItems.map((item) => {
               const isActive = activeMenu === item.id;
               return (
@@ -556,13 +546,13 @@ export default function AdminPortalView({
                   } gap-2.5 whitespace-nowrap text-left shrink-0 ${
                     isActive
                       ? 'text-white font-semibold'
-                      : 'bg-transparent text-slate-200/90 hover:text-white hover:bg-white/10'
+                      : 'bg-transparent text-slate-600 hover:text-[#0F172A] hover:bg-[#F4F7FA]'
                   }`}
                 >
                   {isActive && (
                     <SlidingIndicator
                       layoutId="admin-sidebar-active"
-                      className="absolute inset-0 rounded-xl bg-[#2563EB] shadow-[0_4px_14px_rgba(37,99,235,0.4)]"
+                      className="absolute inset-0 rounded-xl bg-[#2563EB] shadow-[0_4px_12px_rgba(37,99,235,0.28)]"
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-2.5">
@@ -577,12 +567,12 @@ export default function AdminPortalView({
 
         {/* Trạng thái mạng Blockchain ở chân Sidebar */}
         {!sidebarCollapsed && (
-          <div className="hidden lg:flex relative z-10 mx-3 mb-3 px-3 py-2 rounded-xl bg-white/[0.08] border border-white/15 items-center justify-between text-[11.5px]">
-            <span className="text-sky-100 font-medium">
+          <div className="hidden lg:flex relative z-10 mx-3 mb-3 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 items-center justify-between text-[11.5px]">
+            <span className="text-[#0F172A] font-medium">
               Mạng Blockchain ({directoryCount || 10})
             </span>
-            <span className="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 uth-status-dot" />
+            <span className="inline-flex items-center gap-1.5 text-[#10B981] font-semibold">
+              <span className="w-2 h-2 rounded-full bg-[#10B981] uth-status-dot" />
               Ổn định
             </span>
           </div>

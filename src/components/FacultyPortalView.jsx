@@ -670,27 +670,17 @@ export default function FacultyPortalView({
 
   return (
     <div className="uth-light-portal min-h-screen lg:h-screen lg:overflow-hidden w-full bg-[#F4F7FA] text-[#0F172A] font-sans flex flex-col lg:flex-row antialiased">
-      {/* ==================== SIDEBAR TRÁI XANH NAVY UTH (9 MỤC VỪA KHÍT CHIỀU CAO DESKTOP) ==================== */}
+      {/* ==================== SIDEBAR TRÁI SÁNG HIỆN ĐẠI (9 MỤC ĐỒNG BỘ LIGHT APP SHELL) ==================== */}
       <aside
         className={`${
-          sidebarCollapsed ? 'lg:w-[74px]' : 'lg:w-[234px] xl:w-[246px]'
-        } w-full shrink-0 lg:h-full bg-gradient-to-b from-[#16345E] via-[#173663] to-[#12294D] text-white flex flex-col justify-between relative overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-30 shadow-xl`}
+          sidebarCollapsed ? 'lg:w-[74px]' : 'lg:w-[238px] xl:w-[248px]'
+        } w-full shrink-0 lg:h-full bg-white border-b lg:border-b-0 lg:border-r border-slate-200/90 text-[#0F172A] flex flex-col justify-between relative overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-30 shadow-[2px_0_12px_rgba(15,23,42,0.03)]`}
       >
-        {/* Hình bóng mờ tòa nhà UTH ở chân Sidebar */}
-        <div
-          className="hidden lg:block absolute inset-x-0 bottom-0 h-40 pointer-events-none opacity-20 bg-cover bg-bottom"
-          style={{
-            backgroundImage: "url('/uth-campus-banner.jpg')",
-            maskImage: 'linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 100%)'
-          }}
-        />
-
         <div className="relative z-10 flex flex-col min-h-0 flex-1">
-          {/* Logo Thương hiệu Chính thức UTH */}
+          {/* Logo Thương hiệu Chính thức UTH trên nền trắng sắc nét */}
           <div
             onClick={() => setSidebarTab('HOME')}
-            className="px-3.5 pt-4 pb-3 border-b border-white/10 cursor-pointer shrink-0"
+            className="px-4 pt-4 pb-3 border-b border-slate-100 cursor-pointer shrink-0"
           >
             {!sidebarCollapsed ? (
               <div className="space-y-1.5">
@@ -698,27 +688,27 @@ export default function FacultyPortalView({
                   <img
                     src="/uth-logo.png"
                     alt="UTH - University of Transport Ho Chi Minh City"
-                    className="w-full max-w-[178px] h-auto mx-auto block object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.28)]"
+                    className="w-full max-w-[172px] h-auto mx-auto block object-contain"
                   />
                 </div>
                 <div className="text-center pt-0.5">
-                  <div className="text-[15.5px] font-bold text-white leading-tight">
+                  <div className="text-[14.5px] font-bold text-[#0F172A] leading-tight">
                     UTH-TrustID
                   </div>
-                  <div className="text-[11.5px] font-medium text-sky-200/85 mt-0.5">
+                  <div className="text-[11px] font-medium text-slate-500 mt-0.5">
                     Cổng Giảng viên
                   </div>
                 </div>
               </div>
             ) : (
               <div className="flex flex-col items-center py-0.5">
-                <span className="text-base font-bold text-[#1ECAD3]">UTH</span>
+                <span className="text-base font-bold text-[#2563EB]">UTH</span>
               </div>
             )}
           </div>
 
           {/* 9 Mục Điều hướng Sidebar gọn gàng */}
-          <nav className="flex lg:flex-col gap-0.5 overflow-x-auto lg:overflow-y-auto p-2.5 flex-1">
+          <nav className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-y-auto p-2.5 flex-1">
             {sidebarItems.map((item) => {
               const isActive =
                 sidebarTab === item.id ||
@@ -740,13 +730,13 @@ export default function FacultyPortalView({
                   } gap-2.5 whitespace-nowrap text-left shrink-0 ${
                     isActive
                       ? 'text-white font-semibold'
-                      : 'bg-transparent text-slate-200/90 hover:text-white hover:bg-white/10'
+                      : 'bg-transparent text-slate-600 hover:text-[#0F172A] hover:bg-[#F4F7FA]'
                   }`}
                 >
                   {isActive && (
                     <SlidingIndicator
                       layoutId="faculty-sidebar-active"
-                      className="absolute inset-0 rounded-xl bg-[#2563EB] shadow-[0_4px_14px_rgba(37,99,235,0.4)]"
+                      className="absolute inset-0 rounded-xl bg-[#2563EB] shadow-[0_4px_12px_rgba(37,99,235,0.28)]"
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-2.5">
@@ -761,10 +751,10 @@ export default function FacultyPortalView({
 
         {/* Trạng thái dịch vụ định danh ở đáy Sidebar */}
         {!sidebarCollapsed && (
-          <div className="hidden lg:flex relative z-10 mx-3 mb-3 px-3 py-2 rounded-xl bg-white/[0.08] border border-white/15 items-center justify-between text-[11.5px]">
-            <span className="text-sky-100 font-medium">Định danh số DID</span>
-            <span className="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 uth-status-dot" />
+          <div className="hidden lg:flex relative z-10 mx-3 mb-3 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 items-center justify-between text-[11.5px]">
+            <span className="text-[#0F172A] font-medium">Định danh số DID</span>
+            <span className="inline-flex items-center gap-1.5 text-[#10B981] font-semibold">
+              <span className="w-2 h-2 rounded-full bg-[#10B981] uth-status-dot" />
               Sẵn sàng
             </span>
           </div>
@@ -883,29 +873,57 @@ export default function FacultyPortalView({
              ========================================================================= */}
           {sidebarTab === 'HOME' && (
             <div className="flex flex-col gap-4">
-              {/* Hero Banner Sáng vừa vặn tỷ lệ màn hình Desktop */}
-              <section className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-white via-[#F1F7FF] to-[#DBEAFE] border border-slate-200/80 shadow-2xs min-h-[124px] xl:min-h-[138px] flex items-center">
-                <div
-                  className="absolute inset-y-0 right-0 w-full md:w-[66%] bg-cover pointer-events-none"
-                  style={{
-                    backgroundImage: "url('/uth-campus-banner.jpg')",
-                    backgroundPosition: 'center 42%',
-                    maskImage:
-                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 18%, rgba(0,0,0,0.92) 44%, black 100%)',
-                    WebkitMaskImage:
-                      'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 18%, rgba(0,0,0,0.92) 44%, black 100%)'
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 md:via-white/40 to-transparent pointer-events-none" />
-
-                <div className="relative z-10 px-5 sm:px-7 py-4 max-w-lg">
-                  <h1 className="text-xl sm:text-[22px] xl:text-[24px] font-bold text-[#0F294E] m-0 leading-tight">
+              {/* Hero Banner Sáng 2 cột cân xứng kèm ảnh trường 3D chuẩn tỷ lệ 16:9 */}
+              <section className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5">
+                <div className="space-y-2.5 max-w-lg text-center md:text-left">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#2563EB] text-[11px] font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+                    <span>Cổng Giảng viên • Học kỳ 1</span>
+                  </span>
+                  <h1 className="text-xl sm:text-[23px] xl:text-[25px] font-bold text-[#0F172A] m-0 leading-tight">
                     Xin chào, {lecturerDisplayName}!
                   </h1>
-                  <p className="text-[13px] sm:text-[13.5px] text-slate-600 mt-1.5 mb-0 font-medium">
-                    Chào mừng bạn đến với Cổng Giảng viên UTH-TrustID
+                  <p className="text-[13px] sm:text-[13.5px] text-slate-600 m-0 leading-relaxed">
+                    Quản lý lớp học, mở mã QR điểm danh nhanh trên giảng đường và theo dõi báo cáo chuyên cần chính xác.
                   </p>
-                  <div className="w-10 h-1 rounded-full bg-[#2563EB] mt-3" />
+                  <div className="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenCreateSessionScreen(activeCourseObj)}
+                      className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-[13px] font-semibold border-none cursor-pointer inline-flex items-center gap-1.5 shadow-xs transition-colors"
+                    >
+                      <QrCode className="w-4 h-4" />
+                      <span>Mở phiên điểm danh ngay</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSidebarTab('REPORTS')}
+                      className="px-3.5 py-2 rounded-xl bg-[#F4F7FA] hover:bg-slate-200/70 border border-slate-200 text-[#0F172A] text-[13px] font-semibold cursor-pointer inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <BarChart3 className="w-4 h-4 text-[#2563EB]" />
+                      <span>Xem thống kê</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="w-full md:w-[290px] xl:w-[340px] shrink-0">
+                  <Tilt3DCard
+                    maxTilt={5}
+                    glareColor="rgba(37, 99, 235, 0.14)"
+                    className="rounded-xl overflow-hidden border border-slate-200/90 shadow-sm bg-slate-100"
+                  >
+                    <div className="relative aspect-[16/9] w-full overflow-hidden">
+                      <img
+                        src="/uth-campus-banner.jpg"
+                        alt="Trường Đại học Giao thông Vận tải TP.HCM (UTH)"
+                        className="w-full h-full object-cover object-center"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/75 via-transparent to-transparent" />
+                      <div className="absolute bottom-2 left-3 right-3 text-[11px] font-semibold text-white truncate">
+                        ĐH Giao thông Vận tải TP.HCM (UTH)
+                      </div>
+                    </div>
+                  </Tilt3DCard>
                 </div>
               </section>
 

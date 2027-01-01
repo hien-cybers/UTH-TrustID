@@ -243,7 +243,7 @@ export function Tilt3DCard({
   onClick,
   maxTilt = 7,
   perspective = 950,
-  glareColor = 'rgba(124, 58, 237, 0.12)',
+  glareColor = 'rgba(37, 99, 235, 0.12)',
   className = '',
   children
 }) {
@@ -368,7 +368,7 @@ export function Interactive3DShield({ onClick }) {
         className="pointer-events-none absolute w-[265px] h-[265px] rounded-full transition-transform duration-300 group-hover:scale-105"
         style={{
           background:
-            'radial-gradient(circle, rgba(255,255,255,0.96) 0%, rgba(237,233,254,0.8) 44%, rgba(124,58,237,0.18) 68%, transparent 82%)'
+            'radial-gradient(circle, rgba(255,255,255,0.96) 0%, rgba(219,234,254,0.8) 44%, rgba(37,99,235,0.16) 68%, transparent 82%)'
         }}
       />
 
@@ -403,15 +403,15 @@ export function Interactive3DShield({ onClick }) {
               strokeWidth="2.4"
               strokeDasharray="16 10 4 10"
             />
-            <circle cx="200" cy="14" r="5.5" fill="#6D28D9" />
+            <circle cx="200" cy="14" r="5.5" fill="#2563EB" />
             <circle cx="386" cy="200" r="5.5" fill="#0EA5E9" />
-            <circle cx="200" cy="386" r="5" fill="#7C3AED" />
+            <circle cx="200" cy="386" r="5" fill="#10B981" />
             <circle cx="14" cy="200" r="5.5" fill="#0EA5E9" />
             <defs>
               <linearGradient id="outerOrbit3D" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.95" />
+                <stop offset="0%" stopColor="#2563EB" stopOpacity="0.95" />
                 <stop offset="50%" stopColor="#0EA5E9" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="#6D28D9" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#10B981" stopOpacity="0.35" />
               </linearGradient>
             </defs>
           </svg>
@@ -437,12 +437,12 @@ export function Interactive3DShield({ onClick }) {
               strokeLinecap="round"
             />
             <circle cx="152" cy="12" r="4.5" fill="#0EA5E9" />
-            <circle cx="152" cy="292" r="4.5" fill="#7C3AED" />
+            <circle cx="152" cy="292" r="4.5" fill="#2563EB" />
             <defs>
               <linearGradient id="innerOrbit3D" x1="100%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.95" />
-                <stop offset="50%" stopColor="#7C3AED" stopOpacity="0.75" />
-                <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0.25" />
+                <stop offset="50%" stopColor="#2563EB" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#10B981" stopOpacity="0.25" />
               </linearGradient>
             </defs>
           </svg>
@@ -462,32 +462,32 @@ export function Interactive3DShield({ onClick }) {
             className="relative"
           >
             <svg
-              className="w-34 h-38 sm:w-38 sm:h-42 overflow-visible drop-shadow-[0_18px_28px_rgba(91,33,182,0.28)]"
+              className="w-34 h-38 sm:w-38 sm:h-42 overflow-visible drop-shadow-[0_18px_28px_rgba(37,99,235,0.24)]"
               viewBox="0 0 200 230"
               fill="none"
             >
               <defs>
                 <linearGradient id="shieldOuter3D" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#F5F3FF" />
-                  <stop offset="35%" stopColor="#A855F7" />
-                  <stop offset="75%" stopColor="#4F46E5" />
-                  <stop offset="100%" stopColor="#38BDF8" />
+                  <stop offset="0%" stopColor="#EFF6FF" />
+                  <stop offset="35%" stopColor="#3B82F6" />
+                  <stop offset="75%" stopColor="#2563EB" />
+                  <stop offset="100%" stopColor="#0EA5E9" />
                 </linearGradient>
                 <linearGradient id="shieldInner3D" x1="15%" y1="10%" x2="85%" y2="95%">
-                  <stop offset="0%" stopColor="#3B2396" stopOpacity="0.98" />
-                  <stop offset="55%" stopColor="#1E1354" stopOpacity="0.99" />
-                  <stop offset="100%" stopColor="#0F1B44" stopOpacity="0.99" />
+                  <stop offset="0%" stopColor="#1E3A8A" stopOpacity="0.98" />
+                  <stop offset="55%" stopColor="#0F294E" stopOpacity="0.99" />
+                  <stop offset="100%" stopColor="#0F172A" stopOpacity="0.99" />
                 </linearGradient>
                 <linearGradient id="neonRim3D" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#38BDF8" />
-                  <stop offset="50%" stopColor="#E879F9" />
+                  <stop offset="50%" stopColor="#10B981" />
                   <stop offset="100%" stopColor="#38BDF8" />
                 </linearGradient>
               </defs>
               <path
                 d="M100 14 L176 46 V112 C176 165 142 202 100 220 C58 202 24 165 24 112 V46 L100 14 Z"
-                fill="#4C1D95"
-                opacity="0.34"
+                fill="#1E3A8A"
+                opacity="0.28"
                 transform="translate(7, 8)"
               />
               <path
@@ -512,8 +512,8 @@ export function Interactive3DShield({ onClick }) {
               <g transform="translate(122, 134)">
                 <path
                   d="M28 4 L52 14 V35 C52 51 41 63 28 69 C15 63 4 51 4 35 V14 L28 4 Z"
-                  fill="#6D28D9"
-                  stroke="#F3E8FF"
+                  fill="#10B981"
+                  stroke="#ECFDF5"
                   strokeWidth="3.2"
                 />
                 <path
@@ -528,7 +528,7 @@ export function Interactive3DShield({ onClick }) {
           </div>
 
           <div className="relative -mt-1.5 flex flex-col items-center">
-            <div className="w-40 h-8 rounded-full bg-gradient-to-b from-[#2E1E72] to-[#110B36] border-2 border-[#A78BFA] shadow-[0_12px_24px_rgba(91,33,182,0.34)] flex items-center justify-center">
+            <div className="w-40 h-8 rounded-full bg-gradient-to-b from-[#1E3A8A] to-[#0F172A] border-2 border-[#60A5FA] shadow-[0_12px_24px_rgba(37,99,235,0.28)] flex items-center justify-center">
               <div className="w-28 h-4 rounded-full border border-dashed border-[#38BDF8]/80" />
             </div>
           </div>
@@ -537,26 +537,182 @@ export function Interactive3DShield({ onClick }) {
         {/* Lớp 4 (Độ sâu +44px): Các nhãn nổi Hologram 3D tách lớp */}
         <div
           style={{ transform: reduce ? undefined : 'translateZ(44px)' }}
-          className="pointer-events-none hidden sm:flex absolute top-5 -left-3 px-3 py-1.5 rounded-xl bg-white/95 border border-purple-200 shadow-[0_10px_24px_rgba(109,40,217,0.14)] items-center gap-1.5"
+          className="pointer-events-none hidden sm:flex absolute top-5 -left-3 px-3 py-1.5 rounded-xl bg-white/95 border border-slate-200 shadow-[0_10px_24px_rgba(15,23,42,0.1)] items-center gap-1.5"
         >
-          <span className="w-2 h-2 rounded-full bg-emerald-500" />
-          <span className="text-[11.5px] font-bold text-[#1E1B4B]">W3C DID</span>
+          <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+          <span className="text-[11.5px] font-bold text-[#0F172A]">W3C DID</span>
         </div>
 
         <div
           style={{ transform: reduce ? undefined : 'translateZ(48px)' }}
-          className="pointer-events-none hidden sm:flex absolute top-10 -right-4 px-3 py-1.5 rounded-xl bg-white/95 border border-sky-200 shadow-[0_10px_24px_rgba(14,165,233,0.16)] items-center gap-1.5"
+          className="pointer-events-none hidden sm:flex absolute top-10 -right-4 px-3 py-1.5 rounded-xl bg-white/95 border border-blue-200 shadow-[0_10px_24px_rgba(37,99,235,0.14)] items-center gap-1.5"
         >
-          <span className="w-2 h-2 rounded-full bg-sky-500" />
+          <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
           <span className="text-[11.5px] font-bold text-[#0F294E]">Passkey</span>
         </div>
 
         <div
           style={{ transform: reduce ? undefined : 'translateZ(42px)' }}
-          className="pointer-events-none hidden sm:flex absolute bottom-6 -right-2 px-3 py-1.5 rounded-xl bg-white/95 border border-purple-200 shadow-[0_10px_24px_rgba(109,40,217,0.14)] items-center gap-1.5"
+          className="pointer-events-none hidden sm:flex absolute bottom-6 -right-2 px-3 py-1.5 rounded-xl bg-white/95 border border-emerald-200 shadow-[0_10px_24px_rgba(16,185,129,0.14)] items-center gap-1.5"
         >
-          <span className="w-2 h-2 rounded-full bg-[#7C3AED]" />
-          <span className="text-[11.5px] font-bold text-[#4C1D95]">Merkle Root</span>
+          <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+          <span className="text-[11.5px] font-bold text-[#0F172A]">Merkle Root</span>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Smooth scroll-triggered reveal section (`RevealSection`)
+ * Animates once on enter viewport; respects `prefers-reduced-motion`.
+ */
+export function RevealSection({ className = '', delay = 0, children }) {
+  const reduce = useShouldReduceMotion();
+  return (
+    <motion.div
+      initial={{ opacity: reduce ? 1 : 0, y: reduce ? 0 : 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Balanced 4-layer 3D Campus Showcase (`Hero3DShowcase`)
+ * Displays `/uth-campus-banner.jpg` inside an `aspect-[16/10]` frame with interactive
+ * spring tilt and floating hologram badges (`translateZ`).
+ */
+export function Hero3DShowcase({ onOpenLogin }) {
+  const reduce = useShouldReduceMotion();
+  const stageRef = useRef(null);
+
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const springCfg = { stiffness: 190, damping: 24, mass: 0.7 };
+  const rotateX = useSpring(rawX, springCfg);
+  const rotateY = useSpring(rawY, springCfg);
+
+  const handlePointerMove = (e) => {
+    if (reduce || !stageRef.current) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    rawX.set(-py * 12);
+    rawY.set(px * 14);
+  };
+
+  const handlePointerLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+  };
+
+  return (
+    <div
+      ref={stageRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      onClick={() => onOpenLogin && onOpenLogin('FACULTY')}
+      style={{ perspective: '1200px' }}
+      className="relative w-full max-w-[540px] mx-auto py-5 px-2 sm:px-5 cursor-pointer select-none group"
+      title="Nhấn để truy cập Cổng Giảng viên & Quản trị viên"
+    >
+      <motion.div
+        style={
+          reduce
+            ? undefined
+            : {
+                rotateX,
+                rotateY,
+                transformStyle: 'preserve-3d'
+              }
+        }
+        whileTap={reduce ? undefined : { scale: 0.99 }}
+        className="relative w-full"
+      >
+        {/* Tầng 1 (-20px): Hào quang xanh dương & khung lưới điểm nền */}
+        <div
+          aria-hidden="true"
+          style={{
+            transform: reduce ? undefined : 'translateZ(-20px)',
+            backgroundImage:
+              'radial-gradient(rgba(37, 99, 235, 0.16) 1px, transparent 1px)',
+            backgroundSize: '18px 18px'
+          }}
+          className="pointer-events-none absolute -inset-4 rounded-[32px] bg-blue-50/70 opacity-80"
+        />
+
+        {/* Tầng 2 (0px): Khung ảnh trường UTH chuẩn tỷ lệ 16:10, sắc nét & cân xứng */}
+        <div className="relative rounded-3xl overflow-hidden bg-white border-2 border-white shadow-[0_24px_56px_-16px_rgba(15,23,42,0.22)]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+            <img
+              src="/uth-campus-banner.jpg"
+              alt="Trường Đại học Giao thông Vận tải TP.HCM (UTH)"
+              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-[#0F172A]/10 to-transparent" />
+            <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-[13px] sm:text-sm font-bold text-white truncate">
+                  Trường ĐH Giao thông Vận tải TP.HCM (UTH)
+                </div>
+                <div className="text-[11px] text-slate-200 truncate">
+                  Hệ thống định danh &amp; điểm danh số tại giảng đường
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 text-[#0F172A] text-[11px] font-semibold shrink-0 shadow-xs">
+                <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+                Hệ thống sẵn sàng
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Tầng 3 (+36px): Huy hiệu khiên bảo mật xanh dương góc trên-phải */}
+        <div
+          aria-hidden="true"
+          style={{ transform: reduce ? undefined : 'translateZ(36px)' }}
+          className="pointer-events-none absolute -top-4 -right-2 sm:-right-4 w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#1D4ED8] to-[#2563EB] border-2 border-white shadow-[0_14px_30px_rgba(37,99,235,0.4)] flex items-center justify-center"
+        >
+          <svg className="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+
+        {/* Tầng 4 (+50px): 2 thẻ kính nổi hologram tách lớp */}
+        <div
+          style={{ transform: reduce ? undefined : 'translateZ(50px)' }}
+          className="pointer-events-none hidden sm:flex absolute top-5 -left-6 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_16px_34px_rgba(15,23,42,0.12)] items-center gap-2"
+        >
+          <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] shrink-0" />
+          <div>
+            <div className="text-[11.5px] font-bold text-[#0F172A] leading-tight">
+              W3C DID • FIDO2 Passkey
+            </div>
+            <div className="text-[10px] text-slate-500 leading-tight mt-0.5">
+              Xác thực không mật khẩu
+            </div>
+          </div>
+        </div>
+
+        <div
+          style={{ transform: reduce ? undefined : 'translateZ(48px)' }}
+          className="pointer-events-none hidden sm:flex absolute -bottom-4 left-6 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur-md border border-emerald-200/90 shadow-[0_16px_34px_rgba(16,185,129,0.16)] items-center gap-2"
+        >
+          <span className="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0" />
+          <div>
+            <div className="text-[11.5px] font-bold text-[#0F172A] leading-tight">
+              96,4% Tối ưu • Merkle Root
+            </div>
+            <div className="text-[10px] text-slate-500 leading-tight mt-0.5">
+              Lưu vết toàn vẹn trên chuỗi
+            </div>
+          </div>
         </div>
       </motion.div>
     </div>

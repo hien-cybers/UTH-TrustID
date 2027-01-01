@@ -2216,11 +2216,11 @@ export default function FacultyDashboard({
     }
 
     return (
-      <div className="min-h-screen w-full flex flex-col justify-between relative overflow-x-clip font-sans text-slate-900 bg-gradient-to-br from-white via-[#F7F4FF] to-[#EFE9FF] antialiased">
+      <div className="min-h-screen w-full flex flex-col justify-between relative overflow-x-clip font-sans text-[#0F172A] bg-[#F4F7FA] antialiased">
         {/* Thanh Header Đăng nhập gọn chuẩn Desktop (64px) */}
-        <header className="relative z-30 w-full bg-white/95 backdrop-blur-xs border-b border-purple-100 shrink-0">
-          <div className="max-w-[1240px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+        <header className="relative z-30 w-full bg-white/95 backdrop-blur-xs border-b border-slate-200/90 shrink-0 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+          <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
               <img
                 src="/uth-logo.png"
                 alt="UTH"
@@ -2228,104 +2228,104 @@ export default function FacultyDashboard({
               />
               <span className="hidden sm:inline-block h-6 w-px bg-slate-200" />
               <div className="hidden sm:flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] flex items-center justify-center shadow-xs">
+                <div className="w-7 h-7 rounded-lg bg-[#2563EB] flex items-center justify-center shadow-xs">
                   <ShieldCheck className="w-4 h-4 text-white" />
                 </div>
-                <span className="text-[17px] font-extrabold text-[#1E1B4B]">UTH-TrustID</span>
+                <span className="text-[17px] font-bold text-[#0F172A]">UTH-TrustID</span>
               </div>
             </div>
 
             <button
               type="button"
               onClick={() => setShowLoginPage(false)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-[#F5F3FF] border border-purple-200 text-[#4C1D95] text-[13px] font-bold cursor-pointer transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-[#F4F7FA] border border-slate-200 text-[#0F172A] text-[13px] font-semibold cursor-pointer transition-colors shadow-2xs"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#6D28D9]" />
+              <ArrowLeft className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Quay về Trang chủ</span>
             </button>
           </div>
         </header>
 
-        {/* Nội dung Đăng nhập 2 cột vừa vặn 1 màn hình máy tính (không bị tràn dọc) */}
-        <main className="relative z-20 flex-1 w-full max-w-[1180px] mx-auto px-5 sm:px-8 py-6 lg:py-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
-          {/* Cột Trái (6 cột): Giới thiệu Trường UTH & Tiện ích 3D */}
-          <div className="lg:col-span-6 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EEFF] border border-[#E2D6FE] text-[#4C1D95] text-xs font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#6D28D9]" />
+        {/* Nội dung Đăng nhập 2 cột cân xứng chuẩn Desktop */}
+        <main className="relative z-20 flex-1 w-full max-w-[1160px] mx-auto px-5 sm:px-8 py-8 lg:py-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
+          {/* Cột Trái (6 cột): Giới thiệu Trường UTH & Khung ảnh 3D chuẩn tỷ lệ 16:10 */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1D4ED8] text-xs font-semibold">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>Cổng dành cho Giảng viên &amp; Quản trị viên UTH</span>
             </div>
 
             <div className="space-y-1.5">
-              <h2 className="text-2xl sm:text-[28px] xl:text-[30px] font-black text-[#1E1B4B] leading-tight m-0">
+              <h2 className="text-2xl sm:text-[28px] xl:text-[32px] font-extrabold text-[#0F172A] leading-tight m-0">
                 Điểm danh &amp; Quản lý Học thuật{' '}
-                <span className="text-[#6D28D9]">UTH-TrustID</span>
+                <span className="text-[#2563EB]">UTH-TrustID</span>
               </h2>
-              <p className="text-[13.5px] sm:text-[14px] text-slate-600 m-0 leading-relaxed">
+              <p className="text-[14px] text-slate-600 m-0 leading-relaxed">
                 Mở mã QR điểm danh nhanh trên giảng đường, theo dõi vị trí phòng học trực tiếp, cấp chứng nhận số và xuất bảng điểm chuyên cần rõ ràng.
               </p>
             </div>
 
-            {/* Khung ảnh Trường UTH hiệu ứng nghiêng 3D nhẹ nhàng */}
+            {/* Khung ảnh Trường UTH hiệu ứng nghiêng 3D chuẩn tỷ lệ 16:10 */}
             <Tilt3DCard
               maxTilt={5}
-              glareColor="rgba(255, 255, 255, 0.22)"
-              className="rounded-2xl overflow-hidden border border-purple-200/80 bg-white shadow-[0_12px_30px_rgba(109,40,217,0.1)]"
+              glareColor="rgba(37, 99, 235, 0.14)"
+              className="rounded-2xl overflow-hidden border border-slate-200/90 bg-white shadow-[0_14px_34px_rgba(15,23,42,0.1)]"
             >
-              <div className="relative h-[195px] sm:h-[215px] w-full overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <img
                   src="/uth-campus-banner.jpg"
                   alt="Trường Đại học Giao thông Vận tải TP.HCM (UTH)"
                   className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1E1B4B]/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-3">
                   <span className="text-xs sm:text-[13px] font-bold text-white">
                     Trường ĐH Giao thông Vận tải TP.HCM (UTH)
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/95 text-[#6D28D9] text-[11px] font-bold shrink-0">
+                  <span className="px-2.5 py-0.5 rounded-full bg-white/95 text-[#2563EB] text-[11px] font-semibold shrink-0">
                     Giảng viên &amp; Quản trị
                   </span>
                 </div>
               </div>
             </Tilt3DCard>
 
-            {/* 3 Thẻ tính năng cốt lõi dễ hiểu */}
+            {/* 3 Thẻ tính năng cốt lõi gọn đều */}
             <div className="grid grid-cols-3 gap-3">
-              <div className="p-2.5 rounded-xl bg-white border border-purple-100 shadow-2xs flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] flex items-center justify-center shrink-0">
-                  <IdCard className="w-4 h-4 text-[#6D28D9]" />
+              <div className="p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
+                  <IdCard className="w-4 h-4 text-[#2563EB]" />
                 </div>
-                <span className="text-xs font-bold text-[#1E1B4B] truncate">Định danh số</span>
+                <span className="text-xs font-semibold text-[#0F172A] truncate">Định danh số</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-white border border-purple-100 shadow-2xs flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] flex items-center justify-center shrink-0">
-                  <Fingerprint className="w-4 h-4 text-[#6D28D9]" />
+              <div className="p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
+                  <Fingerprint className="w-4 h-4 text-[#2563EB]" />
                 </div>
-                <span className="text-xs font-bold text-[#1E1B4B] truncate">Khóa Passkey</span>
+                <span className="text-xs font-semibold text-[#0F172A] truncate">Khóa Passkey</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-white border border-purple-100 shadow-2xs flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] flex items-center justify-center shrink-0">
-                  <GitBranch className="w-4 h-4 text-[#6D28D9]" />
+              <div className="p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
+                  <GitBranch className="w-4 h-4 text-[#10B981]" />
                 </div>
-                <span className="text-xs font-bold text-[#1E1B4B] truncate">Lưu vết Merkle</span>
+                <span className="text-xs font-semibold text-[#0F172A] truncate">Lưu vết Merkle</span>
               </div>
             </div>
           </div>
 
-          {/* Cột Phải (6 cột): Thẻ Đăng nhập Cân Đối */}
+          {/* Cột Phải (6 cột): Thẻ Đăng nhập Trắng Sắc Nét */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[430px] rounded-2xl bg-white border border-purple-100 shadow-[0_16px_42px_rgba(109,40,217,0.09)] p-6 sm:p-8 text-slate-900 uth-page-enter">
+            <div className="relative w-full max-w-[430px] rounded-2xl bg-white border border-slate-200/90 shadow-[0_18px_44px_-12px_rgba(15,23,42,0.12)] p-6 sm:p-8 text-[#0F172A] uth-page-enter">
               {/* Tiêu đề thẻ Đăng nhập */}
               <div className="flex flex-col items-center text-center space-y-1.5 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] flex items-center justify-center shadow-md shadow-purple-500/20">
+                <div className="w-11 h-11 rounded-xl bg-[#2563EB] flex items-center justify-center shadow-sm shadow-blue-600/25">
                   <ShieldCheck className="w-5 h-5 text-white" />
                 </div>
-                <div className="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-wider text-[#6D28D9] bg-[#F3EEFF] px-2.5 py-0.5 rounded-full">
+                <div className="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-wider text-[#2563EB] bg-blue-50 border border-blue-100 px-2.5 py-0.5 rounded-full">
                   <span>Giảng viên</span>
-                  <span className="text-purple-300">•</span>
+                  <span className="text-blue-300">•</span>
                   <span>Quản trị viên</span>
                 </div>
-                <h1 className="text-xl sm:text-[22px] font-extrabold text-[#1E1B4B] m-0 tracking-tight">
+                <h1 className="text-xl sm:text-[22px] font-bold text-[#0F172A] m-0 tracking-tight">
                   Đăng nhập hệ thống
                 </h1>
                 <p className="text-[13px] text-slate-500 m-0">
@@ -2342,12 +2342,12 @@ export default function FacultyDashboard({
               )}
 
               {loginHelperNotice && !authError && (
-                <div className="mb-3.5 p-3 rounded-xl bg-[#F5F3FF] border border-purple-200 text-[#4C1D95] text-xs leading-relaxed flex items-start justify-between gap-2">
+                <div className="mb-3.5 p-3 rounded-xl bg-blue-50 border border-blue-200 text-[#1E3A8A] text-xs leading-relaxed flex items-start justify-between gap-2">
                   <span>{loginHelperNotice}</span>
                   <button
                     type="button"
                     onClick={() => setLoginHelperNotice('')}
-                    className="text-[#6D28D9] hover:text-[#4C1D95] bg-transparent border-none cursor-pointer p-0 shrink-0"
+                    className="text-[#2563EB] hover:text-blue-800 bg-transparent border-none cursor-pointer p-0 shrink-0"
                   >
                     <X size={14} />
                   </button>
@@ -2369,10 +2369,10 @@ export default function FacultyDashboard({
                       setLoginForm({ ...loginForm, email: e.target.value });
                       if (authError) setAuthError('');
                     }}
-                    className={`w-full py-2.5 pl-10 pr-4 rounded-xl bg-slate-50 focus:bg-white border text-[13.5px] sm:text-[14px] text-slate-900 placeholder-slate-400 outline-none transition-all ${
+                    className={`w-full py-2.5 pl-10 pr-4 rounded-xl bg-[#F4F7FA] focus:bg-white border text-[13.5px] sm:text-[14px] text-[#0F172A] placeholder-slate-400 outline-none transition-all ${
                       focusedField === 'email'
-                        ? 'border-[#7C3AED] ring-3 ring-purple-500/15'
-                        : 'border-slate-200 hover:border-purple-300'
+                        ? 'border-[#2563EB] ring-3 ring-blue-500/15'
+                        : 'border-slate-200 hover:border-blue-300'
                     }`}
                     required
                   />
@@ -2391,17 +2391,17 @@ export default function FacultyDashboard({
                       setLoginForm({ ...loginForm, password: e.target.value });
                       if (authError) setAuthError('');
                     }}
-                    className={`w-full py-2.5 pl-10 pr-10 rounded-xl bg-slate-50 focus:bg-white border text-[13.5px] sm:text-[14px] text-slate-900 placeholder-slate-400 outline-none transition-all ${
+                    className={`w-full py-2.5 pl-10 pr-10 rounded-xl bg-[#F4F7FA] focus:bg-white border text-[13.5px] sm:text-[14px] text-[#0F172A] placeholder-slate-400 outline-none transition-all ${
                       focusedField === 'password'
-                        ? 'border-[#7C3AED] ring-3 ring-purple-500/15'
-                        : 'border-slate-200 hover:border-purple-300'
+                        ? 'border-[#2563EB] ring-3 ring-blue-500/15'
+                        : 'border-slate-200 hover:border-blue-300'
                     }`}
                     required
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 bg-transparent border-none cursor-pointer p-1"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0F172A] bg-transparent border-none cursor-pointer p-1"
                     title={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                   >
                     {showPassword ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
@@ -2413,7 +2413,7 @@ export default function FacultyDashboard({
                     <input
                       type="checkbox"
                       defaultChecked
-                      className="w-3.5 h-3.5 rounded border-slate-300 accent-[#6D28D9] cursor-pointer"
+                      className="w-3.5 h-3.5 rounded border-slate-300 accent-[#2563EB] cursor-pointer"
                     />
                     <span>Ghi nhớ đăng nhập</span>
                   </label>
@@ -2425,7 +2425,7 @@ export default function FacultyDashboard({
                         'Tài khoản thử nghiệm — Giảng viên: giangvien@uth.edu.vn | Quản trị viên: admin@uth.edu.vn | Mật khẩu chung: Admin@2026'
                       )
                     }
-                    className="text-xs font-semibold text-[#6D28D9] hover:text-[#4C1D95] hover:underline bg-transparent border-none cursor-pointer p-0"
+                    className="text-xs font-semibold text-[#2563EB] hover:text-blue-800 hover:underline bg-transparent border-none cursor-pointer p-0"
                   >
                     Tài khoản dùng thử?
                   </button>
@@ -2434,7 +2434,7 @@ export default function FacultyDashboard({
                 <button
                   type="submit"
                   disabled={loginLoading}
-                  className="group w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#5B21B6] via-[#6D28D9] to-[#7C3AED] hover:brightness-110 text-white font-bold text-[14.5px] shadow-md shadow-purple-600/20 active:scale-[0.985] transition-transform duration-150 cursor-pointer border-none inline-flex items-center justify-center gap-2 mt-1"
+                  className="group w-full py-3 px-5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-[14.5px] shadow-sm active:scale-[0.985] transition-all duration-150 cursor-pointer border-none inline-flex items-center justify-center gap-2 mt-1"
                 >
                   <span>{loginLoading ? 'Đang xác thực...' : 'Đăng nhập'}</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -2452,7 +2452,7 @@ export default function FacultyDashboard({
                       setAuthError('');
                       setLoginForm({ email: 'giangvien@uth.edu.vn', password: 'Admin@2026' });
                     }}
-                    className="py-1.5 px-2.5 rounded-lg bg-[#F5F3FF] hover:bg-purple-100 border border-purple-200 text-[#4C1D95] text-xs font-semibold cursor-pointer transition-colors"
+                    className="py-2 px-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#1D4ED8] text-xs font-semibold cursor-pointer transition-colors"
                   >
                     Giảng viên mẫu
                   </button>
@@ -2462,7 +2462,7 @@ export default function FacultyDashboard({
                       setAuthError('');
                       setLoginForm({ email: 'admin@uth.edu.vn', password: 'Admin@2026' });
                     }}
-                    className="py-1.5 px-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition-colors"
+                    className="py-2 px-2.5 rounded-xl bg-[#F4F7FA] hover:bg-slate-200/70 border border-slate-200 text-[#0F172A] text-xs font-semibold cursor-pointer transition-colors"
                   >
                     Quản trị viên mẫu
                   </button>
