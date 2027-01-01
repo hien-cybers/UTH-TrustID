@@ -1,12 +1,12 @@
 // src/utils/exportAttendanceReport.js - Xuất Báo cáo Điểm danh có Chữ ký số Lưu vết (.xlsx)
-import * as XLSX from 'xlsx';
 
 /**
  * Xuất danh sách điểm danh ra file Excel (.xlsx) chứa chữ ký số EIP-191 làm bằng chứng pháp lý không thể chối cãi
  * @param {Array} attendees - Danh sách sinh viên đã điểm danh
  * @param {Object} sessionInfo - Thông tin phiên học / phòng thi
  */
-export function exportAttendanceToExcel(attendees = [], sessionInfo = {}) {
+export async function exportAttendanceToExcel(attendees = [], sessionInfo = {}) {
+  const XLSX = await import('xlsx');
   const sessionId = sessionInfo?.id || sessionInfo?.sessionId || 'SES_UTH';
   const roomName = sessionInfo?.room || sessionInfo?.roomName || 'A2-301 (Lab ATTT)';
   const dateStr = new Date().toLocaleDateString('vi-VN').replace(/\//g, '-');

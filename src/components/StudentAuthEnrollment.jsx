@@ -1,5 +1,5 @@
 // src/components/StudentAuthEnrollment.jsx - Luồng Onboarding 2 Giai Đoạn (FIDO2 Claim & Gmail OTP Enrollment + Mở Khóa Hàng Ngày)
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ethers } from 'ethers';
 import { Lock, Fingerprint, Mail, CheckCircle2, RefreshCw } from 'lucide-react';
 import { smartFetch } from '../utils/backendUrl';
@@ -33,20 +33,11 @@ const getSafeSavedProfile = () => {
 
 export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = false }) {
   // Trạng thái đã kích hoạt trước đó hay chưa
-  const [isEnrolled, setIsEnrolled] = useState(() => {
-    if (forceEnroll) return false;
-    return localStorage.getItem('trustid_enrolled') === 'true';
-  });
+  const [enrolledFlag, setEnrolledFlag] = useState(() => localStorage.getItem('trustid_enrolled') === 'true');
+  const isEnrolled = !forceEnroll && enrolledFlag;
 
   // Dữ liệu kích hoạt lần đầu (Giai đoạn 1)
   const [step, setStep] = useState(1); // 1: Nhập MSSV, 2: Nhập OTP Email, 3: Xác nhận thông tin & Đặt PIN/FaceID, 4: Thành công
-
-  useEffect(() => {
-    if (forceEnroll) {
-      setIsEnrolled(false);
-      setStep(1);
-    }
-  }, [forceEnroll]);
   const [mssv, setMssv] = useState('2251120000');
   const [otp, setOtp] = useState('');
   const [setupPin, setSetupPin] = useState('123456');
@@ -313,7 +304,7 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
   const handleResetToStage1 = async () => {
     localStorage.removeItem('trustid_enrolled');
     await removeItem('uth_student_vc');
-    setIsEnrolled(false);
+    setEnrolledFlag(false);
     setStep(1);
     setOtp('');
     setErrorMsg('');

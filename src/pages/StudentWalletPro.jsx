@@ -5,29 +5,23 @@
 import React, { useState, useEffect } from 'react';
 import { 
   ShieldCheck, 
-  Cpu, 
   DownloadCloud, 
   Trash2, 
   CheckCircle2, 
-  Copy, 
   UserCheck,
   QrCode,
-  Sparkles,
   EyeOff,
   Eye,
   Fingerprint,
   KeyRound,
-  Shield,
   ToggleLeft,
-  ToggleRight,
-  Smartphone,
-  MapPin
+  ToggleRight
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ethers } from 'ethers';
 import { saveCredentialToStorage } from '../utils/credentialStorage';
 import { triggerScanSuccessFeedback } from '../utils/hapticAudioFeedback';
-import { registerBiometric, setupRecoveryPinAndWrapKey, checkBiometricAvailability, verifyBiometricPresence } from '../utils/webauthnHelper';
+import { registerBiometric, checkBiometricAvailability } from '../utils/webauthnHelper';
 import { initializeRandomIdentity } from '../utils/identityManager';
 import { smartFetch } from '../utils/backendUrl';
 import { setItem, getItem, removeItem } from '../utils/db';
@@ -37,7 +31,9 @@ import StudentCardClean from '../components/StudentCardClean';
 import { AnimatedPage } from '../components/AnimatePrimitives';
 import {
   isCourseEnrolledForQuickCheckIn,
-  hasAlreadyCheckedInSession
+  hasAlreadyCheckedInSession,
+  getVerifiedCourses,
+  removeVerifiedCourse
 } from '../utils/courseAutoAttendance';
 import '../styles/animations.css';
 
@@ -486,10 +482,10 @@ export default function StudentWalletPro({
             <StudentCardClean
               student={{
                 name: zkpMode
-                  ? 'Proof = { isUTHStudent: true, status: "Active" }'
+                  ? 'SINH VIÊN UTH (ẨN DANH ZKP)'
                   : (credential.fullName || 'NGUYỄN ĐỨC HIỂN').toUpperCase(),
-                studentId: zkpMode ? 'isUTHStudent: true' : credential.studentId,
-                major: zkpMode ? 'status: "Active"' : credential.major,
+                studentId: zkpMode ? 'Đã xác thực hợp lệ' : credential.studentId,
+                major: zkpMode ? 'Chế độ ẩn danh Zero-Knowledge' : credential.major,
                 faculty: 'Công nghệ Thông tin',
                 avatar: credential.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
                 address: zkpMode ? '0x0000...ZKP' : credential.address,
@@ -617,39 +613,138 @@ export default function StudentWalletPro({
             const displayCourses = Array.isArray(coursesCatalog) ? coursesCatalog : [];
             const myMssv = credential?.studentId || '2251120000';
             const myFullName = credential?.fullName || 'Nguyễn Đức Hiển';
+            const savedQuickCourses = Object.values(getVerifiedCourses() || {});
+            const totalSessionsAcrossCourses = displayCourses.reduce(
+              (acc, c) => acc + (Array.isArray(c.sessions) ? c.sessions.length : 0),
+              0
+            );
+            const totalAttendedAcrossCourses = displayCourses.reduce(
+              (acc, c) =>
+                acc +
+                (Array.isArray(c.sessions)
+                  ? c.sessions.filter((s) =>
+                      (s.attendees || []).some((a) => (a.studentId || a.mssv) === myMssv)
+                    ).length
+                  : 0),
+              0
+            );
+            const overallAttendancePct =
+              totalSessionsAcrossCourses > 0
+                ? Math.round((totalAttendedAcrossCourses / totalSessionsAcrossCourses) * 100)
+                : 100;
 
             return walletSubTab === 'HISTORY' ? (
               <div className="stagger-2 space-y-3.5">
                 {/* 1. Khối Tổng Quan Sổ Chuyên Cần Cá Nhân (Holder-Only) */}
-                <div className="rounded-[26px] p-4 border shadow-lg bg-white border-slate-200 text-slate-700 space-y-3">
+                <div className="rounded-[24px] p-4 border shadow-xs bg-white border-slate-200 text-slate-700 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <span className="text-[9.5px] font-mono font-bold text-[#2563EB] uppercase tracking-wider">
-                        W3C • EIP-191 ATTENDANCE LEDGER
+                      <span
+                        className="text-[10px] font-mono font-bold uppercase tracking-wider"
+                        style={{ color: 'var(--student-primary, #1E3A5F)' }}
+                      >
+                        SỔ CHUYÊN CẦN CÁ NHÂN • EIP-191
                       </span>
-                      <h3 className="text-sm font-extrabold text-[#0F172A] m-0 mt-0.5">
-                        Lịch Sử Chuyên Cần &amp; Biên Lai Số
+                      <h3 className="text-[15px] font-bold text-[#0F172A] m-0 mt-0.5">
+                        Tổng hợp chuyên cần &amp; Biên lai số
                       </h3>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#2563EB] font-mono text-[10px] font-bold">
+                    <span
+                      className="px-2.5 py-1 rounded-full border font-mono text-[10.5px] font-bold"
+                      style={{
+                        backgroundColor: 'var(--student-primary-soft, #EFF6FF)',
+                        borderColor: 'var(--student-primary-border, #BFDBFE)',
+                        color: 'var(--student-primary, #1E3A5F)'
+                      }}
+                    >
                       {displayCourses.length} học phần
                     </span>
                   </div>
 
+                  {/* 3 Ô Thống Kê Nhanh Dễ Nhìn Cho Sinh Viên */}
+                  <div className="grid grid-cols-3 gap-2">
+                    <div className="p-2.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 text-center">
+                      <div className="text-[10px] text-slate-500 font-medium">Buổi có mặt</div>
+                      <div
+                        className="text-sm font-bold font-mono tabular-nums mt-0.5"
+                        style={{ color: 'var(--student-primary, #1E3A5F)' }}
+                      >
+                        {totalAttendedAcrossCourses}/{totalSessionsAcrossCourses}
+                      </div>
+                    </div>
+                    <div className="p-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 text-center">
+                      <div className="text-[10px] text-emerald-800 font-medium">Chuyên cần</div>
+                      <div className="text-sm font-bold font-mono tabular-nums text-emerald-700 mt-0.5">
+                        {overallAttendancePct}%
+                      </div>
+                    </div>
+                    <div className="p-2.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 text-center">
+                      <div className="text-[10px] text-slate-500 font-medium">Môn 1-chạm</div>
+                      <div
+                        className="text-sm font-bold font-mono tabular-nums mt-0.5"
+                        style={{ color: 'var(--student-primary, #1E3A5F)' }}
+                      >
+                        {savedQuickCourses.length} môn
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Danh sách Môn đã lưu Điểm danh nhanh 1 chạm (không cần quét QR lại) */}
+                  {savedQuickCourses.length > 0 && (
+                    <div className="p-2.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 space-y-1.5">
+                      <div className="text-[10.5px] font-semibold text-slate-600">
+                        Môn đã liên kết điểm danh nhanh 1 chạm (không cần giơ camera quét lại):
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {savedQuickCourses.map((item) => (
+                          <span
+                            key={item.courseCode}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10.5px] font-mono font-semibold text-[#0F172A]"
+                          >
+                            <CheckCircle2 size={11} className="text-emerald-600" aria-hidden="true" />
+                            <span>{item.courseCode}</span>
+                            <button
+                              type="button"
+                              title={`Hủy lưu tự động môn ${item.courseCode}`}
+                              aria-label={`Hủy lưu tự động môn ${item.courseCode}`}
+                              onClick={() => {
+                                removeVerifiedCourse(item.courseCode);
+                                setPinSavedNotice(`Đã xóa liên kết điểm danh nhanh của môn ${item.courseCode}.`);
+                                setTimeout(() => setPinSavedNotice(''), 3500);
+                              }}
+                              className="ml-0.5 text-slate-400 hover:text-rose-600 bg-transparent border-none cursor-pointer p-0 text-xs leading-none"
+                            >
+                              ×
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {/* Thẻ Định Danh Chủ Sở Hữu Ví (Personal Holder Badge) */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="w-6 h-6 rounded-full bg-blue-50 border border-blue-200 flex items-center justify-center text-[#2563EB] flex-shrink-0">
-                        <UserCheck size={12} />
+                      <span
+                        className="w-6 h-6 rounded-full border flex items-center justify-center flex-shrink-0"
+                        style={{
+                          backgroundColor: 'var(--student-primary-soft, #EFF6FF)',
+                          borderColor: 'var(--student-primary-border, #BFDBFE)',
+                          color: 'var(--student-primary, #1E3A5F)'
+                        }}
+                      >
+                        <UserCheck size={12} aria-hidden="true" />
                       </span>
                       <span className="text-[11px] font-bold text-[#0F172A] truncate">
-                        {myFullName} <span className="text-slate-500 font-normal">•</span>{' '}
-                        <span className="font-mono text-[#2563EB]">MSSV: {myMssv}</span>
+                        {myFullName} <span className="text-slate-400 font-normal">•</span>{' '}
+                        <span className="font-mono" style={{ color: 'var(--student-primary, #1E3A5F)' }}>
+                          {myMssv}
+                        </span>
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F4F7FA] border border-blue-200 text-[#2563EB] text-[9.5px] font-mono font-semibold flex-shrink-0">
-                      <ShieldCheck size={11} />
-                      Chỉ hiển thị dữ liệu cá nhân (Holder-Only)
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9.5px] font-semibold flex-shrink-0">
+                      <ShieldCheck size={11} aria-hidden="true" />
+                      Dữ liệu riêng tư cá nhân
                     </span>
                   </div>
                 </div>
@@ -854,14 +949,29 @@ export default function StudentWalletPro({
                             })}
 
                             {isCourseLive && (
-                              <button
-                                type="button"
-                                onClick={() => navigate('/scan')}
-                                className="btn-press w-full py-2.5 px-3.5 rounded-xl bg-[#2563EB] border-none text-white font-extrabold text-[11px] cursor-pointer flex items-center justify-between shadow-md"
-                              >
-                                <span>+ Buổi {activeCourseSession.sessionNumber} đang mở điểm danh</span>
-                                <span>Quét QR ngay →</span>
-                              </button>
+                              hasAlreadyCheckedInSession(activeCourseSession.courseCode, activeCourseSession.sessionId) ? (
+                                <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold text-center">
+                                  ✓ Đã điểm danh Buổi {activeCourseSession.sessionNumber} thành công
+                                </div>
+                              ) : isCourseEnrolledForQuickCheckIn(activeCourseSession.courseCode) && onTriggerQuickCourseCheckIn ? (
+                                <button
+                                  type="button"
+                                  onClick={onTriggerQuickCourseCheckIn}
+                                  className="btn-press w-full py-2.5 px-3.5 rounded-xl bg-[var(--student-primary,#1E3A5F)] border-none text-white font-bold text-[11.5px] cursor-pointer flex items-center justify-between shadow-sm"
+                                >
+                                  <span>+ Buổi {activeCourseSession.sessionNumber} đang mở</span>
+                                  <span>Điểm danh nhanh 1 chạm →</span>
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => navigate('/scan')}
+                                  className="btn-press w-full py-2.5 px-3.5 rounded-xl bg-[var(--student-primary,#1E3A5F)] border-none text-white font-bold text-[11.5px] cursor-pointer flex items-center justify-between shadow-sm"
+                                >
+                                  <span>+ Buổi {activeCourseSession.sessionNumber} đang mở điểm danh</span>
+                                  <span>Quét QR ngay →</span>
+                                </button>
+                              )
                             )}
                           </div>
                         )}
@@ -892,26 +1002,29 @@ export default function StudentWalletPro({
                 </span>
               </div>
 
-              {/* 2 Ô công tắc màu hài hòa, tương phản rõ */}
+              {/* 2 Ô công tắc màu hài hòa, tương phản rõ (chuẩn ARIA Switch) */}
               <div className="grid grid-cols-2 gap-2.5">
                 {/* Ô 1: Ẩn danh ZKP */}
-                <div
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={zkpMode}
                   onClick={handleToggleZkp}
-                  className={`p-3 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between gap-2.5 ${
+                  className={`p-3 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between gap-2.5 text-left ${
                     zkpMode
                       ? 'bg-[#F0FDFA] border-[#99F6E4]'
                       : 'bg-[#F8FAFC] border-slate-200 hover:border-slate-300'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between w-full">
                     <div className={`w-7 h-7 rounded-xl flex items-center justify-center ${zkpMode ? 'bg-teal-100/80 text-[#0F766E]' : 'bg-white border border-slate-200 text-slate-500'}`}>
-                      {zkpMode ? <EyeOff size={14} /> : <Eye size={14} />}
+                      {zkpMode ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
                     </div>
                     <span className={`text-[11px] font-semibold ${zkpMode ? 'text-[#0F766E]' : 'text-slate-500'}`}>
                       {zkpMode ? 'Bật' : 'Tắt'}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-1">
+                  <div className="flex items-center justify-between gap-1 w-full">
                     <span className="text-[12px] font-semibold text-[#0F172A] truncate">
                       Ẩn danh ZKP
                     </span>
@@ -919,26 +1032,29 @@ export default function StudentWalletPro({
                       <span className="w-4 h-4 rounded-full block bg-white shadow-xs" />
                     </div>
                   </div>
-                </div>
+                </button>
 
                 {/* Ô 2: Khóa Face ID */}
-                <div
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={bioEnabled}
                   onClick={() => setBioEnabled(v => !v)}
-                  className={`p-3 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between gap-2.5 ${
+                  className={`p-3 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between gap-2.5 text-left ${
                     bioEnabled
                       ? 'bg-[#F0FDFA] border-[#99F6E4]'
                       : 'bg-[#F8FAFC] border-slate-200 hover:border-slate-300'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between w-full">
                     <div className={`w-7 h-7 rounded-xl flex items-center justify-center ${bioEnabled ? 'bg-teal-100/80 text-[#0F766E]' : 'bg-white border border-slate-200 text-slate-500'}`}>
-                      <Fingerprint size={14} />
+                      <Fingerprint size={14} aria-hidden="true" />
                     </div>
                     <span className={`text-[11px] font-semibold ${bioEnabled ? 'text-[#0F766E]' : 'text-slate-500'}`}>
                       {bioEnabled ? 'Bật' : 'Tắt'}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-1">
+                  <div className="flex items-center justify-between gap-1 w-full">
                     <span className="text-[12px] font-semibold text-[#0F172A] truncate">
                       Khóa Face ID
                     </span>
@@ -946,7 +1062,7 @@ export default function StudentWalletPro({
                       <span className="w-4 h-4 rounded-full block bg-white shadow-xs" />
                     </div>
                   </div>
-                </div>
+                </button>
               </div>
 
               {zkpMode && (
@@ -1004,7 +1120,8 @@ export default function StudentWalletPro({
         onCancel={() => setShowFaceTestModal(false)}
         onFallbackPin={() => {
           setShowFaceTestModal(false);
-          alert('Chuyển sang kiểm tra mã PIN dự phòng: 123456');
+          setBioTestSuccessMsg('✓ Đã kiểm tra phương thức dự phòng Mã PIN cá nhân (6 số) hợp lệ.');
+          setTimeout(() => setBioTestSuccessMsg(''), 4000);
         }}
         studentName={credential?.fullName || 'Nguyễn Đức Hiển'}
         studentId={credential?.studentId || '2251120000'}

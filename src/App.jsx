@@ -1,25 +1,27 @@
 // src/App.jsx - UTH-TrustID Native Mobile App (Isolated Holder Node - Sinh Viên, Safe Area Tai Thỏ & Global Fault-Tolerant Spot-Check 60s)
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, Suspense, lazy } from 'react';
 import { createPortal } from 'react-dom';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { io } from 'socket.io-client';
 
 import SplashScreen from './components/SplashScreen';
 import StudentWalletPro from './pages/StudentWalletPro';
-import ScanPage from './pages/ScanPage';
-import ServicePortal from './pages/ServicePortal';
 import MobileNavigation from './components/MobileNavigation';
 import LiveClock from './components/LiveClock';
 import StudentAuthEnrollment from './components/StudentAuthEnrollment';
 import FaceIDModal from './components/FaceIDModal';
-import StudentThemeTuner from './components/StudentThemeTuner';
 import QuickCourseCheckInModal from './components/QuickCourseCheckInModal';
 import { loadStudentTheme, applyStudentTheme } from './utils/studentThemeTuner';
 import {
   markCourseAttendanceVerified,
   isCourseEnrolledForQuickCheckIn,
-  hasAlreadyCheckedInSession
+  hasAlreadyCheckedInSession,
+  getActiveStudentProfile
 } from './utils/courseAutoAttendance';
+
+const ScanPage = lazy(() => import('./pages/ScanPage'));
+const ServicePortal = lazy(() => import('./pages/ServicePortal'));
+const StudentThemeTuner = lazy(() => import('./components/StudentThemeTuner'));
 import { useAutoLock } from './hooks/useAutoLock';
 import { preWarmGPS, getSmoothedGpsPosition } from './utils/gpsDriftFilter';
 import { toggleTheme as applyRootTheme } from './utils/theme';
@@ -53,6 +55,12 @@ export default function App() {
   useEffect(() => {
     applyRootTheme();
     applyStudentTheme(loadStudentTheme());
+    // Preload các tab phụ lúc rảnh rỗi (Idle Time) để chuyển tab mượt 0ms
+    const preloadTimer = setTimeout(() => {
+      import('./pages/ScanPage').catch(() => {});
+      import('./pages/ServicePortal').catch(() => {});
+    }, 900);
+    return () => clearTimeout(preloadTimer);
   }, []);
 
   useEffect(() => {
@@ -116,18 +124,25 @@ export default function App() {
   const [showGlobalSpotFaceId, setShowGlobalSpotFaceId] = useState(false);
   const [spotVerifiedNotice, setSpotVerifiedNotice] = useState('');
   const globalSocketRef = useRef(null);
-  const studentIdentityRef = useRef({ studentId: '2251120000', fullName: 'Nguyễn Đức Hiển' });
+  const studentIdentityRef = useRef(getActiveStudentProfile());
   const completedSpotChallengesRef = useRef(new Set());
   const activeSpotChallengeRef = useRef('');
 
-  // Nạp thông tin sinh viên từ IndexedDB để đối soát allowedStudents
+  // Nạp thông tin sinh viên từ localStorage & IndexedDB để đối soát allowedStudents
   useEffect(() => {
+    const savedProf = getActiveStudentProfile();
+    if (savedProf?.studentId) {
+      studentIdentityRef.current = {
+        studentId: savedProf.studentId,
+        fullName: savedProf.fullName || 'Nguyễn Đức Hiển'
+      };
+    }
     getItem('uth_student_vc')
       .then((vc) => {
         if (vc?.studentId) {
           studentIdentityRef.current = {
             studentId: vc.studentId,
-            fullName: vc.fullName || 'Nguyễn Đức Hiển'
+            fullName: vc.fullName || savedProf.fullName || 'Nguyễn Đức Hiển'
           };
         }
       })
@@ -819,34 +834,20 @@ export default function App() {
                 onClick={() => setShowThemeTuner(true)}
                 title="Tinh chỉnh màu giao diện"
                 aria-label="Tinh chỉnh màu giao diện"
-                className="btn-press bg-slate-100 hover:bg-slate-200 border border-slate-200"
-                style={{
-                  padding: '5px 8px',
-                  borderRadius: '12px',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--student-primary, #1E3A5F)'
-                }}
+                className="btn-press w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center cursor-pointer transition-colors"
+                style={{ color: 'var(--student-primary, #1E3A5F)' }}
               >
-                <Palette size={13} />
+                <Palette size={15} aria-hidden="true" />
               </button>
 
               <button
+                type="button"
                 onClick={handleLockSession}
-                title="Khóa phiên bảo mật ngay (Test Auto-Lock / PIN 123456)"
-                className="btn-press bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[#0F172A]"
-                style={{
-                  padding: '5px 8px',
-                  borderRadius: '12px',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
-                }}
+                title="Khóa phiên bảo mật ngay"
+                aria-label="Khóa phiên bảo mật"
+                className="btn-press w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[#0F172A] flex items-center justify-center cursor-pointer transition-colors"
               >
-                <Lock size={12} />
+                <Lock size={14} aria-hidden="true" />
               </button>
 
               <span
@@ -933,8 +934,8 @@ export default function App() {
 
         {/* Thông báo hoàn tất Spot-check toàn cục */}
         {spotVerifiedNotice && (
-          <div className="mx-3 mt-2 p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-600 text-xs font-bold flex items-center gap-2">
-            <CheckCircle2 size={15} className="text-emerald-500 flex-shrink-0" />
+          <div role="status" aria-live="polite" className="mx-3 mt-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center gap-2">
+            <CheckCircle2 size={15} className="text-emerald-600 flex-shrink-0" aria-hidden="true" />
             <span>{spotVerifiedNotice}</span>
           </div>
         )}
@@ -944,6 +945,7 @@ export default function App() {
           className="mobile-scroll-body text-[#0F172A] transition-colors duration-200"
           style={{ backgroundColor: 'var(--student-surface, #F4F7FA)' }}
         >
+          <Suspense fallback={<div className="p-6 text-center text-xs text-slate-500">Đang tải...</div>}>
           <Routes>
             {/* 1. VAI TRÒ HOLDER - SINH VIÊN (/student & /wallet) */}
             <Route path="/" element={<Navigate to="/student" replace />} />
@@ -988,6 +990,10 @@ export default function App() {
                   coursesCatalog={coursesCatalog}
                   spotCheckState={spotCheckState}
                   onTriggerSpotCheckFaceID={handleTriggerSpotCheckFaceID}
+                  onTriggerQuickCourseCheckIn={() => {
+                    setQuickCheckInError('');
+                    setShowQuickCheckInFaceId(true);
+                  }}
                 />
               }
             />
@@ -1015,6 +1021,7 @@ export default function App() {
 
             <Route path="*" element={<Navigate to="/wallet" replace />} />
           </Routes>
+          </Suspense>
         </main>
 
         {/* Thanh Điều Hướng Dưới Cùng Dành Riêng Cho Sinh Viên (Holder Node) */}
@@ -1213,12 +1220,16 @@ export default function App() {
       />
 
       {/* Bộ tinh chỉnh màu giao diện trực tiếp */}
-      <StudentThemeTuner
-        isOpen={showThemeTuner}
-        onClose={() => setShowThemeTuner(false)}
-        theme={studentTheme}
-        onThemeChange={setStudentTheme}
-      />
+      {showThemeTuner && (
+        <Suspense fallback={null}>
+          <StudentThemeTuner
+            isOpen={showThemeTuner}
+            onClose={() => setShowThemeTuner(false)}
+            theme={studentTheme}
+            onThemeChange={setStudentTheme}
+          />
+        </Suspense>
+      )}
       </BrowserRouter>
     </div>
   );

@@ -72,16 +72,16 @@ export default function PortalLoginScreen({
     setSelectedRole(role);
     setLocalError('');
     if (authError) setAuthError('');
-    if (
+    const targetMail = role === 'ADMIN' ? 'admin@uth.edu.vn' : 'giangvien@uth.edu.vn';
+    const shouldReplaceEmail =
       !loginForm.email ||
       loginForm.email === 'giangvien@uth.edu.vn' ||
-      loginForm.email === 'admin@uth.edu.vn'
-    ) {
-      setLoginForm({
-        ...loginForm,
-        email: role === 'ADMIN' ? 'admin@uth.edu.vn' : 'giangvien@uth.edu.vn'
-      });
-    }
+      loginForm.email === 'admin@uth.edu.vn';
+    setLoginForm({
+      ...loginForm,
+      email: shouldReplaceEmail ? targetMail : loginForm.email,
+      password: loginForm.password || 'Admin@2026'
+    });
   };
 
   const handleSendOtp = () => {
@@ -376,11 +376,35 @@ export default function PortalLoginScreen({
 
             {/* Login Form */}
             <form onSubmit={handleFormSubmit} className="space-y-4">
+              {/* Điền nhanh tài khoản mẫu 1 chạm cho Giảng viên / Quản trị viên */}
+              <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200/80 text-xs">
+                <span className="text-slate-500 font-medium truncate">
+                  Tài khoản mẫu ({selectedRole === 'ADMIN' ? 'Quản trị' : 'Giảng viên'}):
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoginForm({
+                      email: roleEmail,
+                      password: 'Admin@2026'
+                    });
+                    setLocalError('');
+                    if (authError) setAuthError('');
+                  }}
+                  className="font-semibold text-[#2563EB] hover:text-blue-800 bg-transparent border-none cursor-pointer p-0 shrink-0"
+                >
+                  Điền nhanh 1 chạm
+                </button>
+              </div>
+
               {/* Email Input */}
               <div className="relative">
-                <Mail className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Mail className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                 <input
                   type="email"
+                  name="email"
+                  aria-label="Email công vụ UTH"
+                  spellCheck={false}
                   autoComplete="username"
                   value={loginForm.email}
                   onChange={(e) => {
@@ -396,9 +420,11 @@ export default function PortalLoginScreen({
 
               {/* Password / PIN Input */}
               <div className="relative">
-                <Lock className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  aria-label="Mật khẩu hoặc Mã PIN"
                   autoComplete="current-password"
                   value={loginForm.password}
                   onChange={(e) => {
@@ -427,9 +453,12 @@ export default function PortalLoginScreen({
               {/* OTP Row */}
               <div className="grid grid-cols-12 gap-3">
                 <div className="col-span-8 relative">
-                  <Shield className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Shield className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                   <input
                     type="text"
+                    name="otp"
+                    aria-label="Mã xác thực OTP 6 số"
+                    spellCheck={false}
                     inputMode="numeric"
                     maxLength={6}
                     value={otpInput}

@@ -1,5 +1,5 @@
 // src/components/FacultyDashboard.jsx - Web Command Center dành cho Giảng viên & Quản trị viên (Stage QR Laser, Google Maps Live View, IDS Audit, Spot-Check 60s, CSV Export & Root Admin Merkle/Revoke)
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
 import { io } from 'socket.io-client';
 import {
@@ -40,10 +40,15 @@ import { getSocketUrl, smartFetch, retargetSocket, SERVER_URL } from '../utils/b
 import { generateMerkleCredentials } from '../utils/merkleHelper';
 import { saveCredentialToStorage } from '../utils/credentialStorage';
 import { toggleTheme } from '../utils/theme';
-import GoogleMapsLiveView from './GoogleMapsLiveView';
-import FacultyPortalView from './FacultyPortalView';
-import AdminPortalView from './AdminPortalView';
 import PortalLoginScreen from './PortalLoginScreen';
+import {
+  computeSessionPinFromNonce,
+  formatSessionPinDisplay
+} from '../utils/courseAutoAttendance';
+
+const GoogleMapsLiveView = lazy(() => import('./GoogleMapsLiveView'));
+const FacultyPortalView = lazy(() => import('./FacultyPortalView'));
+const AdminPortalView = lazy(() => import('./AdminPortalView'));
 
 export default function FacultyDashboard({
   initialMode = 'FACULTY' // 'FACULTY' | 'ADMIN'
@@ -957,6 +962,10 @@ export default function FacultyDashboard({
   useEffect(() => {
     if (staffRole !== 'FACULTY' || !isCreated || activeTab !== 'STAGE') return undefined;
     const handleStageKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsProjectorFullscreen(false);
+        return;
+      }
       const tag = String(e.target?.tagName || '').toUpperCase();
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) {
         return;
@@ -2229,6 +2238,7 @@ export default function FacultyDashboard({
   if (staffRole === 'FACULTY') {
     return (
       <>
+        <Suspense fallback={<div className="min-h-screen bg-[#F4F7FA] flex items-center justify-center text-sm font-semibold text-[#1E3A5F]">Đang tải Cổng Giảng viên...</div>}>
         <FacultyPortalView
           facultyUser={facultyUser}
           courses={courses}
@@ -2268,6 +2278,7 @@ export default function FacultyDashboard({
           simulatingAttack={simulatingAttack}
           handleExportCSV={handleExportCSV}
           handleExportSemesterCSV={handleExportSemesterCSV}
+          handleManualCheckInStudent={handleManualCheckInStudent}
           setShowManualCheckInModal={setShowManualCheckInModal}
           setManualCheckInContext={setManualCheckInContext}
           setCourseToDelete={setCourseToDelete}
@@ -2276,6 +2287,7 @@ export default function FacultyDashboard({
           statusBannerMsg={statusBannerMsg}
           setStatusBannerMsg={setStatusBannerMsg}
         />
+        </Suspense>
 
         {/* Hộp thoại Xác nhận Xóa Lớp Học Phần */}
         {courseToDelete && (
@@ -2311,42 +2323,110 @@ export default function FacultyDashboard({
           </div>
         )}
 
-        {/* Chế độ Toàn Màn Chiếu Hội Trường 500x500px */}
+        {/* Chế độ Toàn Màn Chiếu Hội Trường Đồng Bộ QR + Mã PIN 6 Số + Điều Khiển Nhanh */}
         {isProjectorFullscreen && (
-          <div className="fixed inset-0 z-50 bg-[#0F294E]/97 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-white">
-            <div className="w-full max-w-4xl flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-white/15">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Màn chiếu điểm danh hội trường"
+            className="fixed inset-0 z-50 bg-[#0F294E]/97 backdrop-blur-xl flex flex-col items-center justify-center p-5 sm:p-8 text-white"
+          >
+            <div className="w-full max-w-5xl flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-white/15">
               <div>
-                <span className="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-sky-200 text-xs font-semibold">
-                  MÀN CHIẾU HỘI TRƯỜNG • {rotateInterval}s
-                </span>
-                <h2 className="text-xl sm:text-2xl font-bold text-white mt-2 mb-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-sky-200 text-xs font-semibold">
+                    MÀN CHIẾU GIẢNG ĐƯỜNG • XOAY MÃ {rotateInterval}s
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-semibold">
+                    {sessionConfig.networkMode === 'CAMPUS_WIFI' ? 'Wi-Fi Trường (UTH)' : 'Mạng tự do (4G/5G)'} • R ≤ {sessionConfig.maxRadiusMeters || 35}m
+                  </span>
+                </div>
+                <h2 className="font-academic text-xl sm:text-3xl font-bold text-white mt-2 mb-0">
                   {sessionConfig.courseCode || 'CT101'} —{' '}
-                  {sessionConfig.courseName || 'Trí tuệ nhân tạo'}
+                  {sessionConfig.courseName || 'Trí tuệ nhân tạo'} (Phòng {sessionConfig.room || 'A2-301'})
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={() => setIsProjectorFullscreen(false)}
-                className="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm cursor-pointer border-none"
-              >
-                Đóng toàn màn chiếu
-              </button>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleInstantRotateNonce}
+                  className="px-4 py-2.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm cursor-pointer inline-flex items-center gap-1.5"
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  <span>Đổi mã [R]</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleTriggerSpotCheck('ALL')}
+                  disabled={spotCheckState?.active}
+                  className="px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white font-bold text-sm cursor-pointer border-none inline-flex items-center gap-1.5"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>{spotCheckState?.active ? `Hậu kiểm (${spotCheckState.countdown}s)` : 'Hậu kiểm 60s'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsProjectorFullscreen(false)}
+                  className="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-semibold text-sm cursor-pointer border-none"
+                >
+                  Thu nhỏ [ESC]
+                </button>
+              </div>
             </div>
 
-            <div className="p-6 bg-white rounded-3xl shadow-2xl border-4 border-blue-400 flex flex-col items-center">
-              <QRCodeCanvas
-                value={qrPayloadString || `UTH_ID:${sessionId || 'SES_CT101'}:${currentNonce}`}
-                size={420}
-                level="M"
-                includeMargin={false}
-              />
-              <div className="mt-4 flex items-center gap-3">
-                <span className="px-3.5 py-1 rounded-full bg-[#2563EB] text-white font-mono text-xs font-bold">
-                  ⏱ {timerProgress}s
-                </span>
-                <span className="font-mono text-sm font-bold text-slate-900">
-                  {currentNonce}
-                </span>
+            <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              {/* Cột Trái: Mã QR Lớn Sắc Nét */}
+              <div className="lg:col-span-7 p-6 sm:p-8 bg-white rounded-3xl shadow-2xl border-4 border-blue-400 flex flex-col items-center">
+                <div className="relative">
+                  <QRCodeCanvas
+                    value={qrPayloadString || `UTH_ID:${sessionId || 'SES_CT101'}:${currentNonce}`}
+                    size={380}
+                    level="H"
+                    includeMargin={false}
+                    style={{ width: '100%', height: 'auto', maxWidth: '380px' }}
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 shadow-sm">
+                      <img src="/uth-logo.png" alt="UTH" className="h-5 w-auto object-contain" />
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                  <span className="px-4 py-1.5 rounded-full bg-[#2563EB] text-white font-mono text-sm font-bold tabular-nums">
+                    ⏱ Tự đổi sau {timerProgress}s
+                  </span>
+                  <span className="font-mono text-sm font-bold text-slate-800">
+                    Nonce: {currentNonce}
+                  </span>
+                </div>
+              </div>
+
+              {/* Cột Phải: Mã PIN 6 Số Cho Sinh Viên Ngồi Xa / Hỏng Camera + Sĩ Số Trực Tiếp */}
+              <div className="lg:col-span-5 flex flex-col gap-4">
+                <div className="p-6 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md text-center space-y-2">
+                  <div className="text-xs font-bold uppercase tracking-widest text-sky-200">
+                    Mã PIN dự phòng (Nhập trên App Sinh viên)
+                  </div>
+                  <div className="text-4xl sm:text-5xl font-mono font-extrabold tracking-[0.18em] text-white tabular-nums py-2">
+                    {formatSessionPinDisplay(computeSessionPinFromNonce(currentNonce))}
+                  </div>
+                  <p className="text-xs text-slate-200 m-0">
+                    Sinh viên ngồi cuối giảng đường hoặc hỏng camera có thể mở mục <strong>Quét QR → Nhập PIN</strong> để điểm danh.
+                  </p>
+                </div>
+
+                <div className="p-6 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md space-y-3">
+                  <div className="flex items-center justify-between text-sm font-semibold">
+                    <span className="text-sky-100">Sinh viên đã xác thực hiện diện</span>
+                    <span className="text-2xl font-mono font-extrabold text-emerald-300 tabular-nums">
+                      {attendees.length} SV
+                    </span>
+                  </div>
+                  <div className="text-xs text-slate-300 leading-relaxed">
+                    Yêu cầu: Đã kích hoạt Ví Định Danh Sinh Viên • Face ID / Passkey FIDO2 • Trong bán kính Geofence ≤ {sessionConfig.maxRadiusMeters || 35}m.
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -2432,41 +2512,43 @@ export default function FacultyDashboard({
 
   if (staffRole === 'ADMIN') {
     return (
-      <AdminPortalView
-        adminStats={adminStats}
-        adminStatusMsg={adminStatusMsg}
-        setAdminStatusMsg={setAdminStatusMsg}
-        batchJson={batchJson}
-        setBatchJson={setBatchJson}
-        issuanceMode={issuanceMode}
-        setIssuanceMode={setIssuanceMode}
-        newBatchStudent={newBatchStudent}
-        setNewBatchStudent={setNewBatchStudent}
-        handleAddStudentToBatch={handleAddStudentToBatch}
-        handleRemoveStudentFromBatch={handleRemoveStudentFromBatch}
-        handleLoadPresetBatch={handleLoadPresetBatch}
-        handleAdminIssueMerkleBatch={handleAdminIssueMerkleBatch}
-        selectedMerkleLeafIdx={selectedMerkleLeafIdx}
-        setSelectedMerkleLeafIdx={setSelectedMerkleLeafIdx}
-        revokeAddressInput={revokeAddressInput}
-        setRevokeAddressInput={setRevokeAddressInput}
-        revokedKeysList={revokedKeysList}
-        handleAdminRevokeWallet={handleAdminRevokeWallet}
-        handleAdminUnrevokeWallet={handleAdminUnrevokeWallet}
-        deviceSearchQuery={deviceSearchQuery}
-        setDeviceSearchQuery={setDeviceSearchQuery}
-        deviceStatusFilter={deviceStatusFilter}
-        setDeviceStatusFilter={setDeviceStatusFilter}
-        securityAlerts={securityAlerts}
-        fetchAdminAuditLogs={fetchAdminAuditLogs}
-        handleExportAuditLogsCSV={handleExportAuditLogsCSV}
-        handleSimulateAttack={handleSimulateAttack}
-        simulatingAttack={simulatingAttack}
-        handleQuickSwitchAccount={handleQuickSwitchAccount}
-        handleLogout={handleLogout}
-        defaultEnrolledRoster={DEFAULT_ENROLLED_ROSTER}
-        presetBatchWallets={PRESET_BATCH_WALLETS}
-      />
+      <Suspense fallback={<div className="min-h-screen bg-[#F4F7FA] flex items-center justify-center text-sm font-semibold text-[#1E3A5F]">Đang tải Cổng Quản trị...</div>}>
+        <AdminPortalView
+          adminStats={adminStats}
+          adminStatusMsg={adminStatusMsg}
+          setAdminStatusMsg={setAdminStatusMsg}
+          batchJson={batchJson}
+          setBatchJson={setBatchJson}
+          issuanceMode={issuanceMode}
+          setIssuanceMode={setIssuanceMode}
+          newBatchStudent={newBatchStudent}
+          setNewBatchStudent={setNewBatchStudent}
+          handleAddStudentToBatch={handleAddStudentToBatch}
+          handleRemoveStudentFromBatch={handleRemoveStudentFromBatch}
+          handleLoadPresetBatch={handleLoadPresetBatch}
+          handleAdminIssueMerkleBatch={handleAdminIssueMerkleBatch}
+          selectedMerkleLeafIdx={selectedMerkleLeafIdx}
+          setSelectedMerkleLeafIdx={setSelectedMerkleLeafIdx}
+          revokeAddressInput={revokeAddressInput}
+          setRevokeAddressInput={setRevokeAddressInput}
+          revokedKeysList={revokedKeysList}
+          handleAdminRevokeWallet={handleAdminRevokeWallet}
+          handleAdminUnrevokeWallet={handleAdminUnrevokeWallet}
+          deviceSearchQuery={deviceSearchQuery}
+          setDeviceSearchQuery={setDeviceSearchQuery}
+          deviceStatusFilter={deviceStatusFilter}
+          setDeviceStatusFilter={setDeviceStatusFilter}
+          securityAlerts={securityAlerts}
+          fetchAdminAuditLogs={fetchAdminAuditLogs}
+          handleExportAuditLogsCSV={handleExportAuditLogsCSV}
+          handleSimulateAttack={handleSimulateAttack}
+          simulatingAttack={simulatingAttack}
+          handleQuickSwitchAccount={handleQuickSwitchAccount}
+          handleLogout={handleLogout}
+          defaultEnrolledRoster={DEFAULT_ENROLLED_ROSTER}
+          presetBatchWallets={PRESET_BATCH_WALLETS}
+        />
+      </Suspense>
     );
   }
 

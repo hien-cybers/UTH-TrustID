@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, Suspense, lazy } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
 import {
   Home,
@@ -38,8 +38,13 @@ import {
   ArrowRight,
   X
 } from 'lucide-react';
-import GoogleMapsLiveView from './GoogleMapsLiveView';
 import { exportAttendanceToExcel } from '../utils/exportAttendanceReport';
+import {
+  computeSessionPinFromNonce,
+  formatSessionPinDisplay
+} from '../utils/courseAutoAttendance';
+
+const GoogleMapsLiveView = lazy(() => import('./GoogleMapsLiveView'));
 import {
   SlidingIndicator,
   AnimatedToast,
@@ -269,6 +274,7 @@ export default function FacultyPortalView({
   simulatingAttack,
   handleExportCSV,
   handleExportSemesterCSV,
+  handleManualCheckInStudent,
   setShowManualCheckInModal,
   setManualCheckInContext,
   setCourseToDelete,
@@ -577,7 +583,7 @@ export default function FacultyPortalView({
   }, [attendees, studentRecords]);
 
   // Xuất file Excel (.xlsx) chuẩn khảo thí có chữ ký số EIP-191
-  const handleExportNativeExcel = () => {
+  const handleExportNativeExcel = async () => {
     try {
       const exportRows = combinedResultsRoster.map((r, idx) => ({
         mssv: r.studentId,
@@ -597,7 +603,7 @@ export default function FacultyPortalView({
         merkleVerified: r.isPresent
       }));
 
-      const fileName = exportAttendanceToExcel(exportRows, {
+      const fileName = await exportAttendanceToExcel(exportRows, {
         id: sessionId || activeCourseObj?.courseCode || 'CT101',
         room: activeCourseObj?.room || sessionConfig?.roomName || 'Phòng B2.04'
       });
@@ -1064,7 +1070,7 @@ export default function FacultyPortalView({
                           <th className="font-semibold">Tên lớp học</th>
                           <th className="font-semibold text-center">Số SV</th>
                           <th className="font-semibold">Lịch học</th>
-                          <th className="font-semibold text-center">Xem</th>
+                          <th className="font-semibold text-right">Điểm danh nhanh</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
@@ -1085,15 +1091,32 @@ export default function FacultyPortalView({
                             <td className="text-slate-500 whitespace-nowrap">
                               {c.schedule || 'Thứ 2, 08:00 – 10:00'}
                             </td>
-                            <td className="text-center">
-                              <button
-                                type="button"
-                                title="Xem & điểm danh lớp này"
-                                onClick={() => handleOpenCreateSessionScreen(c)}
-                                className="w-9 h-9 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] border-none cursor-pointer inline-flex items-center justify-center transition-colors"
-                              >
-                                <Eye className="w-4 h-4" />
-                              </button>
+                            <td className="text-right whitespace-nowrap">
+                              <div className="inline-flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  title="Mở ngay mã QR điểm danh 1 chạm"
+                                  onClick={() => {
+                                    setSelectedCourseForView(c);
+                                    handleCreateNewSession(c);
+                                    setSidebarTab('LIVE_SESSION');
+                                    setLiveStageToolTab('QR');
+                                  }}
+                                  className="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold border-none cursor-pointer inline-flex items-center gap-1.5 transition-colors"
+                                >
+                                  <QrCode className="w-3.5 h-3.5" />
+                                  <span>Mở QR</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  title="Tùy chỉnh cấu hình phiên điểm danh"
+                                  aria-label={`Tùy chỉnh phiên lớp ${c.courseCode}`}
+                                  onClick={() => handleOpenCreateSessionScreen(c)}
+                                  className="w-9 h-9 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#2563EB] border-none cursor-pointer inline-flex items-center justify-center transition-colors"
+                                >
+                                  <Eye className="w-4 h-4" />
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         ))}
@@ -2096,26 +2119,36 @@ export default function FacultyPortalView({
                               <div className="text-xs font-medium text-slate-500">
                                 Xoay mã Nonce ({rotateInterval}s)
                               </div>
-                              <div className="px-4 py-2.5 rounded-xl bg-[#F4F7FA] border border-slate-200/90 space-y-0.5">
+                              <div className="px-4 py-2.5 rounded-xl bg-[#F4F7FA] border border-slate-200/90 space-y-1">
                                 <div className="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">
-                                  Mã PIN dự phòng (6 số)
+                                  Mã PIN dự phòng (Đồng bộ App SV)
                                 </div>
-                                <div className="text-xl font-mono font-bold text-[#0F172A] tracking-[0.2em] tabular-nums">
-                                  {(() => {
-                                    const s = String(currentNonce || '849201');
-                                    let h = 0;
-                                    for (let i = 0; i < s.length; i += 1) {
-                                      h = (h * 31 + s.charCodeAt(i)) % 900000;
-                                    }
-                                    const pin = String(100000 + Math.abs(h)).padStart(6, '0');
-                                    return `${pin.slice(0, 3)} ${pin.slice(3)}`;
-                                  })()}
+                                <div className="flex items-center justify-center gap-2">
+                                  <span className="text-xl font-mono font-bold text-[#0F172A] tracking-[0.2em] tabular-nums">
+                                    {formatSessionPinDisplay(computeSessionPinFromNonce(currentNonce))}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    title="Sao chép Mã PIN 6 số"
+                                    onClick={() => {
+                                      const pin = computeSessionPinFromNonce(currentNonce);
+                                      navigator.clipboard?.writeText(pin).catch(() => {});
+                                      showToast(`✓ Đã sao chép Mã PIN phòng học: ${formatSessionPinDisplay(pin)}`);
+                                    }}
+                                    className="px-2 py-0.5 rounded-md bg-white hover:bg-blue-50 border border-slate-200 text-[10.5px] font-semibold text-[#2563EB] cursor-pointer"
+                                  >
+                                    Chép
+                                  </button>
                                 </div>
                                 <div className="text-[10.5px] text-slate-500">
                                   Mã Nonce: <span className="font-mono font-semibold text-[#2563EB]">{currentNonce}</span>
                                 </div>
                               </div>
                             </div>
+                          </div>
+
+                          <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-slate-500">
+                            <span>Phím tắt giảng đường: <strong>[F]</strong> Toàn màn chiếu • <strong>[R]</strong> Đổi mã QR • <strong>[M]</strong> Bổ sung thủ công</span>
                           </div>
                         </div>
 
@@ -2327,15 +2360,29 @@ export default function FacultyPortalView({
                             <button
                               type="button"
                               onClick={() => {
-                                if (overrideMssv.trim()) {
-                                  showToast(`Đã mở form duyệt ngoại lệ cho MSSV ${overrideMssv.trim()} (${overrideReason})`);
+                                const cleanMssv = overrideMssv.trim();
+                                if (cleanMssv && handleManualCheckInStudent) {
+                                  const matchedStudent = sessionStudentRows.find(
+                                    (s) => String(s.studentId).toLowerCase() === cleanMssv.toLowerCase()
+                                  );
+                                  handleManualCheckInStudent({
+                                    studentId: cleanMssv,
+                                    name: matchedStudent?.name || `Sinh viên ${cleanMssv}`,
+                                    major: matchedStudent?.major || 'Công nghệ Thông tin',
+                                    reason: overrideReason
+                                  });
+                                  setOverrideMssv('');
+                                  showToast(
+                                    `✓ Đã ký duyệt ngoại lệ có mặt cho SV ${matchedStudent?.name || cleanMssv} (${overrideReason})`
+                                  );
+                                  return;
                                 }
                                 setManualCheckInContext(null);
                                 setShowManualCheckInModal(true);
                               }}
-                              className="w-full py-1.5 px-3 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold border-none cursor-pointer"
+                              className="w-full py-2 px-3 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold border-none cursor-pointer transition-colors"
                             >
-                              Ký Duyệt Ngoại Lệ
+                              {overrideMssv.trim() ? `Ký duyệt ngay MSSV ${overrideMssv.trim()}` : 'Mở form bổ sung thủ công'}
                             </button>
                           </div>
                         </div>
@@ -2380,13 +2427,15 @@ export default function FacultyPortalView({
 
                 {liveStageToolTab === 'RADAR' && (
                   <div className="w-full">
-                    <GoogleMapsLiveView
-                      sessionConfig={sessionConfig}
-                      attendees={attendees}
-                      focusedStudentId={null}
-                      onSelectStudent={() => {}}
-                      onSyncLaptopGps={handleSyncLaptopGpsCenter}
-                    />
+                    <Suspense fallback={<div className="p-8 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-600">Đang tải Bản đồ GPS thời gian thực...</div>}>
+                      <GoogleMapsLiveView
+                        sessionConfig={sessionConfig}
+                        attendees={attendees}
+                        focusedStudentId={null}
+                        onSelectStudent={() => {}}
+                        onSyncLaptopGps={handleSyncLaptopGpsCenter}
+                      />
+                    </Suspense>
                   </div>
                 )}
 

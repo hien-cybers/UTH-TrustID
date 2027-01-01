@@ -1,8 +1,9 @@
 // src/pages/ServicePortal.jsx - Cổng Dịch Vụ Số & Thẩm Tra Danh Tính Sinh Viên Đồng Bộ Dark Neon Gradient
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { INITIAL_STUDENTS } from '../data/studentsData';
 import { smartFetch } from '../utils/backendUrl';
+import { getActiveStudentProfile } from '../utils/courseAutoAttendance';
 import LoginPortal from '../components/LoginPortal';
 import { SlidingIndicator, AnimatedPage } from '../components/AnimatePrimitives';
 import {
@@ -18,25 +19,17 @@ import {
 
 export default function ServicePortal() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialTab = searchParams.get('tab') || 'lookup';
-  const [activeTab, setActiveTab] = useState(
-    ['lookup', 'services', 'weblogin'].includes(initialTab) ? initialTab : 'lookup'
-  ); // 'lookup' | 'services' | 'weblogin'
+  const tabParam = searchParams.get('tab');
+  const activeTab = ['lookup', 'services', 'weblogin'].includes(tabParam) ? tabParam : 'lookup';
 
   // State phục vụ Tra cứu
+  const myProfile = getActiveStudentProfile();
   const [searchMssv, setSearchMssv] = useState('');
   const [searchResult, setSearchResult] = useState(null);
   const [serviceActionMsg, setServiceActionMsg] = useState(null);
-
-  useEffect(() => {
-    const tabParam = searchParams.get('tab');
-    if (tabParam && ['lookup', 'services', 'weblogin'].includes(tabParam)) {
-      setActiveTab(tabParam);
-    }
-  }, [searchParams]);
+  const [confirmEmergencyLock, setConfirmEmergencyLock] = useState(false);
 
   const switchTab = (tab) => {
-    setActiveTab(tab);
     setSearchParams({ tab });
   };
 
@@ -211,18 +204,36 @@ export default function ServicePortal() {
 
       {/* TAB 1: TRA CỨU THẺ SINH VIÊN SỐ */}
       {activeTab === 'lookup' && (
-        <div className="rounded-[26px] p-4 border shadow-lg bg-white border-slate-200 text-slate-700 space-y-3 animate-fade-scale">
-          <div className="flex items-center gap-2">
-            <Search size={15} className="text-[#2563EB]" />
-            <h3 className="text-xs font-extrabold text-[#0F172A] m-0">
-              Tra Cứu Thẻ Sinh Viên Số (DID)
-            </h3>
+        <div className="rounded-[24px] p-4 border shadow-xs bg-white border-slate-200 text-slate-700 space-y-3 animate-fade-scale">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Search size={15} style={{ color: 'var(--student-primary, #1E3A5F)' }} aria-hidden="true" />
+              <h3 className="text-[13px] font-bold text-[#0F172A] m-0">
+                Tra Cứu Thẻ Sinh Viên Số (DID)
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchMssv(myProfile.studentId);
+                handleLookup(myProfile.studentId);
+              }}
+              className="btn-press px-2.5 py-1 rounded-full text-[10.5px] font-semibold border cursor-pointer transition-colors"
+              style={{
+                backgroundColor: 'var(--student-primary-soft, #EFF6FF)',
+                borderColor: 'var(--student-primary-border, #BFDBFE)',
+                color: 'var(--student-primary, #1E3A5F)'
+              }}
+            >
+              Tra cứu thẻ của tôi ({myProfile.studentId})
+            </button>
           </div>
 
           <div className="flex gap-2">
             <input
               type="text"
-              placeholder="Nhập MSSV hoặc địa chỉ ví 0x..."
+              aria-label="Nhập mã số sinh viên hoặc địa chỉ ví DID cần tra cứu"
+              placeholder="Nhập MSSV hoặc địa chỉ ví 0x…"
               value={searchMssv}
               onChange={(e) => {
                 setSearchMssv(e.target.value);
@@ -231,18 +242,18 @@ export default function ServicePortal() {
               onKeyDown={(e) => {
                 if (e.key === 'Enter') handleLookup();
               }}
-              className="pro-input flex-1 font-mono text-xs rounded-2xl"
+              className="pro-input flex-1 font-mono text-xs rounded-2xl min-h-[42px]"
             />
             <button
               type="button"
               onClick={() => handleLookup()}
-              className="btn-press px-4 py-2.5 rounded-2xl border-none bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-white text-xs font-extrabold cursor-pointer shadow-md flex-shrink-0"
+              className="btn-press min-h-[42px] px-4 py-2.5 rounded-2xl border-none bg-[var(--student-primary,#1E3A5F)] hover:bg-[var(--student-primary-hover,#162C4A)] text-white text-xs font-bold cursor-pointer shadow-xs flex-shrink-0 transition-colors"
             >
-              Kiểm Tra
+              Kiểm tra
             </button>
           </div>
 
-          {/* Chọn nhanh MSSV (Chỉ điền vào ô, bấm Kiểm Tra mới hiện thông tin) */}
+          {/* Chọn nhanh MSSV (1 chạm tra cứu ngay) */}
           <div className="flex items-center gap-1.5 flex-wrap">
             {['2251120000', '2251120001', '2251120002', '2251120005'].map((id) => (
               <button
@@ -250,12 +261,12 @@ export default function ServicePortal() {
                 type="button"
                 onClick={() => {
                   setSearchMssv(id);
-                  setSearchResult(null);
+                  handleLookup(id);
                 }}
                 className={`px-3 py-1 rounded-full border font-mono text-[10.5px] cursor-pointer transition-all ${
                   searchMssv === id
-                    ? 'bg-gradient-to-r from-[#2563EB] to-[#2563EB] border-transparent text-white font-extrabold shadow-sm'
-                    : 'bg-[#F4F7FA] border-slate-200 hover:border-blue-200 text-slate-600 font-semibold'
+                    ? 'bg-[var(--student-primary,#1E3A5F)] border-transparent text-white font-bold shadow-xs'
+                    : 'bg-[#F4F7FA] border-slate-200 hover:border-slate-300 text-slate-600 font-semibold'
                 }`}
               >
                 {id}
@@ -427,24 +438,55 @@ export default function ServicePortal() {
             </div>
           </div>
 
-          {/* Cảnh báo Thu hồi khóa khẩn cấp (ảnh 6) */}
+          {/* Cảnh báo Thu hồi khóa khẩn cấp có xác nhận 2 bước rõ ràng */}
           <div className="rounded-2xl p-4 bg-amber-50 border border-amber-200 space-y-2.5">
             <div className="flex items-start gap-2.5">
-              <AlertTriangle size={18} className="text-[#F59E0B] shrink-0 mt-0.5" />
+              <AlertTriangle size={18} className="text-[#F59E0B] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <div className="text-[13px] font-bold text-amber-900">Bảo Mật Thiết Bị &amp; Thu Hồi Khóa</div>
-                <p className="text-[11.5px] text-amber-800 m-0 mt-0.5">
-                  Vô hiệu hóa khóa tức thì nếu bạn làm mất điện thoại hoặc nghi ngờ bị lộ.
+                <div className="text-[13px] font-bold text-amber-900">Bảo Mật Thiết Bị &amp; Báo Mất Điện Thoại</div>
+                <p className="text-[11.5px] text-amber-800 m-0 mt-0.5 leading-relaxed">
+                  Gửi yêu cầu khóa tạm thời thiết bị hiện tại tới Phòng Quản trị nếu bạn làm mất máy hoặc nghi ngờ lộ khóa.
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => switchTab('weblogin')}
-              className="w-full min-h-[40px] py-2 px-4 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold border-none cursor-pointer"
-            >
-              Yêu Cầu Thu Hồi Khóa
-            </button>
+            {!confirmEmergencyLock ? (
+              <button
+                type="button"
+                onClick={() => setConfirmEmergencyLock(true)}
+                className="btn-press w-full min-h-[42px] py-2 px-4 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold border-none cursor-pointer transition-colors"
+              >
+                Báo mất thiết bị / Yêu cầu thu hồi khóa
+              </button>
+            ) : (
+              <div className="p-3 rounded-xl bg-white border border-amber-300 space-y-2">
+                <div className="text-xs font-semibold text-amber-950">
+                  Xác nhận gửi tín hiệu báo mất thiết bị cho MSSV {myProfile.studentId}?
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setConfirmEmergencyLock(false);
+                      setServiceActionMsg({
+                        type: 'SUCCESS',
+                        title: 'ĐÃ GỬI YÊU CẦU THU HỒI KHẨN CẤP',
+                        detail: `Hệ thống đã ghi nhận yêu cầu bảo vệ cho MSSV ${myProfile.studentId} lúc ${new Date().toLocaleTimeString('vi-VN')}. Bạn có thể kích hoạt lại trên máy mới bằng Gmail OTP trường.`
+                      });
+                    }}
+                    className="btn-press min-h-[38px] rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold border-none cursor-pointer"
+                  >
+                    Xác nhận gửi
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmEmergencyLock(false)}
+                    className="btn-press min-h-[38px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border-none cursor-pointer"
+                  >
+                    Hủy bỏ
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

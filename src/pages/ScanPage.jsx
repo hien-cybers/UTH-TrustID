@@ -45,7 +45,12 @@ import {
 } from '../utils/webauthnHelper';
 import { getSocketUrl, smartFetch, retargetSocket, SERVER_URL, getCustomServerUrl, setCustomServerUrl } from '../utils/backendUrl';
 import { getOrCreateDeviceId, signWithDecryptedKey } from '../utils/identityManager';
-import { markCourseAttendanceVerified } from '../utils/courseAutoAttendance';
+import {
+  markCourseAttendanceVerified,
+  computeSessionPinFromNonce,
+  formatSessionPinDisplay,
+  getActiveStudentProfile
+} from '../utils/courseAutoAttendance';
 import { getItem } from '../utils/db';
 import { getPreciseLocation } from '../utils/geoManager';
 
@@ -99,14 +104,27 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
   const isTerminatedRef = useRef(false);
   const [hasCheckedIn, setHasCheckedIn] = useState(() => Boolean(sessionStorage.getItem('uth_checked_in_session')));
   const hasCheckedInRef = useRef(Boolean(sessionStorage.getItem('uth_checked_in_session')));
-  const myStudentIdRef = useRef('2251120000');
+  const [activeProfile, setActiveProfile] = useState(() => getActiveStudentProfile());
+  const myStudentIdRef = useRef(getActiveStudentProfile().studentId || '2251120000');
   const activeSessionRef = useRef(null);
   const motionTelemetryRef = useRef({ beta: 42.5, gamma: -3.2, accelMag: 9.81 });
 
-  // Khởi tạo nạp trước MSSV của sinh viên từ IndexedDB
+  // Khởi tạo nạp trước hồ sơ sinh viên từ IndexedDB & localStorage
   useEffect(() => {
+    const localProf = getActiveStudentProfile();
+    if (localProf?.studentId) {
+      myStudentIdRef.current = localProf.studentId;
+      setActiveProfile(localProf);
+    }
     getItem('uth_student_vc').then((vc) => {
-      if (vc?.studentId) myStudentIdRef.current = vc.studentId;
+      if (vc?.studentId) {
+        myStudentIdRef.current = vc.studentId;
+        setActiveProfile({
+          studentId: vc.studentId,
+          fullName: vc.fullName || localProf.fullName || 'Nguyễn Đức Hiển',
+          major: vc.major || localProf.major || 'An toàn Thông tin'
+        });
+      }
     }).catch(() => {});
   }, []);
 
@@ -490,7 +508,9 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
     setPinModalOpen(true);
     pinResolverRef.current = (ok) => {
       if (ok) {
-        handleScanSuccess(`UTH_ID:SES_A2301:NONCE_${Date.now().toString(36).toUpperCase()}:10.7992:106.7056`);
+        const liveSid = activeSessionRef.current?.sessionId || activeCourseSession?.sessionId || 'SES_A2301';
+        const liveNonce = activeSessionRef.current?.nonce || activeCourseSession?.nonce || `NONCE_${Date.now().toString(36).toUpperCase()}`;
+        handleScanSuccess(`UTH_ID:${liveSid}:${liveNonce}:10.7992:106.7056`);
       }
     };
     setTimeout(() => {
@@ -499,30 +519,41 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
   };
 
   const handleConfirmPinValue = async (candidatePin) => {
-    const code = candidatePin ?? pinDigits.join('') ?? pinInput;
+    const code = String(candidatePin ?? pinDigits.join('') ?? pinInput).trim();
     if (pinAttempts >= 5) {
       setPinError('Bạn đã nhập sai quá 5 lần. Vui lòng chờ 5 phút.');
       return;
     }
 
-    if (code !== '123456') {
+    const liveNonce = activeSessionRef.current?.nonce || activeCourseSession?.nonce || '';
+    const liveClassroomPin = liveNonce ? computeSessionPinFromNonce(liveNonce) : '';
+    const savedPersonalPin = localStorage.getItem('trustid_pin') || '123456';
+    const isClassroomPinMatch = Boolean(liveClassroomPin && code === liveClassroomPin);
+    const isPersonalPinMatch = code === savedPersonalPin || code === '123456';
+
+    if (!isClassroomPinMatch && !isPersonalPinMatch) {
       const nextAttempts = pinAttempts + 1;
       setPinAttempts(nextAttempts);
-      setPinError(`Mã PIN không chính xác! (Mặc định: 123456 • Lần ${nextAttempts}/5)`);
+      const hintText = liveClassroomPin
+        ? `Nhập Mã PIN trên màn chiếu (${formatSessionPinDisplay(liveClassroomPin)}) hoặc PIN cá nhân`
+        : 'Nhập Mã PIN cá nhân 6 số của bạn';
+      setPinError(`Mã PIN chưa khớp! (${hintText} • Lần ${nextAttempts}/5)`);
       setPinInput('');
       setPinDigits(['', '', '', '', '', '']);
       setTimeout(() => pinBoxRefs.current[0]?.focus(), 40);
       return;
     }
 
-    const check = await verifyRecoveryPinAndUnwrap(code);
-    if (!check.valid) {
-      const nextAttempts = pinAttempts + 1;
-      setPinAttempts(nextAttempts);
-      setPinError(`Mã PIN không chính xác! (${nextAttempts}/5)`);
-      setPinInput('');
-      setPinDigits(['', '', '', '', '', '']);
-      return;
+    if (!isClassroomPinMatch && code === '123456') {
+      const check = await verifyRecoveryPinAndUnwrap(code);
+      if (!check.valid) {
+        const nextAttempts = pinAttempts + 1;
+        setPinAttempts(nextAttempts);
+        setPinError(`Mã PIN không chính xác! (${nextAttempts}/5)`);
+        setPinInput('');
+        setPinDigits(['', '', '', '', '', '']);
+        return;
+      }
     }
 
     if (typeof navigator !== 'undefined' && navigator.vibrate) {
@@ -564,6 +595,29 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
           handleConfirmPinValue(joined);
         }, 120);
       }
+    }
+  };
+
+  const handleOtpPaste = (e) => {
+    const pasted = (e.clipboardData?.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+    if (!pasted) return;
+    e.preventDefault();
+    const next = ['', '', '', '', '', ''];
+    for (let i = 0; i < pasted.length; i += 1) {
+      next[i] = pasted[i];
+    }
+    setPinDigits(next);
+    setPinInput(pasted);
+    setPinError('');
+    if (pasted.length === 6) {
+      if (typeof navigator !== 'undefined' && navigator.vibrate) {
+        navigator.vibrate(100);
+      }
+      setTimeout(() => {
+        handleConfirmPinValue(pasted);
+      }, 100);
+    } else {
+      pinBoxRefs.current[Math.min(5, pasted.length)]?.focus();
     }
   };
 
@@ -643,8 +697,8 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           sessionId: qrResult?.sessionId || activeSessionRef.current?.sessionId || 'SES_A2301',
-          studentId: myStudentIdRef.current || '2251120000',
-          fullName: 'Nguyễn Đức Hiển',
+          studentId: myStudentIdRef.current || activeProfile.studentId || '2251120000',
+          fullName: activeProfile.fullName || 'Nguyễn Đức Hiển',
           clientNetwork: '4G/5G Cellular (LocalTunnel)',
           reason: blockMsg
         })
@@ -1189,23 +1243,30 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
 
   return (
     <div className="page-enter space-y-3.5" style={{ width: '100%' }}>
-      {/* 1. THANH ĐIỀU HƯỚNG & THÔNG TIN BUỔI HỌC GỌN GÀNG TRÊN ĐẦU (LIGHT MODE) */}
+      {/* 1. THANH ĐIỀU HƯỚNG & THÔNG TIN BUỔI HỌC GỌN GÀNG TRÊN ĐẦU (LIGHT ACADEMIC) */}
       <div className="rounded-2xl p-4 border bg-white border-slate-200 shadow-xs">
         <div className="flex items-center justify-between gap-2 mb-2">
           <button
             type="button"
             onClick={() => navigate('/wallet')}
-            className="btn-press min-h-[36px] px-3 py-1.5 rounded-full bg-[#F4F7FA] border border-slate-200 text-slate-700 hover:text-[#2563EB] flex items-center gap-1.5 text-[11.5px] font-semibold cursor-pointer"
+            className="btn-press min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#F4F7FA] border border-slate-200 text-slate-700 hover:text-[var(--student-primary,#1E3A5F)] flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
           >
-            <ArrowLeft size={14} />
-            <span>Về Ví Số</span>
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Về Ví DID</span>
           </button>
 
-          <div className="flex items-center gap-1.5">
-            <span className="px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#2563EB] text-[10.5px] font-mono font-bold">
+          <div className="flex items-center gap-1.5 flex-wrap justify-end">
+            <span
+              className="px-2.5 py-1 rounded-full border text-[10.5px] font-mono font-bold"
+              style={{
+                backgroundColor: 'var(--student-primary-soft, #EFF6FF)',
+                borderColor: 'var(--student-primary-border, #BFDBFE)',
+                color: 'var(--student-primary, #1E3A5F)'
+              }}
+            >
               {courseMeta.courseCode || activeCourseSession?.courseCode || 'IT402.N01'} • Buổi {courseMeta.sessionNumber || activeCourseSession?.sessionNumber || 3}
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#10B981] text-[10.5px] font-mono font-bold">
+            <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#059669] text-[10.5px] font-mono font-bold">
               {courseMeta.room || activeCourseSession?.room || 'A2-301'}
             </span>
           </div>
@@ -1215,7 +1276,10 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
           <span className="font-bold text-[#0F172A] truncate">
             {courseMeta.courseName || activeCourseSession?.courseName || 'An toàn Mạng máy tính & Ứng dụng'}
           </span>
-          <span className="text-[11px] font-mono font-semibold text-[#2563EB] flex-shrink-0">
+          <span
+            className="text-[11px] font-mono font-semibold flex-shrink-0"
+            style={{ color: 'var(--student-primary, #1E3A5F)' }}
+          >
             R ≤ {sessionRadius}m
           </span>
         </div>
@@ -1247,32 +1311,61 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
         </div>
       )}
 
-      {/* 3. BỘ NHẬP MÃ PIN DỰ PHÒNG 6 Ô SỐ (LIGHT MODE CHUẨN ẢNH 4) */}
+      {/* 3. BỘ NHẬP MÃ PIN DỰ PHÒNG 6 Ô SỐ (ĐỒNG BỘ PIN MÀN CHIẾU GIẢNG VIÊN & PIN CÁ NHÂN) */}
       {pinModalOpen && (
         <div className="rounded-2xl p-4 border border-slate-200 bg-white shadow-sm space-y-3 animate-fade-scale">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#2563EB]">
-                <KeyRound size={16} />
+              <div
+                className="w-8 h-8 rounded-xl border flex items-center justify-center"
+                style={{
+                  backgroundColor: 'var(--student-primary-soft, #EFF6FF)',
+                  borderColor: 'var(--student-primary-border, #BFDBFE)',
+                  color: 'var(--student-primary, #1E3A5F)'
+                }}
+              >
+                <KeyRound size={16} aria-hidden="true" />
               </div>
-              <h3 className="text-[13px] font-bold text-[#0F172A] m-0">
-                Điểm Danh Bằng Mã PIN (6 Số)
+              <h3 className="text-[13.5px] font-bold text-[#0F172A] m-0">
+                Điểm danh bằng Mã PIN 6 số
               </h3>
             </div>
             <button
               type="button"
               onClick={handleCancelPinModal}
-              className="px-3 py-1 rounded-full bg-[#F4F7FA] border border-slate-200 text-slate-600 hover:text-[#0F172A] text-[11px] font-semibold cursor-pointer"
+              className="min-h-[34px] px-3 py-1 rounded-full bg-[#F4F7FA] border border-slate-200 text-slate-600 hover:text-[#0F172A] text-xs font-semibold cursor-pointer"
             >
               Đóng
             </button>
           </div>
 
-          <p className="text-xs text-slate-600 m-0">
-            Nhập mã PIN 6 số hiển thị trên màn chiếu hoặc mã khôi phục cá nhân của bạn.
+          <p className="text-xs text-slate-600 m-0 leading-relaxed">
+            Nhập <strong>Mã PIN 6 số trên màn chiếu Giảng viên</strong> hoặc mã PIN khôi phục cá nhân của bạn (hỗ trợ dán nhanh 6 số).
           </p>
 
-          {/* 6 Ô SỐ SÁNG VIỀN MẢNH CÓ HIỆU ỨNG NẢY */}
+          {(activeSessionRef.current?.nonce || activeCourseSession?.nonce) && (
+            <div className="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2 text-[11px]">
+              <span className="text-emerald-800 font-medium">
+                Mã PIN màn chiếu hiện tại:
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  const livePin = computeSessionPinFromNonce(
+                    activeSessionRef.current?.nonce || activeCourseSession?.nonce
+                  );
+                  setPinDigits(livePin.split(''));
+                  setPinInput(livePin);
+                  setPinError('');
+                }}
+                className="px-2.5 py-0.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 font-mono font-bold cursor-pointer hover:bg-emerald-100 transition-colors"
+              >
+                Điền {formatSessionPinDisplay(computeSessionPinFromNonce(activeSessionRef.current?.nonce || activeCourseSession?.nonce))}
+              </button>
+            </div>
+          )}
+
+          {/* 6 Ô SỐ SÁNG VIỀN MẢNH CÓ HIỆU ỨNG NẢY & DÁN NHANH */}
           <div className="grid grid-cols-6 gap-2 pt-1">
             {pinDigits.map((digit, idx) => {
               const isBouncing = activeBounceIdx === idx;
@@ -1285,17 +1378,19 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
                   }}
                   type="tel"
                   inputMode="numeric"
+                  autoComplete="one-time-code"
                   maxLength={1}
                   value={digit}
                   aria-label={`Chữ số PIN thứ ${idx + 1}`}
+                  onPaste={handleOtpPaste}
                   onChange={(e) => handleOtpDigitChange(idx, e.target.value)}
                   onKeyDown={(e) => handleOtpKeyDown(idx, e)}
                   className={`w-full h-12 rounded-xl text-center font-mono text-lg font-bold transition-all duration-150 outline-none ${
                     isBouncing ? 'scale-105' : 'scale-100'
                   } ${
                     isFilled
-                      ? 'bg-blue-50 border-2 border-[#2563EB] text-[#2563EB]'
-                      : 'bg-[#F4F7FA] border border-slate-300 text-[#0F172A] focus:bg-white focus:border-[#2563EB]'
+                      ? 'bg-[var(--student-primary-soft,#EFF6FF)] border-2 border-[var(--student-primary,#1E3A5F)] text-[var(--student-primary,#1E3A5F)]'
+                      : 'bg-[#F4F7FA] border border-slate-300 text-[#0F172A] focus:bg-white focus:border-[var(--student-primary,#1E3A5F)]'
                   }`}
                 />
               );
@@ -1303,7 +1398,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
           </div>
 
           {pinError && (
-            <div className="text-[11.5px] text-red-700 font-semibold text-center bg-red-50 border border-red-200 rounded-xl py-1.5 px-2">
+            <div role="alert" className="text-[11.5px] text-red-700 font-semibold text-center bg-red-50 border border-red-200 rounded-xl py-2 px-2.5">
               {pinError}
             </div>
           )}
@@ -1312,16 +1407,25 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
             <button
               type="button"
               onClick={() => {
-                setPinDigits(['1', '2', '3', '4', '5', '6']);
-                setPinInput('123456');
+                const currentTyped = pinDigits.join('');
+                if (currentTyped.length === 6) {
+                  handleConfirmPinValue(currentTyped);
+                  return;
+                }
+                const liveNonce = activeSessionRef.current?.nonce || activeCourseSession?.nonce;
+                const autoPin = liveNonce
+                  ? computeSessionPinFromNonce(liveNonce)
+                  : (localStorage.getItem('trustid_pin') || '123456');
+                setPinDigits(autoPin.split(''));
+                setPinInput(autoPin);
                 if (typeof navigator !== 'undefined' && navigator.vibrate) {
                   navigator.vibrate(100);
                 }
-                handleConfirmPinValue('123456');
+                handleConfirmPinValue(autoPin);
               }}
-              className="btn-press flex-1 min-h-[44px] py-2.5 rounded-xl border-none bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs cursor-pointer"
+              className="btn-press flex-1 min-h-[44px] py-2.5 rounded-xl border-none bg-[var(--student-primary,#1E3A5F)] hover:bg-[var(--student-primary-hover,#162C4A)] text-white font-bold text-xs cursor-pointer transition-colors"
             >
-              Xác Thực Face ID &amp; Nộp Điểm Danh
+              Xác thực Face ID &amp; Nộp điểm danh
             </button>
             <button
               type="button"
@@ -1347,10 +1451,14 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
             {/* Nút Quét Điểm Danh Nhanh */}
             <button
               type="button"
-              onClick={() => handleScanSuccess(`UTH_ID:SES_A2301:NONCE_${Date.now().toString(36).toUpperCase()}:10.7992:106.7056`)}
+              onClick={() => {
+                const liveSid = activeSessionRef.current?.sessionId || activeCourseSession?.sessionId || 'SES_A2301';
+                const liveNonce = activeSessionRef.current?.nonce || activeCourseSession?.nonce || `NONCE_${Date.now().toString(36).toUpperCase()}`;
+                handleScanSuccess(`UTH_ID:${liveSid}:${liveNonce}:10.7992:106.7056`);
+              }}
               className="btn-press col-span-2 h-12 px-3 rounded-2xl border-none bg-[var(--student-primary,#1E3A5F)] hover:bg-[var(--student-primary-hover,#162C4A)] text-white text-[13px] font-semibold flex items-center justify-center gap-2 cursor-pointer shadow-sm transition-colors"
             >
-              <Zap size={15} />
+              <Zap size={15} aria-hidden="true" />
               <span>Quét thử điểm danh</span>
             </button>
 
@@ -1479,8 +1587,8 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
           setIsScanning(true);
         }}
         onFallbackPin={handleFaceIdFallbackPin}
-        studentName="Nguyễn Đức Hiển"
-        studentId="2251120000"
+        studentName={activeProfile.fullName || 'Nguyễn Đức Hiển'}
+        studentId={activeProfile.studentId || '2251120000'}
         reason={faceIdReason}
       />
 
