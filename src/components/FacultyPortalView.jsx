@@ -344,6 +344,7 @@ export default function FacultyPortalView({
   const [sessionForm, setSessionForm] = useState({
     courseCode: 'CT101',
     authMethod: 'QR_DID_WEBAUTHN', // 'QR_DID_WEBAUTHN' | 'DIRECT_PASSKEY'
+    networkMode: 'CELLULAR_ANY', // 'CELLULAR_ANY' | 'CAMPUS_WIFI'
     openDate: '19/11/2026',
     openTime: '08:00',
     closeDate: '19/11/2026',
@@ -379,7 +380,8 @@ export default function FacultyPortalView({
     setSelectedCourseForView(target);
     setSessionForm((prev) => ({
       ...prev,
-      courseCode: target.courseCode
+      courseCode: target.courseCode,
+      networkMode: target.defaultNetworkMode || sessionConfig?.networkMode || 'CELLULAR_ANY'
     }));
     setSidebarTab('CREATE_SESSION');
   };
@@ -392,10 +394,15 @@ export default function FacultyPortalView({
       selectedCourseForView ||
       displayCourses[0];
     setSelectedCourseForView(target);
-    handleCreateNewSession(target);
+    handleCreateNewSession(target, null, {
+      networkMode: sessionForm.networkMode,
+      maxRadiusMeters: sessionConfig.maxRadiusMeters
+    });
     setSidebarTab('LIVE_SESSION');
     setLiveStageToolTab('QR');
-    showToast(`✓ Đã mở phiên điểm danh cho lớp ${target.courseCode} – ${target.courseName}`);
+    const modeLabel =
+      sessionForm.networkMode === 'CAMPUS_WIFI' ? 'Wi-Fi Trường (UTH)' : 'Mạng tự do (4G/5G)';
+    showToast(`✓ Đã mở phiên điểm danh ${target.courseCode} – ${modeLabel}`);
   };
 
   // Thêm sinh viên mới vào lớp (Màn hình 6)
@@ -1334,20 +1341,40 @@ export default function FacultyPortalView({
                       }
                       className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 outline-none focus:bg-white focus:border-blue-500"
                     />
-                    <div className="sm:col-span-2 lg:col-span-4 flex justify-end gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setShowCreateCourseForm(false)}
-                        className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold border-none cursor-pointer"
-                      >
-                        Hủy
-                      </button>
-                      <button
-                        type="submit"
-                        className="px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold border-none cursor-pointer shadow-sm"
-                      >
-                        Lưu lớp học
-                      </button>
+                    <div className="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <div className="flex items-center gap-2.5">
+                        <label className="text-sm font-semibold text-slate-700 whitespace-nowrap">
+                          Chế độ mạng mặc định:
+                        </label>
+                        <select
+                          value={newCourseForm.defaultNetworkMode || 'CELLULAR_ANY'}
+                          onChange={(e) =>
+                            setNewCourseForm({
+                              ...newCourseForm,
+                              defaultNetworkMode: e.target.value
+                            })
+                          }
+                          className="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-800 outline-none focus:bg-white focus:border-blue-500"
+                        >
+                          <option value="CELLULAR_ANY">Mạng tự do (4G/5G)</option>
+                          <option value="CAMPUS_WIFI">Mạng Wi-Fi Trường (UTH)</option>
+                        </select>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setShowCreateCourseForm(false)}
+                          className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold border-none cursor-pointer"
+                        >
+                          Hủy
+                        </button>
+                        <button
+                          type="submit"
+                          className="px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold border-none cursor-pointer shadow-sm"
+                        >
+                          Lưu lớp học
+                        </button>
+                      </div>
                     </div>
                   </form>
                 </div>
@@ -1659,6 +1686,68 @@ export default function FacultyPortalView({
                     </div>
                   </div>
 
+                  {/* Chế độ Mạng điểm danh: Mạng tự do (4G/5G) vs Mạng Wi-Fi Trường (UTH) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start pt-1">
+                    <label className="sm:col-span-4 text-sm font-semibold text-slate-700 pt-2">
+                      Chế độ mạng điểm danh
+                    </label>
+                    <div className="sm:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSessionForm((prev) => ({ ...prev, networkMode: 'CELLULAR_ANY' }));
+                          handleSwitchLiveNetworkMode('CELLULAR_ANY');
+                        }}
+                        className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all flex items-start gap-2.5 ${
+                          sessionForm.networkMode !== 'CAMPUS_WIFI'
+                            ? 'bg-emerald-50 border-emerald-400 text-emerald-950 shadow-2xs ring-2 ring-emerald-500/15'
+                            : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                        }`}
+                      >
+                        <Radio
+                          className={`w-5 h-5 shrink-0 mt-0.5 ${
+                            sessionForm.networkMode !== 'CAMPUS_WIFI'
+                              ? 'text-emerald-600'
+                              : 'text-slate-400'
+                          }`}
+                        />
+                        <div className="min-w-0">
+                          <div className="text-sm font-bold leading-snug">Mạng tự do (4G/5G)</div>
+                          <div className="text-xs text-slate-500 mt-0.5">
+                            Cho phép 4G/5G hoặc Wi-Fi bất kỳ
+                          </div>
+                        </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSessionForm((prev) => ({ ...prev, networkMode: 'CAMPUS_WIFI' }));
+                          handleSwitchLiveNetworkMode('CAMPUS_WIFI');
+                        }}
+                        className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all flex items-start gap-2.5 ${
+                          sessionForm.networkMode === 'CAMPUS_WIFI'
+                            ? 'bg-blue-50 border-blue-400 text-blue-950 shadow-2xs ring-2 ring-blue-500/15'
+                            : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                        }`}
+                      >
+                        <Wifi
+                          className={`w-5 h-5 shrink-0 mt-0.5 ${
+                            sessionForm.networkMode === 'CAMPUS_WIFI'
+                              ? 'text-[#2563EB]'
+                              : 'text-slate-400'
+                          }`}
+                        />
+                        <div className="min-w-0">
+                          <div className="text-sm font-bold leading-snug">Mạng Wi-Fi Trường</div>
+                          <div className="text-xs text-slate-500 mt-0.5">
+                            Bắt buộc kết nối Wi-Fi nội bộ UTH
+                          </div>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
                     <label className="sm:col-span-4 text-sm font-semibold text-slate-700 pt-2">
                       Ghi chú
@@ -1719,13 +1808,37 @@ export default function FacultyPortalView({
                     </div>
                   </div>
 
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <div className="text-base font-bold text-[#0F294E]">
                       {previewCourse.courseCode} – {previewCourse.courseName}
                     </div>
                     <div className="text-sm text-slate-600">{sessionForm.note || 'Buổi học: 7'}</div>
                     <div className="text-xs text-slate-500 font-mono">
                       Thời gian: {sessionForm.openTime} – {sessionForm.closeTime}, {sessionForm.openDate}
+                    </div>
+                    <div className="pt-1.5 flex flex-wrap items-center justify-center gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${
+                          sessionForm.networkMode === 'CAMPUS_WIFI'
+                            ? 'bg-blue-50 border-blue-200 text-[#1D4ED8]'
+                            : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                        }`}
+                      >
+                        {sessionForm.networkMode === 'CAMPUS_WIFI' ? (
+                          <Wifi className="w-3.5 h-3.5" />
+                        ) : (
+                          <Radio className="w-3.5 h-3.5" />
+                        )}
+                        <span>
+                          {sessionForm.networkMode === 'CAMPUS_WIFI'
+                            ? 'Wi-Fi Trường (UTH)'
+                            : 'Mạng tự do (4G/5G)'}
+                        </span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-700">
+                        <MapPin className="w-3.5 h-3.5 text-[#2563EB]" />
+                        <span>Geofence ≤ {sessionConfig.maxRadiusMeters}m</span>
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -1763,6 +1876,41 @@ export default function FacultyPortalView({
                       <span className="text-slate-500 font-medium">
                         Thời gian: {sessionForm.openTime} – {sessionForm.closeTime}, {sessionForm.openDate}
                       </span>
+
+                      <div className="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleSwitchLiveNetworkMode('CELLULAR_ANY');
+                            setSessionForm((prev) => ({ ...prev, networkMode: 'CELLULAR_ANY' }));
+                            showToast('✓ Đã chuyển sang Mạng tự do (4G/5G hoặc Wi-Fi bất kỳ)');
+                          }}
+                          className={`px-3 py-1 rounded-full text-xs font-semibold border-none cursor-pointer inline-flex items-center gap-1.5 transition-colors ${
+                            sessionConfig.networkMode !== 'CAMPUS_WIFI'
+                              ? 'bg-emerald-600 text-white shadow-2xs'
+                              : 'bg-transparent text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          <Radio className="w-3.5 h-3.5" />
+                          <span>Mạng tự do (4G/5G)</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleSwitchLiveNetworkMode('CAMPUS_WIFI');
+                            setSessionForm((prev) => ({ ...prev, networkMode: 'CAMPUS_WIFI' }));
+                            showToast('✓ Đã chuyển sang chế độ chỉ nhận Wi-Fi Trường (UTH)');
+                          }}
+                          className={`px-3 py-1 rounded-full text-xs font-semibold border-none cursor-pointer inline-flex items-center gap-1.5 transition-colors ${
+                            sessionConfig.networkMode === 'CAMPUS_WIFI'
+                              ? 'bg-[#2563EB] text-white shadow-2xs'
+                              : 'bg-transparent text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          <Wifi className="w-3.5 h-3.5" />
+                          <span>Wi-Fi Trường</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
 
@@ -2199,7 +2347,9 @@ export default function FacultyPortalView({
                               <Radio className="w-3.5 h-3.5 text-[#2563EB]" />
                             )}
                             <span>
-                              {sessionConfig.networkMode === 'CAMPUS_WIFI' ? 'Wi-Fi Trường' : 'Mạng 4G/5G'}
+                              {sessionConfig.networkMode === 'CAMPUS_WIFI'
+                                ? 'Wi-Fi Trường (UTH)'
+                                : 'Mạng tự do (4G/5G)'}
                             </span>
                           </button>
 
@@ -3126,6 +3276,72 @@ export default function FacultyPortalView({
                       }`}
                     >
                       {stageSafeMode ? '🛡 Ẩn danh MSSV: Bật' : 'Ẩn danh MSSV: Tắt'}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="md:col-span-2 p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-3.5">
+                  <div className="text-base font-bold text-[#0F294E]">
+                    Chế độ mạng điểm danh (Mạng tự do / Wi-Fi Trường)
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-500 m-0">
+                    Chọn cho phép sinh viên điểm danh qua 4G/5G bất kỳ hoặc bắt buộc kết nối mạng Wi-Fi nội bộ trường UTH.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleSwitchLiveNetworkMode('CELLULAR_ANY');
+                        setSessionForm((prev) => ({ ...prev, networkMode: 'CELLULAR_ANY' }));
+                        showToast('✓ Đã bật chế độ Mạng tự do (4G/5G hoặc Wi-Fi bất kỳ)');
+                      }}
+                      className={`p-4 rounded-xl border text-left cursor-pointer transition-all flex items-start gap-3 ${
+                        sessionConfig.networkMode !== 'CAMPUS_WIFI'
+                          ? 'bg-emerald-50 border-emerald-400 text-emerald-950 shadow-2xs ring-2 ring-emerald-500/15'
+                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                      }`}
+                    >
+                      <Radio
+                        className={`w-5 h-5 shrink-0 mt-0.5 ${
+                          sessionConfig.networkMode !== 'CAMPUS_WIFI'
+                            ? 'text-emerald-600'
+                            : 'text-slate-400'
+                        }`}
+                      />
+                      <div>
+                        <div className="text-sm font-bold">Mạng tự do (4G/5G)</div>
+                        <div className="text-xs text-slate-500 mt-0.5">
+                          Linh hoạt khi sinh viên dùng dữ liệu di động 4G/5G hoặc Wi-Fi cá nhân trong bán kính phòng học.
+                        </div>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleSwitchLiveNetworkMode('CAMPUS_WIFI');
+                        setSessionForm((prev) => ({ ...prev, networkMode: 'CAMPUS_WIFI' }));
+                        showToast('✓ Đã bật chế độ Mạng Wi-Fi Trường (UTH nội bộ)');
+                      }}
+                      className={`p-4 rounded-xl border text-left cursor-pointer transition-all flex items-start gap-3 ${
+                        sessionConfig.networkMode === 'CAMPUS_WIFI'
+                          ? 'bg-blue-50 border-blue-400 text-blue-950 shadow-2xs ring-2 ring-blue-500/15'
+                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                      }`}
+                    >
+                      <Wifi
+                        className={`w-5 h-5 shrink-0 mt-0.5 ${
+                          sessionConfig.networkMode === 'CAMPUS_WIFI'
+                            ? 'text-[#2563EB]'
+                            : 'text-slate-400'
+                        }`}
+                      />
+                      <div>
+                        <div className="text-sm font-bold">Mạng Wi-Fi Trường (UTH)</div>
+                        <div className="text-xs text-slate-500 mt-0.5">
+                          Tăng cường bảo mật bằng cách chỉ chấp nhận yêu cầu đi qua mạng Wi-Fi nội bộ giảng đường.
+                        </div>
+                      </div>
                     </button>
                   </div>
                 </div>

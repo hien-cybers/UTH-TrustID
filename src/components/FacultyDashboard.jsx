@@ -1042,7 +1042,7 @@ export default function FacultyDashboard({
   // 3. TÁI SỬ DỤNG CẤU HÌNH CHO BUỔI TIẾP THEO (SMART INHERITANCE — 1-CLICK LAUNCH)
   // Khi bấm "+ Thêm Buổi Học Mới", hệ thống tự động kế thừa Tâm tọa độ GPS phòng học, Bán kính R = 35m,
   // Chế độ mạng (CAMPUS_WIFI / CELLULAR_ANY) và Danh sách sinh viên gốc (enrolledStudents) từ buổi trước
-  const handleCreateNewSession = async (courseOrId, customCoursesList = null) => {
+  const handleCreateNewSession = async (courseOrId, customCoursesList = null, overrides = null) => {
     const sourceCourses = Array.isArray(customCoursesList) ? customCoursesList : courses;
     const targetCourse =
       typeof courseOrId === 'string'
@@ -1063,8 +1063,8 @@ export default function FacultyDashboard({
       lastSession?.centerCoords ||
       targetCourse.defaultCoords ||
       sessionConfig.centerCoords || { lat: 10.799200, lon: 106.705600 };
-    const inheritedRadius = Number(lastSession?.maxRadiusMeters || targetCourse.defaultRadius || 35);
-    const inheritedNetworkMode = lastSession?.networkMode || targetCourse.defaultNetworkMode || 'CELLULAR_ANY';
+    const inheritedRadius = Number(overrides?.maxRadiusMeters || lastSession?.maxRadiusMeters || targetCourse.defaultRadius || 35);
+    const inheritedNetworkMode = overrides?.networkMode || lastSession?.networkMode || targetCourse.defaultNetworkMode || 'CELLULAR_ANY';
     const inheritedRoster =
       Array.isArray(targetCourse.enrolledStudents) && targetCourse.enrolledStudents.length > 0
         ? targetCourse.enrolledStudents
