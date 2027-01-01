@@ -43,7 +43,7 @@ import { toggleTheme } from '../utils/theme';
 import GoogleMapsLiveView from './GoogleMapsLiveView';
 import FacultyPortalView from './FacultyPortalView';
 import AdminPortalView from './AdminPortalView';
-import { Tilt3DCard } from './AnimatePrimitives';
+import PortalLoginScreen from './PortalLoginScreen';
 
 export default function FacultyDashboard({
   initialMode = 'FACULTY' // 'FACULTY' | 'ADMIN'
@@ -84,9 +84,6 @@ export default function FacultyDashboard({
     }
   });
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
-  const [showPassword, setShowPassword] = useState(false);
-  const [focusedField, setFocusedField] = useState(null); // 'email' | 'password' | null
-  const [loginHelperNotice, setLoginHelperNotice] = useState('');
   const [authError, setAuthError] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
 
@@ -2197,266 +2194,15 @@ export default function FacultyDashboard({
   // ==================== TRANG ĐĂNG NHẬP HỆ THỐNG UTH-TRUSTID ====================
   if (!token) {
     return (
-      <div className="min-h-screen w-full flex flex-col justify-between relative overflow-x-clip font-sans text-[#0F172A] bg-[#F4F7FA] antialiased">
-        <img
-          src="/uth-campus-banner.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 w-full h-full object-cover object-[center_40%] opacity-[0.14]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 bg-[#F4F7FA]/85"
-        />
-        {/* Thanh Header Đăng nhập gọn chuẩn Desktop (64px) */}
-        <header className="relative z-30 w-full bg-white/95 backdrop-blur-xs border-b border-slate-200/90 shrink-0 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <img
-                src="/uth-logo.png"
-                alt="UTH"
-                className="h-8 w-auto object-contain block"
-              />
-              <span className="hidden sm:inline-block h-6 w-px bg-slate-200" />
-              <div className="hidden sm:flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-[#1E3A5F] flex items-center justify-center shadow-xs">
-                  <ShieldCheck className="w-4 h-4 text-white" />
-                </div>
-                <span className="text-[17px] font-bold text-[#1E3A5F]">UTH-TrustID</span>
-              </div>
-            </div>
-
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#F1F5F9] border border-slate-200 text-[#1E3A5F] text-[13px] font-semibold">
-              <span>Cổng Giảng viên &amp; Quản trị</span>
-            </span>
-          </div>
-        </header>
-
-        {/* Nội dung Đăng nhập 2 cột cân xứng chuẩn Desktop */}
-        <main className="relative z-20 flex-1 w-full max-w-[1160px] mx-auto px-5 sm:px-8 py-8 lg:py-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
-          {/* Cột Trái (6 cột): Giới thiệu Trường UTH & Khung ảnh 3D chuẩn tỷ lệ 16:10 */}
-          <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-white border border-amber-300/80 text-[#1E3A5F] text-xs font-semibold shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-[#B45309]" />
-              <span>Năm học 2026–2027 • Học kỳ I • Cổng Học vụ UTH</span>
-            </div>
-
-            <div className="space-y-1.5">
-              <h2 className="font-academic text-2xl sm:text-[30px] xl:text-[34px] font-bold text-[#1E3A5F] leading-tight m-0">
-                Điểm danh &amp; Quản lý Học thuật UTH-TrustID
-              </h2>
-              <p className="text-[14px] text-slate-600 m-0 leading-relaxed">
-                Mở mã QR điểm danh nhanh trên giảng đường, theo dõi vị trí phòng học trực tiếp, cấp chứng nhận số và xuất bảng điểm chuyên cần rõ ràng.
-              </p>
-            </div>
-
-            {/* Khung ảnh Trường UTH hiệu ứng nghiêng 3D chuẩn tỷ lệ 16:10 */}
-            <Tilt3DCard
-              maxTilt={5}
-              glareColor="rgba(37, 99, 235, 0.14)"
-              className="rounded-2xl overflow-hidden border border-slate-200/90 bg-white shadow-[0_14px_34px_rgba(15,23,42,0.1)]"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
-                <img
-                  src="/uth-campus-banner.jpg"
-                  alt="Trường Đại học Giao thông Vận tải TP.HCM (UTH)"
-                  className="w-full h-full object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-3">
-                  <span className="text-xs sm:text-[13px] font-bold text-white">
-                    Trường ĐH Giao thông Vận tải TP.HCM (UTH)
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/95 text-[#2563EB] text-[11px] font-semibold shrink-0">
-                    Giảng viên &amp; Quản trị
-                  </span>
-                </div>
-              </div>
-            </Tilt3DCard>
-
-            {/* 3 Thẻ tính năng cốt lõi gọn đều */}
-            <div className="grid grid-cols-3 gap-3">
-              <div className="p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
-                  <IdCard className="w-4 h-4 text-[#2563EB]" />
-                </div>
-                <span className="text-xs font-semibold text-[#0F172A] truncate">Định danh số</span>
-              </div>
-              <div className="p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
-                  <Fingerprint className="w-4 h-4 text-[#2563EB]" />
-                </div>
-                <span className="text-xs font-semibold text-[#0F172A] truncate">Khóa Passkey</span>
-              </div>
-              <div className="p-2.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
-                  <GitBranch className="w-4 h-4 text-[#10B981]" />
-                </div>
-                <span className="text-xs font-semibold text-[#0F172A] truncate">Lưu vết Merkle</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Cột Phải (6 cột): Thẻ Đăng nhập Trắng Sắc Nét */}
-          <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[430px] rounded-2xl bg-white border border-slate-200/90 shadow-[0_18px_44px_-12px_rgba(15,23,42,0.12)] p-6 sm:p-8 text-[#0F172A] uth-page-enter">
-              {/* Tiêu đề thẻ Đăng nhập */}
-              <div className="flex flex-col items-center text-center space-y-1.5 mb-5">
-                <div className="w-11 h-11 rounded-xl bg-[#1E3A5F] flex items-center justify-center shadow-sm">
-                  <ShieldCheck className="w-5 h-5 text-white" />
-                </div>
-                <div className="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-wider text-[#B45309] bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-md">
-                  <span>Giảng viên</span>
-                  <span className="text-amber-300">•</span>
-                  <span>Quản trị viên</span>
-                </div>
-                <h1 className="font-academic text-2xl font-bold text-[#1E3A5F] m-0 tracking-tight">
-                  Đăng nhập Cổng học vụ
-                </h1>
-                <p className="text-[13px] text-slate-500 m-0">
-                  Đăng nhập bằng email công vụ UTH của bạn
-                </p>
-              </div>
-
-              {/* Thông báo lỗi hoặc gợi ý mật khẩu */}
-              {authError && (
-                <div className="mb-3.5 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
-                  <ShieldAlert size={15} className="shrink-0 mt-0.5 text-rose-500" />
-                  <span>{authError}</span>
-                </div>
-              )}
-
-              {loginHelperNotice && !authError && (
-                <div className="mb-3.5 p-3 rounded-xl bg-blue-50 border border-blue-200 text-[#1E3A8A] text-xs leading-relaxed flex items-start justify-between gap-2">
-                  <span>{loginHelperNotice}</span>
-                  <button
-                    type="button"
-                    onClick={() => setLoginHelperNotice('')}
-                    className="text-[#2563EB] hover:text-blue-800 bg-transparent border-none cursor-pointer p-0 shrink-0"
-                  >
-                    <X size={14} />
-                  </button>
-                </div>
-              )}
-
-              {/* Biểu mẫu điền Tài khoản & Mật khẩu */}
-              <form onSubmit={handleLogin} className="space-y-3.5">
-                <div className="relative">
-                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="text"
-                    autoComplete="username"
-                    value={loginForm.email}
-                    placeholder="Mã cán bộ / Email UTH"
-                    onFocus={() => setFocusedField('email')}
-                    onBlur={() => setFocusedField(null)}
-                    onChange={(e) => {
-                      setLoginForm({ ...loginForm, email: e.target.value });
-                      if (authError) setAuthError('');
-                    }}
-                    className={`w-full py-2.5 pl-10 pr-4 rounded-xl bg-[#F4F7FA] focus:bg-white border text-[13.5px] sm:text-[14px] text-[#0F172A] placeholder-slate-400 outline-none transition-all ${
-                      focusedField === 'email'
-                        ? 'border-[#2563EB] ring-3 ring-blue-500/15'
-                        : 'border-slate-200 hover:border-blue-300'
-                    }`}
-                    required
-                  />
-                </div>
-
-                <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete="current-password"
-                    value={loginForm.password}
-                    placeholder="Mật khẩu"
-                    onFocus={() => setFocusedField('password')}
-                    onBlur={() => setFocusedField(null)}
-                    onChange={(e) => {
-                      setLoginForm({ ...loginForm, password: e.target.value });
-                      if (authError) setAuthError('');
-                    }}
-                    className={`w-full py-2.5 pl-10 pr-10 rounded-xl bg-[#F4F7FA] focus:bg-white border text-[13.5px] sm:text-[14px] text-[#0F172A] placeholder-slate-400 outline-none transition-all ${
-                      focusedField === 'password'
-                        ? 'border-[#2563EB] ring-3 ring-blue-500/15'
-                        : 'border-slate-200 hover:border-blue-300'
-                    }`}
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0F172A] bg-transparent border-none cursor-pointer p-1"
-                    title={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-                  >
-                    {showPassword ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between pt-0.5 text-xs">
-                  <label className="inline-flex items-center gap-2 text-slate-600 font-medium cursor-pointer">
-                    <input
-                      type="checkbox"
-                      defaultChecked
-                      className="w-3.5 h-3.5 rounded border-slate-300 accent-[#2563EB] cursor-pointer"
-                    />
-                    <span>Ghi nhớ đăng nhập</span>
-                  </label>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLoginHelperNotice(
-                        'Tài khoản thử nghiệm — Giảng viên: giangvien@uth.edu.vn | Quản trị viên: admin@uth.edu.vn | Mật khẩu chung: Admin@2026'
-                      )
-                    }
-                    className="text-xs font-semibold text-[#2563EB] hover:text-blue-800 hover:underline bg-transparent border-none cursor-pointer p-0"
-                  >
-                    Tài khoản dùng thử?
-                  </button>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={loginLoading}
-                  className="group w-full py-3 px-5 rounded-lg bg-[#1E3A5F] hover:bg-[#162C4A] text-white font-semibold text-[14.5px] shadow-sm active:scale-[0.985] transition-all duration-150 cursor-pointer border-none inline-flex items-center justify-center gap-2 mt-1"
-                >
-                  <span>{loginLoading ? 'Đang xác thực...' : 'Đăng nhập'}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </button>
-              </form>
-
-              <div className="mt-4 pt-3.5 border-t border-slate-100 space-y-2">
-                <div className="text-[11.5px] font-semibold text-slate-500 text-center">
-                  Điền nhanh tài khoản mẫu để trải nghiệm ngay:
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAuthError('');
-                      setLoginForm({ email: 'giangvien@uth.edu.vn', password: 'Admin@2026' });
-                    }}
-                    className="py-2 px-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#1D4ED8] text-xs font-semibold cursor-pointer transition-colors"
-                  >
-                    Giảng viên mẫu
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAuthError('');
-                      setLoginForm({ email: 'admin@uth.edu.vn', password: 'Admin@2026' });
-                    }}
-                    className="py-2 px-2.5 rounded-xl bg-[#F4F7FA] hover:bg-slate-200/70 border border-slate-200 text-[#0F172A] text-xs font-semibold cursor-pointer transition-colors"
-                  >
-                    Quản trị viên mẫu
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </main>
-      </div>
+      <PortalLoginScreen
+        loginForm={loginForm}
+        setLoginForm={setLoginForm}
+        authError={authError}
+        setAuthError={setAuthError}
+        loginLoading={loginLoading}
+        handleLogin={handleLogin}
+        handleQuickSwitchAccount={handleQuickSwitchAccount}
+      />
     );
   }
 
