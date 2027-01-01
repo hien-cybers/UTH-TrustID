@@ -41,7 +41,6 @@ import { generateMerkleCredentials } from '../utils/merkleHelper';
 import { saveCredentialToStorage } from '../utils/credentialStorage';
 import { toggleTheme } from '../utils/theme';
 import GoogleMapsLiveView from './GoogleMapsLiveView';
-import LandingPage from './LandingPage';
 import FacultyPortalView from './FacultyPortalView';
 import AdminPortalView from './AdminPortalView';
 import { Tilt3DCard } from './AnimatePrimitives';
@@ -189,7 +188,6 @@ export default function FacultyDashboard({
   const [activeTab, setActiveTab] = useState(
     resolvedInitialRole === 'ADMIN' ? 'ADMIN_ISSUANCE' : 'STAGE'
   );
-  const [showLoginPage, setShowLoginPage] = useState(false);
   
   // Đồng hồ thời gian thực trên Executive Topbar
   const [liveClock, setLiveClock] = useState(() => new Date());
@@ -2194,27 +2192,10 @@ export default function FacultyDashboard({
     setIsCreated(false);
     setIsSessionOpen(false);
     setAuthError('');
-    setShowLoginPage(false);
   };
 
-  // ==================== CỔNG LANDING UTH-TRUSTID & TRANG ĐĂNG NHẬP HỆ THỐNG ====================
+  // ==================== TRANG ĐĂNG NHẬP HỆ THỐNG UTH-TRUSTID ====================
   if (!token) {
-    if (!showLoginPage) {
-      return (
-        <LandingPage
-          onOpenLogin={(preferredRole) => {
-            setAuthError('');
-            if (preferredRole === 'ADMIN') {
-              setLoginForm({ email: 'admin@uth.edu.vn', password: '' });
-            } else {
-              setLoginForm({ email: '', password: '' });
-            }
-            setShowLoginPage(true);
-          }}
-        />
-      );
-    }
-
     return (
       <div className="min-h-screen w-full flex flex-col justify-between relative overflow-x-clip font-sans text-[#0F172A] bg-[#F4F7FA] antialiased">
         <img
@@ -2245,14 +2226,9 @@ export default function FacultyDashboard({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowLoginPage(false)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-[#F1F5F9] border border-slate-300 text-[#1E3A5F] text-[13px] font-semibold cursor-pointer transition-colors shadow-2xs"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#1E3A5F]" />
-              <span>Quay về Trang chủ</span>
-            </button>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#F1F5F9] border border-slate-200 text-[#1E3A5F] text-[13px] font-semibold">
+              <span>Cổng Giảng viên &amp; Quản trị</span>
+            </span>
           </div>
         </header>
 
