@@ -582,17 +582,16 @@ export default function App() {
       {/* Giao diện chính của ứng dụng Sinh viên (Holder Node) */}
       <BrowserRouter>
       {/* Khung Smartphone 430px Cố Định Chính Giữa + Tự Động Tụt Dưới Tai Thỏ / Dynamic Island (--sat) */}
-      <div className="mobile-viewport mobile-app-root bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+      <div className="mobile-viewport mobile-app-root bg-[#F4F7FA] text-[#0F172A]">
         
-        {/* Top Header Chuẩn Native iOS / Android (Đồng bộ UTH Royal Navy & Zero-Blur 60fps) */}
+        {/* Top Header Chuẩn Light Mode Tinh Tế (UTH TrustID • Holder Node) */}
         <header
-          className="border-b border-[#1ECAD3]/25 transition-colors duration-200"
+          className="border-b border-slate-200/90 transition-colors duration-200 bg-white/95 backdrop-blur-xs"
           style={{
             flexShrink: 0,
             position: 'sticky',
             top: 0,
             zIndex: 50,
-            background: 'linear-gradient(135deg, #16345E 0%, #0F2547 100%)',
             padding: '10px 14px',
             width: '100%'
           }}
@@ -603,14 +602,14 @@ export default function App() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: 0 }}>
               <div
                 style={{
-                  background: 'rgba(255, 255, 255, 0.96)',
+                  background: '#F4F7FA',
+                  border: '1px solid #E2E8F0',
                   padding: '3px 7px',
                   borderRadius: '8px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  flexShrink: 0,
-                  boxShadow: '0 2px 6px rgba(0, 0, 0, 0.2)'
+                  flexShrink: 0
                 }}
               >
                 <img
@@ -620,11 +619,11 @@ export default function App() {
                 />
               </div>
               <div style={{ minWidth: 0 }}>
-                <div className="text-white" style={{ fontWeight: 800, fontSize: '13.5px', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
-                  UTH-Trust<span className="text-[#64F5DF]">ID</span>
+                <div className="text-[#0F172A]" style={{ fontWeight: 800, fontSize: '13.5px', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
+                  UTH <span className="text-[#2563EB]">TrustID</span>
                 </div>
-                <div className="text-sky-200/90" style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.4px', whiteSpace: 'nowrap' }}>
-                  VÍ ĐỊNH DANH • SINH VIÊN
+                <div className="text-slate-500" style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.4px', whiteSpace: 'nowrap' }}>
+                  VÍ ĐỊNH DANH • HOLDER NODE
                 </div>
               </div>
             </div>
@@ -636,7 +635,7 @@ export default function App() {
               <button
                 onClick={handleLockSession}
                 title="Khóa phiên bảo mật ngay (Test Auto-Lock / PIN 123456)"
-                className="btn-press bg-[#4FF0D6]/15 border border-[#4FF0D6]/35 text-[#64F5DF]"
+                className="btn-press bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[#0F172A]"
                 style={{
                   padding: '5px 8px',
                   borderRadius: '12px',
@@ -651,7 +650,7 @@ export default function App() {
 
               <span
                 title="Thiết bị Sinh viên đã tách biệt hoàn toàn khỏi quyền Giảng viên (Zero-Trust Holder Node)"
-                className="bg-[#4FF0D6]/15 border border-[#4FF0D6]/40 text-[#64F5DF]"
+                className="bg-emerald-50 border border-emerald-200 text-[#10B981]"
                 style={{
                   padding: '4px 9px',
                   borderRadius: '999px',
@@ -709,7 +708,7 @@ export default function App() {
         )}
 
         {/* Vùng Nội Dung Cuộn Bên Trong Khung Điện Thoại */}
-        <main className="mobile-scroll-body bg-slate-950 transition-colors duration-200">
+        <main className="mobile-scroll-body bg-[#F4F7FA] text-[#0F172A] transition-colors duration-200">
           <Routes>
             {/* 1. VAI TRÒ HOLDER - SINH VIÊN (/student & /wallet) */}
             <Route path="/" element={<Navigate to="/student" replace />} />

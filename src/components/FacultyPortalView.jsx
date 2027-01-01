@@ -665,7 +665,7 @@ export default function FacultyPortalView({
     displayCourses.find((c) => c.courseCode === sessionForm.courseCode) || activeCourseObj;
 
   return (
-    <div className="uth-light-portal min-h-screen lg:h-screen lg:overflow-hidden w-full bg-[#F3F6FB] text-slate-800 font-sans flex flex-col lg:flex-row antialiased">
+    <div className="uth-light-portal min-h-screen lg:h-screen lg:overflow-hidden w-full bg-[#F4F7FA] text-[#0F172A] font-sans flex flex-col lg:flex-row antialiased">
       {/* ==================== SIDEBAR TRÁI XANH NAVY UTH (9 MỤC VỪA KHÍT CHIỀU CAO DESKTOP) ==================== */}
       <aside
         className={`${
@@ -1795,141 +1795,264 @@ export default function FacultyPortalView({
                 </div>
 
                 {liveStageToolTab === 'QR' && (
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                    {/* Cột trái: Mã QR vừa khít khung */}
-                    <div className="lg:col-span-5 p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex flex-col items-center justify-center text-center space-y-3.5">
-                      <div
-                        onClick={() => setIsProjectorFullscreen(true)}
-                        title="Nhấp để phóng to toàn màn chiếu"
-                        className="relative p-3.5 bg-white rounded-2xl border-2 border-slate-200 shadow-2xs cursor-pointer hover:border-blue-400 transition-colors"
-                      >
-                        <QRCodeCanvas
-                          value={
-                            qrPayloadString ||
-                            `UTH_ID:${sessionId || 'SES_CT101'}:${currentNonce}`
-                          }
-                          size={216}
-                          level="H"
-                          includeMargin={false}
-                          style={{ width: '100%', height: 'auto', maxWidth: '216px' }}
-                        />
-                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                          <div className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 shadow-sm flex items-center justify-center">
-                            <img
-                              src="/uth-logo.png"
-                              alt="UTH"
-                              className="h-4 w-auto object-contain"
-                            />
-                          </div>
+                  <div className="space-y-4">
+                    {/* Thanh Tiến Độ Điểm Danh + Xuất Excel + Chốt Sổ Buổi Học (Chuẩn Ảnh Tham Chiếu) */}
+                    <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+                      <div className="flex-1 min-w-[240px] space-y-2">
+                        <div className="flex items-center justify-between text-xs sm:text-[13px]">
+                          <span className="font-bold text-[#0F172A] uppercase tracking-wide">
+                            Tiến độ điểm danh: {liveAuthenticatedCount} / {classTotalSize} sinh viên ({String(liveAuthenticatedPct).replace('.', ',')}%)
+                          </span>
+                          <span className="font-bold text-[#10B981] tabular-nums">
+                            {String(liveAuthenticatedPct).replace('.', ',')}%
+                          </span>
+                        </div>
+                        <div className="w-full h-2.5 rounded-full bg-slate-200/80 overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-[#10B981] transition-all duration-500"
+                            style={{ width: `${liveAuthenticatedPct}%` }}
+                          />
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
-                        <span className="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-mono font-semibold tabular-nums">
-                          ⏱ {timerProgress}s / {rotateInterval}s
-                        </span>
-                        <span className="px-3 py-1 rounded-full bg-white border border-slate-200 font-mono text-slate-700 font-semibold">
-                          {currentNonce}
-                        </span>
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <button
                           type="button"
-                          onClick={handleInstantRotateNonce}
-                          className="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-semibold cursor-pointer inline-flex items-center gap-1"
+                          onClick={handleExportCSV}
+                          className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-[#0F172A] text-xs sm:text-[13px] font-semibold cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
                         >
-                          <RefreshCw className="w-3 h-3" />
-                          <span>Đổi QR</span>
+                          <Download className="w-3.5 h-3.5 text-slate-600" />
+                          <span>Xuất File Excel (.xlsx)</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (isCreated) handleFinalizeSession();
+                            setSidebarTab('RESULTS');
+                          }}
+                          className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs sm:text-[13px] font-semibold border-none cursor-pointer inline-flex items-center gap-1.5 shadow-sm"
+                        >
+                          <Lock className="w-3.5 h-3.5" />
+                          <span>Chốt Sổ Buổi Học</span>
                         </button>
                       </div>
                     </div>
 
-                    {/* Cột phải: Thông tin phiên & Tiến độ + Điều khiển nhanh */}
-                    <div className="lg:col-span-7 p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between space-y-5">
-                      <div className="space-y-4">
-                        <h2 className="text-lg font-bold text-[#0F294E] m-0">
-                          Thông tin phiên
-                        </h2>
+                    {/* Bố cục 2 cột: Trái (QR + Radar + IDS) | Phải (Danh sách hiện diện) */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                      {/* Cột trái (7 cột): Mã QR + Vòng Nonce 35s + Radar mini + IDS */}
+                      <div className="lg:col-span-7 flex flex-col gap-4">
+                        <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-4">
+                          <div className="flex items-center justify-between gap-2">
+                            <h2 className="text-xs font-bold text-[#0F172A] uppercase tracking-wider m-0">
+                              Mã QR &amp; PIN điểm danh
+                            </h2>
+                            <button
+                              type="button"
+                              onClick={handleInstantRotateNonce}
+                              className="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer inline-flex items-center gap-1"
+                            >
+                              <RefreshCw className="w-3 h-3" />
+                              <span>Đổi mã</span>
+                            </button>
+                          </div>
 
-                        <div className="space-y-3 text-sm">
-                          <div className="flex items-center gap-2.5 text-slate-700">
-                            <BookOpen className="w-4 h-4 text-[#2563EB] shrink-0" />
-                            <span>Lớp học:</span>
-                            <strong className="text-[#0F294E]">
-                              {sessionConfig.courseCode || activeCourseObj.courseCode} –{' '}
-                              {sessionConfig.courseName || activeCourseObj.courseName}
-                            </strong>
-                          </div>
-                          <div className="flex items-center gap-2.5 text-slate-700">
-                            <Calendar className="w-4 h-4 text-[#2563EB] shrink-0" />
-                            <span>Buổi học:</span>
-                            <strong className="text-[#0F294E]">7 ({sessionForm.note})</strong>
-                          </div>
-                          <div className="flex items-center gap-2.5 text-slate-700">
-                            <Users className="w-4 h-4 text-[#2563EB] shrink-0" />
-                            <span>Số sinh viên:</span>
-                            <strong className="text-[#0F294E] tabular-nums">{classTotalSize}</strong>
-                          </div>
-                          <div className="flex items-center gap-2.5 text-slate-700">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                            <span>Đã điểm danh:</span>
-                            <strong className="text-emerald-700 tabular-nums">
-                              {liveAuthenticatedCount}
-                            </strong>
-                          </div>
-                          <div className="flex items-center gap-2.5 text-slate-700">
-                            <XCircle className="w-4 h-4 text-rose-500 shrink-0" />
-                            <span>Chưa điểm danh:</span>
-                            <strong className="text-rose-600 tabular-nums">
-                              {liveNotCheckedCount}
-                            </strong>
+                          <div className="flex flex-col sm:flex-row items-center justify-around gap-5 py-1">
+                            <div
+                              onClick={() => setIsProjectorFullscreen(true)}
+                              title="Nhấp để phóng to toàn màn chiếu"
+                              className="relative p-3 bg-white rounded-2xl border border-slate-200 shadow-xs cursor-pointer hover:border-[#2563EB] transition-colors shrink-0"
+                            >
+                              <QRCodeCanvas
+                                value={
+                                  qrPayloadString ||
+                                  `UTH_ID:${sessionId || 'SES_CT101'}:${currentNonce}`
+                                }
+                                size={186}
+                                level="H"
+                                includeMargin={false}
+                                style={{ width: '100%', height: 'auto', maxWidth: '186px' }}
+                              />
+                              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div className="px-2 py-0.5 rounded-md bg-white border border-slate-200 shadow-xs">
+                                  <img
+                                    src="/uth-logo.png"
+                                    alt="UTH"
+                                    className="h-3.5 w-auto object-contain"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* Vòng tròn đếm ngược Nonce + Mã PIN dự phòng */}
+                            <div className="flex flex-col items-center text-center space-y-3">
+                              <div className="relative w-20 h-20 flex items-center justify-center">
+                                <svg className="w-full h-full -rotate-90" viewBox="0 0 80 80">
+                                  <circle cx="40" cy="40" r="34" fill="none" stroke="#E2E8F0" strokeWidth="6" />
+                                  <circle
+                                    cx="40"
+                                    cy="40"
+                                    r="34"
+                                    fill="none"
+                                    stroke="#2563EB"
+                                    strokeWidth="6"
+                                    strokeLinecap="round"
+                                    strokeDasharray={213.6}
+                                    strokeDashoffset={
+                                      213.6 * (1 - Math.max(0, Math.min(1, timerProgress / Math.max(1, rotateInterval))))
+                                    }
+                                    className="transition-[stroke-dashoffset] duration-700"
+                                  />
+                                </svg>
+                                <span className="absolute text-lg font-bold text-[#0F172A] tabular-nums">
+                                  {timerProgress}s
+                                </span>
+                              </div>
+                              <div className="text-xs font-medium text-slate-500">
+                                Xoay mã Nonce ({rotateInterval}s)
+                              </div>
+                              <div className="px-3.5 py-2 rounded-xl bg-[#F4F7FA] border border-slate-200/80">
+                                <div className="text-[11px] font-semibold text-slate-500 uppercase">
+                                  Mã Nonce hiện tại
+                                </div>
+                                <div className="text-sm font-mono font-bold text-[#0F172A] mt-0.5">
+                                  {currentNonce}
+                                </div>
+                              </div>
+                            </div>
                           </div>
                         </div>
 
-                        {/* Thanh tiến độ tỷ lệ điểm danh đúng theo ảnh 2 ô 4 */}
-                        <div className="space-y-2 pt-2 border-t border-slate-200">
-                          <div className="flex items-center justify-between text-sm">
-                            <span className="font-semibold text-slate-700">Tỷ lệ điểm danh</span>
-                            <strong className="text-emerald-700 font-bold tabular-nums">
-                              {String(liveAuthenticatedPct).replace('.', ',')}%
-                            </strong>
+                        {/* 2 thẻ dưới: Radar Không Gian + Kiểm toán An ninh IDS (Hậu kiểm Vàng Hổ Phách #F59E0B) */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+                          <div
+                            onClick={() => setLiveStageToolTab('RADAR')}
+                            className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:border-[#2563EB]/60 transition-colors cursor-pointer flex flex-col justify-between gap-3"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <h3 className="text-xs font-bold text-[#0F172A] uppercase tracking-wide m-0">
+                                Bản đồ Radar (R ≤ {sessionConfig.maxRadiusMeters || 35}m)
+                              </h3>
+                              <MapPin className="w-4 h-4 text-[#2563EB] shrink-0" />
+                            </div>
+                            <div className="relative mx-auto w-28 h-28 rounded-full bg-[#F4F7FA] border border-slate-200 flex items-center justify-center">
+                              <div className="w-20 h-20 rounded-full border border-dashed border-emerald-400/70 flex items-center justify-center">
+                                <div className="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
+                                  <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB]" />
+                                </div>
+                              </div>
+                              <span className="absolute top-4 left-7 w-2 h-2 rounded-full bg-[#10B981]" />
+                              <span className="absolute bottom-5 right-6 w-2 h-2 rounded-full bg-[#10B981]" />
+                              <span className="absolute top-7 right-4 w-2 h-2 rounded-full bg-[#F59E0B]" />
+                            </div>
+                            <div className="text-center text-xs font-semibold text-slate-600">
+                              Tâm phòng {sessionConfig.room || activeCourseObj.defaultRoom} • Bấm mở Radar
+                            </div>
                           </div>
-                          <div className="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
-                            <div
-                              className="h-full rounded-full bg-gradient-to-r from-[#22C55E] to-[#16A34A] transition-all duration-500"
-                              style={{ width: `${liveAuthenticatedPct}%` }}
-                            />
+
+                          <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex flex-col justify-between gap-3">
+                            <div className="space-y-2">
+                              <h3 className="text-xs font-bold text-[#0F172A] uppercase tracking-wide m-0">
+                                Kiểm toán an ninh (IDS)
+                              </h3>
+                              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200/90 text-amber-800 text-xs font-medium flex items-start gap-2">
+                                <ShieldAlert className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" />
+                                <span>
+                                  {securityAlerts?.length > 0
+                                    ? `Phát hiện ${securityAlerts.length} cảnh báo bất thường trong phiên.`
+                                    : 'Hệ thống giám sát thiết bị & vị trí đang hoạt động.'}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="space-y-2">
+                              <button
+                                type="button"
+                                onClick={() => handleTriggerSpotCheck('ALL')}
+                                disabled={spotCheckState?.active}
+                                className="w-full py-2.5 px-3 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold border-none cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+                              >
+                                <Sparkles className="w-3.5 h-3.5" />
+                                <span>
+                                  {spotCheckState?.active
+                                    ? `Đang hậu kiểm (${spotCheckState.countdown}s)`
+                                    : 'PHÁT LỆNH HẬU KIỂM (60s)'}
+                                </span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setManualCheckInContext(null);
+                                  setShowManualCheckInModal(true);
+                                }}
+                                className="w-full py-2 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-[#0F172A] text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
+                              >
+                                <UserPlus className="w-3.5 h-3.5 text-[#2563EB]" />
+                                <span>Duyệt ngoại lệ thủ công</span>
+                              </button>
+                            </div>
                           </div>
                         </div>
                       </div>
 
-                      {/* Thanh 4 chức năng thực chiến tại phòng học (Đồng bộ 100% FacultyDashboard) */}
-                      <div className="space-y-3 pt-2">
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setManualCheckInContext(null);
-                              setShowManualCheckInModal(true);
-                            }}
-                            className="p-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
-                          >
-                            <UserPlus className="w-3.5 h-3.5 text-[#2563EB]" />
-                            <span>+ Thủ công</span>
-                          </button>
+                      {/* Cột phải (5 cột): Danh sách hiện diện trực tiếp */}
+                      <div className="lg:col-span-5 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex flex-col justify-between gap-3">
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <h2 className="text-xs font-bold text-[#0F294E] uppercase tracking-wider m-0">
+                              Danh sách hiện diện ({liveAuthenticatedCount}/{classTotalSize})
+                            </h2>
+                            <button
+                              type="button"
+                              onClick={handleToggleSessionState}
+                              className="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 cursor-pointer inline-flex items-center gap-1"
+                            >
+                              {isSessionOpen ? (
+                                <Lock className="w-3 h-3 text-slate-600" />
+                              ) : (
+                                <Unlock className="w-3 h-3 text-[#10B981]" />
+                              )}
+                              <span>{isSessionOpen ? 'Khóa QR' : 'Mở QR'}</span>
+                            </button>
+                          </div>
 
-                          <button
-                            type="button"
-                            onClick={() => handleTriggerSpotCheck('ALL')}
-                            disabled={spotCheckState?.active}
-                            className="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
-                          >
-                            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                            <span>
-                              {spotCheckState?.active
-                                ? `FaceID ${spotCheckState.countdown}s`
-                                : 'Hậu kiểm 60s'}
-                            </span>
-                          </button>
+                          <div className="divide-y divide-slate-100 max-h-[340px] overflow-y-auto pr-1">
+                            {sessionStudentRows.slice(0, 7).map((st) => {
+                              const ok = st.attStatus === 'PRESENT';
+                              return (
+                                <div
+                                  key={st.studentId}
+                                  className="py-2.5 flex items-center justify-between gap-2.5"
+                                >
+                                  <div className="flex items-center gap-2.5 min-w-0">
+                                    <div className="w-8 h-8 rounded-full bg-[#F4F7FA] border border-slate-200 text-[#0F172A] text-xs font-bold flex items-center justify-center shrink-0">
+                                      {st.name.split(' ').slice(-1)[0]?.[0] || 'S'}
+                                    </div>
+                                    <div className="min-w-0">
+                                      <div className="text-[13px] font-semibold text-[#0F172A] truncate">
+                                        {st.name}
+                                      </div>
+                                      <div className="text-[11px] font-mono text-slate-500 truncate">
+                                        MSSV: {st.studentId}
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <span
+                                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${
+                                      ok
+                                        ? 'bg-emerald-50 text-[#10B981] border border-emerald-200'
+                                        : 'bg-rose-50 text-rose-600 border border-rose-200'
+                                    }`}
+                                  >
+                                    {ok ? 'Đã xác thực ✓' : 'Chưa điểm danh'}
+                                  </span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
 
+                        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
                           <button
                             type="button"
                             onClick={() =>
@@ -1939,42 +2062,27 @@ export default function FacultyPortalView({
                                   : 'CAMPUS_WIFI'
                               )
                             }
-                            className="p-2.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
+                            className="py-2 px-3 rounded-xl bg-[#F4F7FA] hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-[#0F172A] cursor-pointer inline-flex items-center justify-center gap-1.5"
                           >
                             {sessionConfig.networkMode === 'CAMPUS_WIFI' ? (
-                              <Wifi className="w-3.5 h-3.5 text-sky-600" />
+                              <Wifi className="w-3.5 h-3.5 text-[#2563EB]" />
                             ) : (
-                              <Radio className="w-3.5 h-3.5 text-sky-600" />
+                              <Radio className="w-3.5 h-3.5 text-[#2563EB]" />
                             )}
                             <span>
-                              {sessionConfig.networkMode === 'CAMPUS_WIFI'
-                                ? 'Wi-Fi Trường'
-                                : 'Mạng 4G/5G'}
+                              {sessionConfig.networkMode === 'CAMPUS_WIFI' ? 'Wi-Fi Trường' : 'Mạng 4G/5G'}
                             </span>
                           </button>
 
                           <button
                             type="button"
-                            onClick={handleToggleSessionState}
-                            className="p-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5"
+                            onClick={() => setSidebarTab('RESULTS')}
+                            className="py-2 px-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold border-none cursor-pointer inline-flex items-center justify-center gap-1.5"
                           >
-                            {isSessionOpen ? (
-                              <Lock className="w-3.5 h-3.5 text-slate-600" />
-                            ) : (
-                              <Unlock className="w-3.5 h-3.5 text-emerald-600" />
-                            )}
-                            <span>{isSessionOpen ? 'Khóa QR' : 'Mở QR'}</span>
+                            <Users className="w-3.5 h-3.5" />
+                            <span>Bảng kết quả</span>
                           </button>
                         </div>
-
-                        <button
-                          type="button"
-                          onClick={() => setSidebarTab('RESULTS')}
-                          className="w-full py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold border-none cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm"
-                        >
-                          <Users className="w-4 h-4" />
-                          <span>Xem danh sách kết quả điểm danh</span>
-                        </button>
                       </div>
                     </div>
                   </div>

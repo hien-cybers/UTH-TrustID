@@ -1,18 +1,18 @@
-// src/utils/theme.js - Cố định Chế độ Tối (Dark Mode) toàn hệ thống
+// src/utils/theme.js - Chuẩn hóa Giao diện Sáng (Light Mode #F4F7FA) toàn hệ thống
 export function toggleTheme() {
   if (typeof document !== 'undefined') {
     const root = document.documentElement;
-    root.classList.add('dark');
-    root.classList.remove('light');
-    root.setAttribute('data-theme', 'dark');
+    root.classList.remove('dark');
+    root.classList.add('light');
+    root.setAttribute('data-theme', 'light');
   }
   try {
-    localStorage.setItem('uth_theme', 'dark');
+    localStorage.setItem('uth_theme', 'light');
   } catch {}
-  return true;
+  return false;
 }
 
 export function getInitialThemeIsDark() {
   toggleTheme();
-  return true;
+  return false;
 }

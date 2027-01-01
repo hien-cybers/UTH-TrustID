@@ -50,39 +50,39 @@
   --shadow-card: 0 8px 26px rgba(0, 10, 24, 0.55);
 }
 
-/* Light Mode chuẩn Design System (bg-slate-100 / bg-white / border-slate-200 / text-slate-900) */
+/* Light Mode chuẩn Design System (#F4F7FA / #FFFFFF / #0F172A / #2563EB / #10B981 / #F59E0B) */
 html:not(.dark),
 [data-theme="light"] {
-  --bg-page: #F1F5F9;
-  --bg-root: #F1F5F9;
+  --bg-page: #F4F7FA;
+  --bg-root: #F4F7FA;
   --bg-card: #FFFFFF;
   --bg-card-elevated: #F8FAFC;
   --bg-inset: #F8FAFC;
   --bg-header: rgba(255, 255, 255, 0.96);
   --border-hairline: #E2E8F0;
-  --border-active: rgba(8, 145, 178, 0.45);
+  --border-active: rgba(37, 99, 235, 0.45);
 
   --text-main: #0F172A;
   --text-muted: #475569;
   --text-dim: #64748B;
 
-  --accent-cyan: #0891B2;
-  --accent-blue: #0369A1;
-  --accent-green: #059669;
-  --accent-amber: #D97706;
+  --accent-cyan: #2563EB;
+  --accent-blue: #2563EB;
+  --accent-green: #10B981;
+  --accent-amber: #F59E0B;
   --accent-rose: #E11D48;
 
-  --tone-cyan: #0E7490;
-  --tone-sky: #0369A1;
-  --tone-blue: #1D4ED8;
-  --tone-green: #047857;
-  --tone-amber: #B45309;
-  --tone-rose: #BE123C;
-  --tone-red: #B91C1C;
-  --tone-purple: #7E22CE;
+  --tone-cyan: #2563EB;
+  --tone-sky: #2563EB;
+  --tone-blue: #2563EB;
+  --tone-green: #10B981;
+  --tone-amber: #F59E0B;
+  --tone-rose: #E11D48;
+  --tone-red: #DC2626;
+  --tone-purple: #6D28D9;
 
   --tint-amber: #FFFBEB;
-  --tint-cyan: #ECFEFF;
+  --tint-cyan: #EFF6FF;
   --tint-green: #ECFDF5;
   --tint-rose: #FFF1F2;
   --tint-neutral: #F1F5F9;
@@ -91,7 +91,7 @@ html:not(.dark),
   --bg-modal: #FFFFFF;
   --bg-modal-footer: #F8FAFC;
   --bg-code: #F1F5F9;
-  --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
 html:not(.dark) .glass-card,
@@ -151,7 +151,7 @@ html, body {
   width: 100%;
   height: 100%;
   min-height: 100dvh;
-  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-page) !important;
   background: var(--bg-page) !important;
   color: var(--text-main);

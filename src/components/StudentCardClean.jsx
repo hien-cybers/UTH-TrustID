@@ -63,28 +63,21 @@ export default function StudentCardClean({
         onClick={() => setIsFlipped((prev) => !prev)}
         className={`card-3d-inner cursor-pointer ${isFlipped ? 'is-flipped' : ''}`}
       >
-        {/* ==================== MẶT TRƯỚC (FRONT FACE): THÔNG TIN SINH VIÊN & THƯƠNG HIỆU UTH ==================== */}
+        {/* ==================== MẶT TRƯỚC (FRONT FACE): THẺ TRẮNG LIGHT MODE TINH TẾ & THƯƠNG HIỆU UTH ==================== */}
         <div
-          className="card-3d-face relative rounded-[26px] p-5 border shadow-xl transition-transform duration-300 bg-gradient-to-br from-[#16345E] via-[#122B50] to-[#0B1C36] border-[#1ECAD3]/45 text-slate-100 overflow-hidden"
+          className="card-3d-face relative rounded-[24px] p-5 border shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-transform duration-300 bg-white border-slate-200/90 text-[#0F172A] overflow-hidden"
           style={{ contain: 'layout paint' }}
         >
-          {/* Hình nền mờ tòa nhà UTH chính thức (Zero-Blur GPU friendly) */}
+          {/* Hình nền mờ nhẹ tòa nhà UTH */}
           <div
-            className="absolute inset-0 bg-cover bg-center opacity-[0.14] pointer-events-none"
+            className="absolute inset-0 bg-cover bg-center opacity-[0.06] pointer-events-none"
             style={{ backgroundImage: "url('/uth-campus-banner.jpg')" }}
-          />
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                'radial-gradient(circle at 88% 12%, rgba(30, 202, 211, 0.22) 0%, transparent 55%), linear-gradient(135deg, rgba(22, 52, 94, 0.72) 0%, rgba(11, 28, 54, 0.92) 100%)'
-            }}
           />
 
           {/* Header Thẻ Mặt Trước: Logo UTH Chính Thức */}
-          <div className="relative z-10 flex items-center justify-between pb-3.5 border-b border-white/15 gap-2">
+          <div className="relative z-10 flex items-center justify-between pb-3.5 border-b border-slate-100 gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="px-2 py-1 rounded-lg bg-white/95 border border-white/40 flex items-center justify-center flex-shrink-0 shadow-xs">
+              <div className="px-2 py-1 rounded-lg bg-[#F4F7FA] border border-slate-200/80 flex items-center justify-center flex-shrink-0">
                 <img
                   src="/uth-logo.png"
                   alt="UTH"
@@ -92,18 +85,18 @@ export default function StudentCardClean({
                 />
               </div>
               <div className="min-w-0">
-                <p className="text-[11.5px] font-extrabold uppercase tracking-tight text-white m-0 truncate">
+                <p className="text-[11.5px] font-bold uppercase tracking-tight text-[#0F172A] m-0 truncate">
                   ĐH Giao thông Vận tải TP.HCM
                 </p>
-                <p className="text-[10.5px] font-mono font-bold text-[#64F5DF] m-0 truncate">
-                  THẺ SINH VIÊN SỐ • W3C DID
+                <p className="text-[10.5px] font-mono font-semibold text-slate-500 m-0 truncate">
+                  W3C VERIFIABLE CREDENTIAL
                 </p>
               </div>
             </div>
 
-            <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-bold bg-[#4FF0D6]/15 text-[#64F5DF] border border-[#4FF0D6]/40 flex items-center gap-1.5 flex-shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#64F5DF]" />
-              {student.status || "ACTIVE"}
+            <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-emerald-50 text-[#10B981] border border-emerald-200 flex items-center gap-1.5 flex-shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+              {student.status === 'ACTIVE' || !student.status ? 'ĐÃ KÍCH HOẠT' : student.status}
             </span>
           </div>
 
@@ -116,13 +109,13 @@ export default function StudentCardClean({
               <img
                 src={student.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"}
                 alt={student.name}
-                className="w-20 h-24 rounded-2xl object-cover border-2 border-[#4FF0D6]/45 shadow-md block bg-slate-900"
+                className="w-20 h-24 rounded-2xl object-cover border border-slate-200 shadow-xs block bg-slate-100"
               />
               {onAvatarChange && (
                 <>
                   <label
                     htmlFor="student-card-avatar-upload"
-                    className="block text-[11px] font-bold text-[#64F5DF] mt-1.5 cursor-pointer hover:underline"
+                    className="block text-[11px] font-bold text-[#2563EB] mt-1.5 cursor-pointer hover:underline"
                   >
                     Đổi ảnh
                   </label>
@@ -138,39 +131,39 @@ export default function StudentCardClean({
             </div>
 
             <div className="min-w-0 flex-1">
-              <h3 className="text-[17px] font-extrabold truncate text-white m-0 tracking-tight">
+              <h3 className="text-[17px] font-bold truncate text-[#0F172A] m-0 tracking-tight">
                 {student.name}
               </h3>
-              <p className="text-[12.5px] font-mono font-bold text-[#64F5DF] mt-0.5 mb-0">
+              <p className="text-[12.5px] font-mono font-bold text-[#2563EB] mt-0.5 mb-0">
                 MSSV: {student.studentId}
               </p>
-              <div className="mt-2 space-y-1 text-xs text-slate-200">
+              <div className="mt-2 space-y-1 text-xs text-slate-600">
                 <p className="truncate m-0">
-                  <span className="text-slate-300">Ngành:</span> <b className="text-white">{student.major}</b>
+                  <span className="text-slate-500">Ngành:</span> <b className="text-[#0F172A]">{student.major}</b>
                 </p>
                 <p className="truncate m-0">
-                  <span className="text-slate-300">Khoa:</span> <b className="text-white">{student.faculty || "Công nghệ Thông tin"}</b>
+                  <span className="text-slate-500">Khoa:</span> <b className="text-[#0F172A]">{student.faculty || "Công nghệ Thông tin"}</b>
                 </p>
               </div>
             </div>
           </div>
 
           {/* Footer Thẻ Mặt Trước */}
-          <div className="relative z-10 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-mono">
+          <div className="relative z-10 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono">
             <button
               type="button"
               onClick={handleCopy}
-              className="flex items-center gap-1.5 text-slate-300 hover:text-[#64F5DF] transition-colors bg-transparent border-none p-0 cursor-pointer"
+              className="flex items-center gap-1.5 text-slate-600 hover:text-[#2563EB] transition-colors bg-transparent border-none p-0 cursor-pointer"
             >
               <span>DID:</span>
-              <span className="underline decoration-dotted font-semibold text-[#64F5DF]">{shortAddress}</span>
-              <span className="px-1.5 py-0.5 rounded-md bg-white/10 text-[10.5px] text-slate-200">
+              <span className="underline decoration-dotted font-semibold text-[#2563EB]">{shortAddress}</span>
+              <span className="px-1.5 py-0.5 rounded-md bg-[#F4F7FA] border border-slate-200 text-[10.5px] text-slate-700">
                 {copied ? "✓ Đã chép" : "Sao chép"}
               </span>
             </button>
 
-            <span className="text-slate-300 text-[11.5px]">
-              Hạn: <strong className="text-white">{student.validUntil || "2027"}</strong>
+            <span className="text-slate-500 text-[11.5px]">
+              Hạn: <strong className="text-[#0F172A]">{student.validUntil || "2027"}</strong>
             </span>
           </div>
         </div>

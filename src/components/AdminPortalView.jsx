@@ -493,7 +493,7 @@ export default function AdminPortalView({
   const latestMerkle = merkleBatches[0] || INITIAL_MERKLE_BATCHES[0];
 
   return (
-    <div className="uth-light-portal min-h-screen lg:h-screen lg:overflow-hidden w-full bg-[#F3F6FB] text-slate-800 font-sans flex flex-col lg:flex-row antialiased">
+    <div className="uth-light-portal min-h-screen lg:h-screen lg:overflow-hidden w-full bg-[#F4F7FA] text-[#0F172A] font-sans flex flex-col lg:flex-row antialiased">
       {/* ==================== SIDEBAR TRÁI XANH NAVY UTH (10 MỤC VỪA KHÍT CHIỀU CAO DESKTOP) ==================== */}
       <aside
         className={`${

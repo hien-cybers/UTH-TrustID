@@ -33,18 +33,17 @@ export default function MobileNavigation({ activeCourseSession = null, spotCheck
           max-width: 404px;
           height: 64px;
           padding: 5px 6px;
-          background: linear-gradient(145deg, rgba(20, 47, 86, 0.97) 0%, rgba(11, 27, 51, 0.99) 100%);
-          border: 1px solid rgba(79, 240, 214, 0.34);
-          border-radius: 26px;
+          background: rgba(255, 255, 255, 0.96);
+          backdrop-filter: blur(12px);
+          border: 1px solid #E2E8F0;
+          border-radius: 24px;
           display: flex;
           justify-content: space-between;
           align-items: center;
           gap: 6px;
           z-index: 100;
           box-sizing: border-box;
-          box-shadow:
-            0 14px 32px rgba(0, 6, 18, 0.72),
-            inset 0 1px 0 rgba(255, 255, 255, 0.14);
+          box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
         }
 
         @media (max-width: 480px) {
@@ -61,29 +60,27 @@ export default function MobileNavigation({ activeCourseSession = null, spotCheck
           justify-content: center;
           gap: 3px;
           text-decoration: none;
-          color: #CBD5E1;
+          color: #64748B;
           font-size: 11.5px;
           font-weight: 600;
           letter-spacing: 0.1px;
           transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, background-color 0.2s ease;
           width: 33.33%;
           height: 52px;
-          border-radius: 20px;
+          border-radius: 18px;
           border: 1px solid transparent;
         }
 
         .tab-item:hover {
-          color: #E2E8F0;
+          color: #0F172A;
         }
 
         .tab-active {
-          color: #64F5DF !important;
-          background: linear-gradient(135deg, rgba(79, 240, 214, 0.18) 0%, rgba(34, 211, 238, 0.08) 100%);
-          border: 1px solid rgba(79, 240, 214, 0.38);
+          color: #2563EB !important;
+          background: #EFF6FF;
+          border: 1px solid #BFDBFE;
           font-weight: 700;
-          box-shadow:
-            0 4px 14px rgba(79, 240, 214, 0.16),
-            inset 0 1px 0 rgba(255, 255, 255, 0.16);
+          box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
         }
 
         .tab-icon-wrap {
