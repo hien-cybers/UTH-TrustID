@@ -34,6 +34,7 @@ import { setItem, getItem, removeItem } from '../utils/db';
 import { setActiveWallet } from '../utils/sessionKeyVault';
 import FaceIDModal from '../components/FaceIDModal';
 import StudentCardClean from '../components/StudentCardClean';
+import { SlidingIndicator, AnimatedPage } from '../components/AnimatePrimitives';
 import '../styles/animations.css';
 
 export default function StudentWalletPro({
@@ -374,34 +375,34 @@ export default function StudentWalletPro({
         </div>
       </div>
 
-      {/* SEGMENTED PILL TABS (CHUẨN UI/UX PRO MAX & ẢNH THAM CHIẾU) */}
-      <div className="grid grid-cols-2 gap-1.5 p-1 mb-3.5 rounded-xl bg-slate-100 border border-slate-200/80" role="tablist" aria-label="Chế độ xem Ví Sinh Viên">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={walletSubTab === 'CARD'}
-          onClick={() => setWalletSubTab('CARD')}
-          className={`min-h-[40px] px-3 py-2 rounded-lg text-xs font-semibold transition-all border-none cursor-pointer ${
-            walletSubTab === 'CARD'
-              ? 'bg-[#2563EB] text-white shadow-xs'
-              : 'bg-transparent text-slate-600 hover:text-[#0F172A]'
-          }`}
-        >
-          Thẻ Số DID &amp; Bảo Mật
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={walletSubTab === 'HISTORY'}
-          onClick={() => setWalletSubTab('HISTORY')}
-          className={`min-h-[40px] px-3 py-2 rounded-lg text-xs font-semibold transition-all border-none cursor-pointer ${
-            walletSubTab === 'HISTORY'
-              ? 'bg-[#2563EB] text-white shadow-xs'
-              : 'bg-transparent text-slate-600 hover:text-[#0F172A]'
-          }`}
-        >
-          Lịch Sử Chuyên Cần
-        </button>
+      {/* SEGMENTED PILL TABS (ANIMATE UI SLIDING INDICATOR) */}
+      <div className="grid grid-cols-2 gap-1 p-1 mb-3.5 rounded-xl bg-slate-100 border border-slate-200/80 relative" role="tablist" aria-label="Chế độ xem Ví Sinh Viên">
+        {[
+          { id: 'CARD', label: 'Thẻ Số DID & Bảo Mật' },
+          { id: 'HISTORY', label: 'Lịch Sử Chuyên Cần' }
+        ].map((tab) => {
+          const active = walletSubTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setWalletSubTab(tab.id)}
+              className={`relative min-h-[40px] px-3 py-2 rounded-lg text-xs font-semibold transition-colors border-none cursor-pointer bg-transparent ${
+                active ? 'text-white' : 'text-slate-600 hover:text-[#0F172A]'
+              }`}
+            >
+              {active && (
+                <SlidingIndicator
+                  layoutId="student-wallet-subtab"
+                  className="absolute inset-0 rounded-lg bg-[#1E3A5F] shadow-xs"
+                />
+              )}
+              <span className="relative z-10">{tab.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* TRƯỜNG HỢP 1: LẦN ĐẦU MỞ MÁY CHƯA CÓ THẺ (FIRST-TIME ONBOARDING + WEBAUTHN + RECOVERY PIN) */}
@@ -504,7 +505,8 @@ export default function StudentWalletPro({
             </div>
           )}
 
-          {/* COMPONENT THẺ SINH VIÊN ĐỒNG BỘ DARK NEON & CHẠY TỨC THÌ (< 50MS) */}
+          {/* COMPONENT THẺ SINH VIÊN 2 MẶT LẬT 3D */}
+          <AnimatedPage pageKey={walletSubTab} className="flex flex-col gap-3">
           {walletSubTab === 'CARD' && (
             <StudentCardClean
               student={{
@@ -543,11 +545,11 @@ export default function StudentWalletPro({
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-[#0F172A] tracking-tight m-0">
+                  <h3 className="text-[15px] font-bold text-[#1E3A5F] tracking-tight m-0">
                     {activeCourseSession?.courseName || 'Lớp học phần đang mở'}
                   </h3>
                   <p className="text-xs text-slate-600 mt-1 mb-0">
-                    Phòng <strong className="text-[#0F172A]">{activeCourseSession?.room || 'A2-301'}</strong> • Bán kính <span className="text-[#2563EB] font-semibold">≤ {activeCourseSession?.radius || 35}m</span> • {activeCourseSession?.networkMode === 'CAMPUS_WIFI' ? 'Wi-Fi Trường' : '4G/5G'}
+                    Phòng <strong className="text-[#0F172A]">{activeCourseSession?.room || 'A2-301'}</strong> • Bán kính <span className="text-[#2563EB] font-semibold">≤ {activeCourseSession?.radius || 35}m</span> • {activeCourseSession?.networkMode === 'CAMPUS_WIFI' ? 'Wi-Fi Trường' : 'Mạng tự do (4G/5G)'}
                   </p>
                 </div>
 
@@ -556,7 +558,7 @@ export default function StudentWalletPro({
                   <button
                     type="button"
                     onClick={() => onTriggerSpotCheckFaceID && onTriggerSpotCheckFaceID()}
-                    className="w-full min-h-[44px] py-3 rounded-xl bg-[#F59E0B] hover:bg-amber-600 active:scale-[0.985] text-white font-bold text-xs tracking-wide shadow-xs transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
+                    className="w-full h-12 py-3 rounded-2xl bg-[#F59E0B] hover:bg-amber-600 active:scale-[0.985] text-white font-bold text-[13px] tracking-wide shadow-sm transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
                   >
                     XÁC THỰC LẠI FACE ID ({spotCheckState.countdown}s)
                   </button>
@@ -565,10 +567,10 @@ export default function StudentWalletPro({
                     <button
                       type="button"
                       onClick={() => navigate('/scan')}
-                      className="w-full min-h-[44px] py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 active:scale-[0.985] text-white font-bold text-xs tracking-wide shadow-xs transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
+                      className="w-full h-12 py-3 rounded-2xl bg-[#1E3A5F] hover:bg-[#162C4A] active:scale-[0.985] text-white font-bold text-[13px] tracking-wide shadow-[0_8px_20px_-6px_rgba(30,58,95,0.4)] transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
                     >
-                      <QrCode size={16} aria-hidden="true" />
-                      BẤM ĐỂ QUÉT QR ĐIỂM DANH
+                      <QrCode size={17} aria-hidden="true" />
+                      QUÉT QR ĐIỂM DANH
                     </button>
                     <button
                       type="button"
@@ -612,7 +614,7 @@ export default function StudentWalletPro({
             return walletSubTab === 'HISTORY' ? (
               <div className="stagger-2 space-y-3.5">
                 {/* 1. Khối Tổng Quan Sổ Chuyên Cần Cá Nhân (Holder-Only) */}
-                <div className="rounded-[26px] p-4 border shadow-lg bg-gradient-to-br from-white via-white to-white border-slate-200 text-slate-700 space-y-3">
+                <div className="rounded-[26px] p-4 border shadow-lg bg-white border-slate-200 text-slate-700 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <span className="text-[9.5px] font-mono font-bold text-[#2563EB] uppercase tracking-wider">
@@ -679,8 +681,8 @@ export default function StudentWalletPro({
                           isWarning
                             ? 'bg-gradient-to-b from-rose-50 to-white border-rose-500/40'
                             : isExpanded
-                            ? 'bg-gradient-to-b from-white to-white border-slate-200'
-                            : 'bg-gradient-to-b from-white to-white border-slate-200'
+                            ? 'bg-white border-slate-200'
+                            : 'bg-white border-slate-200'
                         }`}
                       >
                         <button
@@ -733,7 +735,7 @@ export default function StudentWalletPro({
                               className={`h-full rounded-full transition-all duration-300 ${
                                 isWarning
                                   ? 'bg-gradient-to-r from-rose-500 to-amber-400'
-                                  : 'bg-gradient-to-r from-[#2563EB] to-[#2563EB]'
+                                  : 'bg-[#2563EB]'
                               }`}
                               style={{ width: `${Math.max(8, Math.min(100, ratioNum))}%` }}
                             />
@@ -848,7 +850,7 @@ export default function StudentWalletPro({
                               <button
                                 type="button"
                                 onClick={() => navigate('/scan')}
-                                className="btn-press w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#2563EB] border-none text-white font-extrabold text-[11px] cursor-pointer flex items-center justify-between shadow-md"
+                                className="btn-press w-full py-2.5 px-3.5 rounded-xl bg-[#2563EB] border-none text-white font-extrabold text-[11px] cursor-pointer flex items-center justify-between shadow-md"
                               >
                                 <span>+ Buổi {activeCourseSession.sessionNumber} đang mở điểm danh</span>
                                 <span>Quét QR ngay →</span>
@@ -867,7 +869,7 @@ export default function StudentWalletPro({
 
           {/* KHỐI GOM GỌN: BẢO MẬT SINH TRẮC HỌC FIDO2 & TIẾT LỘ CÓ CHỌN LỌC (ZKP-LITE) */}
           {walletSubTab === 'CARD' && (
-            <div className="stagger-3 card-interactive rounded-[26px] p-4 border shadow-md transition-colors duration-200 bg-gradient-to-b from-white to-white border-slate-200 text-slate-700 space-y-3">
+            <div className="stagger-3 card-interactive rounded-[26px] p-4 border shadow-md transition-colors duration-200 bg-white border-slate-200 text-slate-700 space-y-3">
               {/* Header chung */}
               <div className="flex justify-between items-center pb-2.5 border-b border-slate-200">
                 <div className="flex items-center gap-2">
@@ -984,6 +986,7 @@ export default function StudentWalletPro({
               </div>
             </div>
           )}
+          </AnimatedPage>
         </div>
       )}
 

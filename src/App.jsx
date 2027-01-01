@@ -619,7 +619,7 @@ export default function App() {
                 />
               </div>
               <div style={{ minWidth: 0 }}>
-                <div className="text-[#0F172A]" style={{ fontWeight: 700, fontSize: '13.5px', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
+                <div className="text-[#1E3A5F]" style={{ fontWeight: 700, fontSize: '14px', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
                   Ví Định Danh
                 </div>
                 <div className="text-slate-500" style={{ fontSize: '10.5px', fontWeight: 500, whiteSpace: 'nowrap' }}>

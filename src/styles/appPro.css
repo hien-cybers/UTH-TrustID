@@ -134,10 +134,17 @@ html:not(.dark) .pro-input::placeholder {
   color: #94A3B8;
 }
 
-/* Light Mode: khung điện thoại có bóng mềm, không viền đen */
+/* Light Mode: nền pastel xanh ngọc–xanh dương dịu mắt & khung điện thoại flagship */
+html:not(.dark) #root,
+[data-theme="light"] #root {
+  background: linear-gradient(135deg, #EAFBF6 0%, #F2F7FE 52%, #E3ECFA 100%) !important;
+}
+
 html:not(.dark) .mobile-viewport,
 html:not(.dark) .app-container {
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12) !important;
+  border-radius: 38px !important;
+  border: 6px solid #0F172A !important;
+  box-shadow: 0 32px 80px -18px rgba(15, 23, 42, 0.28) !important;
 }
 
 *, *::before, *::after {
@@ -218,7 +225,7 @@ html, body {
   width: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 14px 14px calc(78px + var(--sab));
+  padding: 14px 14px calc(90px + var(--sab));
   scrollbar-width: none;
 }
 

@@ -1,7 +1,7 @@
 // src/components/StudentAuthEnrollment.jsx - Luồng Onboarding 2 Giai Đoạn (FIDO2 Claim & Gmail OTP Enrollment + Mở Khóa Hàng Ngày)
 import React, { useState, useEffect } from 'react';
 import { ethers } from 'ethers';
-import { ShieldCheck, Lock, Fingerprint, Mail, CheckCircle2, RefreshCw } from 'lucide-react';
+import { Lock, Fingerprint, Mail, CheckCircle2, RefreshCw } from 'lucide-react';
 import { smartFetch } from '../utils/backendUrl';
 import { setItem, removeItem } from '../utils/db';
 import { initializeRandomIdentity } from '../utils/identityManager';
@@ -9,6 +9,7 @@ import { registerBiometric } from '../utils/webauthnHelper';
 import { setActiveWallet } from '../utils/sessionKeyVault';
 import { triggerScanSuccessFeedback } from '../utils/hapticAudioFeedback';
 import FaceIDModal from './FaceIDModal';
+import { SlidingIndicator } from './AnimatePrimitives';
 
 const ADMIN_ROSTER_FALLBACK = {
   '2251120000': { name: 'NGUYỄN ĐỨC HIỂN', fullName: 'Nguyễn Đức Hiển', major: 'An toàn Thông tin', faculty: 'Công nghệ Thông tin' },
@@ -325,31 +326,34 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
     const savedProfile = getSafeSavedProfile();
 
     return (
-      <div className="student-auth-overlay fixed inset-0 z-[99998] bg-[#F4F7FA] backdrop-blur-xl flex items-center justify-center p-5 select-none font-sans transition-colors duration-300">
-        <div className="student-auth-card relative w-full max-w-sm p-6 rounded-[24px] bg-white border border-slate-200 shadow-lg text-center space-y-5 animate-spring-pop">
-          <div className="space-y-2 pt-1">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-mono font-bold tracking-wider text-[#2563EB]">
-              <ShieldCheck size={12} />
-              VÍ ĐỊNH DANH SỐ • W3C DID
-            </span>
-            <div className="w-16 h-16 rounded-[20px] bg-blue-50 border border-blue-200 mx-auto flex items-center justify-center text-[#2563EB]">
-              <Lock size={28} />
+      <div className="student-auth-overlay fixed inset-0 z-[99998] bg-gradient-to-br from-[#EAFBF6] via-[#F2F7FE] to-[#E3ECFA] flex items-center justify-center p-5 select-none font-sans">
+        <div className="student-auth-card relative w-full max-w-[390px] p-6 sm:p-7 rounded-[28px] bg-white border border-white shadow-[0_24px_60px_-14px_rgba(15,23,42,0.14)] text-center space-y-5 animate-spring-pop">
+          <div className="space-y-2.5 pt-1">
+            <div className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-slate-200/80 mx-auto">
+              <img
+                src="/uth-logo.png"
+                alt="UTH"
+                className="h-4.5 w-auto object-contain block"
+              />
             </div>
-            <h2 className="text-base font-extrabold text-[#0F172A] tracking-tight m-0">
-              XÁC THỰC MỞ KHÓA VÍ
+            <div className="w-15 h-15 rounded-[20px] bg-gradient-to-br from-[#1E3A5F] to-[#2563EB] mx-auto flex items-center justify-center text-white shadow-[0_10px_24px_-6px_rgba(30,58,95,0.4)]">
+              <Lock size={26} />
+            </div>
+            <h2 className="font-academic text-[21px] font-bold text-[#1E3A5F] tracking-tight m-0">
+              Mở khóa Ví Sinh viên
             </h2>
-            <p className="text-xs text-slate-600 m-0">
-              Xin chào, <strong className="text-[#2563EB]">{savedProfile.name || 'NGUYỄN ĐỨC HIỂN'}</strong>
+            <p className="text-[13px] text-slate-600 m-0">
+              Xin chào, <strong className="text-[#1E3A5F]">{savedProfile.name || 'NGUYỄN ĐỨC HIỂN'}</strong>
             </p>
-            <div className="inline-block px-3 py-1 rounded-full bg-slate-100 border border-slate-200 font-mono text-[10.5px] text-slate-600">
+            <div className="inline-block px-3 py-1 rounded-full bg-[#F1F5F9] border border-slate-200 font-mono text-[11px] text-slate-600">
               MSSV: <strong className="text-[#0F172A]">{savedProfile.studentId || '2251120000'}</strong> • {savedProfile.major || 'An toàn Thông tin'}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5">
               {['ECDSA secp256k1', 'FIDO2 Passkey', 'Merkle Proof'].map((tag) => (
                 <span
                   key={tag}
-                  className="px-2 py-0.5 rounded-md bg-[#F4F7FA] border border-slate-200 font-mono text-[9.5px] font-semibold text-[#2563EB]"
+                  className="px-2.5 py-0.5 rounded-md bg-[#F8FAFC] border border-slate-200 font-mono text-[10px] font-semibold text-[#1E3A5F]"
                 >
                   {tag}
                 </span>
@@ -358,32 +362,49 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
           </div>
 
           {errorMsg && (
-            <div className="p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-600 text-xs font-semibold">
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
               {errorMsg}
             </div>
           )}
 
+          {/* Switcher Face ID / Mã PIN có SlidingIndicator */}
+          <div className="grid grid-cols-2 p-1 rounded-xl bg-[#F1F5F9] border border-slate-200/80 relative">
+            {[
+              { id: 'BIOMETRIC', label: 'Face ID / Vân tay' },
+              { id: 'PIN', label: 'Mã PIN 6 số' }
+            ].map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => {
+                  setUnlockMode(m.id);
+                  setErrorMsg('');
+                }}
+                className={`relative py-2 text-xs font-semibold rounded-lg bg-transparent border-none cursor-pointer transition-colors ${
+                  unlockMode === m.id ? 'text-[#1E3A5F]' : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                {unlockMode === m.id && (
+                  <SlidingIndicator
+                    layoutId="student-unlock-mode"
+                    className="absolute inset-0 rounded-lg bg-white shadow-[0_2px_8px_rgba(15,23,42,0.08)]"
+                  />
+                )}
+                <span className="relative z-10">{m.label}</span>
+              </button>
+            ))}
+          </div>
+
           {unlockMode === 'BIOMETRIC' ? (
-            <div className="space-y-3.5">
+            <div className="space-y-3">
               <button
                 type="button"
                 onClick={handleBiometricUnlock}
                 disabled={loading}
-                className="login-btn-shimmer w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#2563EB] hover:opacity-95 text-white font-extrabold text-xs tracking-wide shadow-[0_8px_24px_rgba(37, 99, 235,0.28)] active:scale-95 transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
+                className="login-btn-shimmer w-full h-12 rounded-2xl bg-[#1E3A5F] hover:bg-[#162C4A] text-white font-bold text-[13.5px] shadow-[0_10px_24px_-6px_rgba(30,58,95,0.4)] active:scale-[0.985] transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
               >
-                <Fingerprint size={17} />
+                <Fingerprint size={18} />
                 <span>{loading ? 'Đang Quét Face ID...' : 'Mở Khóa Bằng Face ID / Vân Tay'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setUnlockMode('PIN');
-                  setErrorMsg('');
-                }}
-                className="text-xs text-slate-600 hover:text-[#2563EB] underline font-semibold bg-transparent border-none cursor-pointer block mx-auto"
-              >
-                Mở khóa bằng Mã PIN 6 số
               </button>
             </div>
           ) : (
@@ -399,17 +420,17 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
                   value={unlockPin}
                   onChange={(e) => setUnlockPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="••••••"
-                  className="w-full text-center tracking-[0.5em] p-3 rounded-2xl bg-[#F4F7FA] border border-slate-200 text-base font-mono text-[#2563EB] outline-none focus:border-[#2563EB]"
+                  className="w-full h-12 text-center tracking-[0.5em] px-4 rounded-2xl bg-[#F8FAFC] border border-slate-200 text-lg font-mono text-[#1E3A5F] outline-none focus:bg-white focus:border-[#2563EB] focus:ring-3 focus:ring-blue-500/15"
                   autoFocus
                 />
-                <div className="flex justify-center mt-2">
+                <div className="flex justify-center mt-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       setUnlockPin('123456');
                       setErrorMsg('');
                     }}
-                    className="px-3 py-1 rounded-full bg-blue-50 hover:bg-blue-50 border border-blue-200 text-[#2563EB] text-[10.5px] font-mono font-bold cursor-pointer transition-all"
+                    className="px-3 py-1 rounded-full bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#2563EB] text-[11px] font-mono font-semibold cursor-pointer transition-colors"
                   >
                     Điền nhanh PIN mặc định (123456)
                   </button>
@@ -418,32 +439,21 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
 
               <button
                 type="submit"
-                className="login-btn-shimmer w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-white font-extrabold text-xs tracking-wide shadow-[0_8px_24px_rgba(37, 99, 235,0.28)] active:scale-95 transition-all border-none cursor-pointer"
+                className="login-btn-shimmer w-full h-12 rounded-2xl bg-[#1E3A5F] hover:bg-[#162C4A] text-white font-bold text-[13.5px] shadow-[0_10px_24px_-6px_rgba(30,58,95,0.4)] active:scale-[0.985] transition-all border-none cursor-pointer"
               >
                 Xác Nhận Mã PIN
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setUnlockMode('BIOMETRIC');
-                  setErrorMsg('');
-                }}
-                className="text-xs text-slate-500 hover:text-[#0F172A] underline font-semibold bg-transparent border-none cursor-pointer block mx-auto"
-              >
-                Quay lại xác thực Face ID
               </button>
             </form>
           )}
 
           {/* Nút chuyển nhanh về Giai đoạn 1 (Kích hoạt OTP lần đầu) */}
-          <div className="pt-3 border-t border-slate-200">
+          <div className="pt-3 border-t border-slate-100">
             <button
               type="button"
               onClick={handleResetToStage1}
-              className="text-[11px] font-semibold text-slate-500 hover:text-[#2563EB] bg-transparent border-none cursor-pointer flex items-center justify-center gap-1.5 mx-auto"
+              className="text-[11.5px] font-semibold text-slate-500 hover:text-[#2563EB] bg-transparent border-none cursor-pointer flex items-center justify-center gap-1.5 mx-auto"
             >
-              <RefreshCw size={11} />
+              <RefreshCw size={12} />
               <span>Đổi MSSV / Kích hoạt ví lần đầu qua Gmail OTP</span>
             </button>
           </div>
@@ -454,17 +464,21 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
     // =========================================================================
     // GIAO DIỆN 2: KÍCH HOẠT LẦN ĐẦU (STAGE 1: MSSV -> GMAIL OTP -> HIỆN THÔNG TIN -> MÃ PIN & FACE ID)
     // =========================================================================
-    <div className="student-auth-overlay fixed inset-0 z-[99998] bg-[#F4F7FA] backdrop-blur-xl flex items-center justify-center p-5 select-none font-sans transition-colors duration-300">
-      <div className="student-auth-card relative w-full max-w-sm p-6 rounded-[28px] bg-gradient-to-b from-white to-white border border-slate-200 shadow-[0_18px_50px_rgba(37, 99, 235,0.16)] space-y-4 animate-spring-pop">
+    <div className="student-auth-overlay fixed inset-0 z-[99998] bg-gradient-to-br from-[#EAFBF6] via-[#F2F7FE] to-[#E3ECFA] flex items-center justify-center p-5 select-none font-sans">
+      <div className="student-auth-card relative w-full max-w-[390px] p-6 sm:p-7 rounded-[28px] bg-white border border-white shadow-[0_24px_60px_-14px_rgba(15,23,42,0.14)] space-y-4 animate-spring-pop">
         {/* HEADER */}
-        <div className="text-center space-y-1 pt-1">
-          <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 mx-auto flex items-center justify-center text-[#2563EB] shadow-[0_0_20px_rgba(37, 99, 235,0.25)]">
-            <ShieldCheck size={24} />
+        <div className="text-center space-y-1.5 pt-1">
+          <div className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-slate-200/80 mx-auto">
+            <img
+              src="/uth-logo.png"
+              alt="UTH"
+              className="h-4.5 w-auto object-contain block"
+            />
           </div>
-          <h2 className="text-base font-extrabold text-[#0F172A] tracking-tight m-0 pt-1">
-            KÍCH HOẠT VÍ SỐ LẦN ĐẦU
+          <h2 className="font-academic text-[20px] font-bold text-[#1E3A5F] tracking-tight m-0 pt-1">
+            Kích hoạt Ví Sinh viên
           </h2>
-          <p className="text-[11px] font-semibold text-[#2563EB] m-0">
+          <p className="text-xs font-medium text-slate-500 m-0">
             Liên kết danh tính từ Gmail trường (@ut.edu.vn)
           </p>
         </div>
@@ -547,7 +561,7 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#2563EB] active:scale-95 text-white font-black text-xs tracking-wider shadow-[0_8px_24px_rgba(37, 99, 235,0.25)] transition-all border-none cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-2xl bg-[#1E3A5F] hover:bg-[#162C4A] active:scale-[0.985] text-white font-bold text-xs tracking-wide shadow-[0_8px_20px_-6px_rgba(30,58,95,0.4)] transition-all border-none cursor-pointer flex items-center justify-center gap-2"
             >
               <Mail size={15} />
               <span>{loading ? 'Đang Kiểm Tra CSDL Đào Tạo...' : 'Gửi Mã Xác Nhận Về Gmail'}</span>
@@ -606,7 +620,7 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-1 py-3 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#2563EB] active:scale-95 text-white font-black text-xs tracking-wider shadow-[0_8px_24px_rgba(37, 99, 235,0.25)] transition-all border-none cursor-pointer"
+                className="flex-1 py-3 rounded-2xl bg-[#1E3A5F] hover:bg-[#162C4A] active:scale-[0.985] text-white font-bold text-xs tracking-wide shadow-[0_8px_20px_-6px_rgba(30,58,95,0.4)] transition-all border-none cursor-pointer"
               >
                 {loading ? 'Đang Xác Thực OTP...' : 'Xác Nhận & Xem Hồ Sơ'}
               </button>
@@ -655,7 +669,7 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
                 type="button"
                 onClick={() => handleCompleteEnrollment(true)}
                 disabled={loading}
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#2563EB] hover:opacity-95 text-white font-black text-xs tracking-wider shadow-[0_8px_24px_rgba(37, 99, 235,0.28)] active:scale-95 transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
+                className="w-full py-3.5 rounded-2xl bg-[#1E3A5F] hover:bg-[#162C4A] text-white font-bold text-xs tracking-wide shadow-[0_8px_20px_-6px_rgba(30,58,95,0.4)] active:scale-[0.985] transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
               >
                 <Fingerprint size={16} />
                 <span>{loading ? 'Đang Sinh Khóa secp256k1...' : 'Bật Face ID & Hoàn Tất Kích Hoạt'}</span>

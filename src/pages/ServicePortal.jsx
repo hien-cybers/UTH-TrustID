@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { INITIAL_STUDENTS } from '../data/studentsData';
 import { smartFetch } from '../utils/backendUrl';
 import LoginPortal from '../components/LoginPortal';
+import { SlidingIndicator, AnimatedPage } from '../components/AnimatePrimitives';
 import {
   Building2,
   Search,
@@ -157,69 +158,60 @@ export default function ServicePortal() {
   return (
     <div className="page-enter space-y-3.5" style={{ width: '100%' }}>
       {/* 1. Header Cổng Dịch Vụ & Thanh Chuyển Tab Mềm Mại */}
-      <div className="rounded-[26px] p-4 border shadow-lg bg-gradient-to-br from-white via-white to-white border-slate-200 text-slate-700 space-y-3">
+      <div className="rounded-[24px] p-4 border shadow-xs bg-white border-slate-200 text-slate-700 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#2563EB]/25 to-cyan-400/15 border border-blue-200 flex items-center justify-center text-[#2563EB] flex-shrink-0">
-              <Building2 size={17} />
+            <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#1E3A5F] flex-shrink-0">
+              <Building2 size={18} />
             </div>
-            <h2 className="text-sm font-extrabold text-[#0F172A] m-0 truncate">
+            <h2 className="font-academic text-[16px] font-bold text-[#1E3A5F] m-0 truncate">
               Dịch Vụ Số &amp; Thẩm Tra DID
             </h2>
           </div>
 
-          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-50 text-[#2563EB] border border-blue-200 flex items-center gap-1 flex-shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-pulse" />
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-50 text-[#059669] border border-emerald-200 flex items-center gap-1.5 flex-shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
             ONLINE
           </span>
         </div>
 
-        {/* 3 Tab Điều Hướng Sinh Viên (Bo tròn kiểu Pill mềm mại) */}
-        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-[#F4F7FA] border border-slate-200">
-          <button
-            type="button"
-            onClick={() => switchTab('lookup')}
-            className={`py-2 px-2 rounded-full text-[11px] font-bold transition-all cursor-pointer border-none flex items-center justify-center gap-1.5 ${
-              activeTab === 'lookup'
-                ? 'bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-white font-extrabold shadow-md'
-                : 'bg-transparent text-slate-600 hover:text-[#0F172A]'
-            }`}
-          >
-            <Search size={13} />
-            <span>Tra Cứu Thẻ</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => switchTab('services')}
-            className={`py-2 px-2 rounded-full text-[11px] font-bold transition-all cursor-pointer border-none flex items-center justify-center gap-1.5 ${
-              activeTab === 'services'
-                ? 'bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-white font-extrabold shadow-md'
-                : 'bg-transparent text-slate-600 hover:text-[#0F172A]'
-            }`}
-          >
-            <FileText size={13} />
-            <span>Tiện Ích Số</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => switchTab('weblogin')}
-            className={`py-2 px-2 rounded-full text-[11px] font-bold transition-all cursor-pointer border-none flex items-center justify-center gap-1.5 ${
-              activeTab === 'weblogin'
-                ? 'bg-gradient-to-r from-[#2563EB] to-[#2563EB] text-white font-extrabold shadow-md'
-                : 'bg-transparent text-slate-600 hover:text-[#0F172A]'
-            }`}
-          >
-            <QrCode size={13} />
-            <span>Web Login</span>
-          </button>
+        {/* 3 Tab Điều Hướng Sinh Viên có SlidingIndicator */}
+        <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/80 relative">
+          {[
+            { id: 'lookup', label: 'Tra Cứu', icon: Search },
+            { id: 'services', label: 'Tiện Ích', icon: FileText },
+            { id: 'weblogin', label: 'Web Login', icon: QrCode }
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => switchTab(tab.id)}
+                className={`relative py-2 px-2 rounded-lg text-[11.5px] font-semibold transition-colors cursor-pointer border-none bg-transparent flex items-center justify-center gap-1.5 ${
+                  active ? 'text-white' : 'text-slate-600 hover:text-[#0F172A]'
+                }`}
+              >
+                {active && (
+                  <SlidingIndicator
+                    layoutId="student-service-tab"
+                    className="absolute inset-0 rounded-lg bg-[#1E3A5F] shadow-xs"
+                  />
+                )}
+                <Icon size={13} className="relative z-10" />
+                <span className="relative z-10">{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
+      <AnimatedPage pageKey={activeTab} className="space-y-3.5">
+
       {/* TAB 1: TRA CỨU THẺ SINH VIÊN SỐ */}
       {activeTab === 'lookup' && (
-        <div className="rounded-[26px] p-4 border shadow-lg bg-gradient-to-b from-white to-white border-slate-200 text-slate-700 space-y-3 animate-fade-scale">
+        <div className="rounded-[26px] p-4 border shadow-lg bg-white border-slate-200 text-slate-700 space-y-3 animate-fade-scale">
           <div className="flex items-center gap-2">
             <Search size={15} className="text-[#2563EB]" />
             <h3 className="text-xs font-extrabold text-[#0F172A] m-0">
@@ -463,6 +455,7 @@ export default function ServicePortal() {
           <LoginPortal />
         </div>
       )}
+      </AnimatedPage>
     </div>
   );
 }
