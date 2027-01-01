@@ -35,6 +35,10 @@ import { setActiveWallet } from '../utils/sessionKeyVault';
 import FaceIDModal from '../components/FaceIDModal';
 import StudentCardClean from '../components/StudentCardClean';
 import { SlidingIndicator, AnimatedPage } from '../components/AnimatePrimitives';
+import {
+  isCourseEnrolledForQuickCheckIn,
+  hasAlreadyCheckedInSession
+} from '../utils/courseAutoAttendance';
 import '../styles/animations.css';
 
 export default function StudentWalletPro({
@@ -43,7 +47,8 @@ export default function StudentWalletPro({
   activeCourseSession,
   coursesCatalog = [],
   spotCheckState,
-  onTriggerSpotCheckFaceID
+  onTriggerSpotCheckFaceID,
+  onTriggerQuickCourseCheckIn
 }) {
   const navigate = useNavigate();
   const [credential, setCredential] = useState(null);
@@ -553,7 +558,7 @@ export default function StudentWalletPro({
                   </p>
                 </div>
 
-                {/* NÚT QUÉT DUY NHẤT TO, ĐẸP, ĐẶT NGAY DƯỚI THẺ */}
+                {/* NÚT ĐIỂM DANH: 1 CHẠM NẾU ĐÃ QUÉT MÔN NÀY TRƯỚC ĐÓ, HOẶC MỞ CAMERA QUÉT QR LẦN ĐẦU */}
                 {spotCheckState?.isActive ? (
                   <button
                     type="button"
@@ -562,6 +567,35 @@ export default function StudentWalletPro({
                   >
                     XÁC THỰC LẠI FACE ID ({spotCheckState.countdown}s)
                   </button>
+                ) : hasAlreadyCheckedInSession(
+                    activeCourseSession?.courseCode,
+                    activeCourseSession?.sessionId
+                  ) ? (
+                  <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center justify-center gap-2">
+                    <CheckCircle2 size={16} />
+                    <span>
+                      Đã điểm danh Buổi {activeCourseSession?.sessionNumber || 1} thành công
+                    </span>
+                  </div>
+                ) : isCourseEnrolledForQuickCheckIn(activeCourseSession?.courseCode) &&
+                  onTriggerQuickCourseCheckIn ? (
+                  <div className="space-y-2">
+                    <button
+                      type="button"
+                      onClick={onTriggerQuickCourseCheckIn}
+                      className="w-full h-12 py-3 rounded-2xl bg-[var(--student-primary,#1E3A5F)] hover:bg-[var(--student-primary-hover,#162C4A)] active:scale-[0.985] text-white font-bold text-[13px] tracking-wide shadow-[0_8px_20px_-6px_rgba(15,23,42,0.3)] transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
+                    >
+                      <Fingerprint size={17} aria-hidden="true" />
+                      ĐIỂM DANH NHANH (KHÔNG CẦN QUÉT QR)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate('/scan')}
+                      className="w-full py-1.5 bg-transparent border-none text-slate-600 hover:text-[#1E3A5F] hover:underline text-xs font-semibold cursor-pointer"
+                    >
+                      Hoặc mở Camera quét mã QR
+                    </button>
+                  </div>
                 ) : (
                   <div className="space-y-2">
                     <button
@@ -572,10 +606,13 @@ export default function StudentWalletPro({
                       <QrCode size={17} aria-hidden="true" />
                       QUÉT QR ĐIỂM DANH
                     </button>
+                    <p className="text-[11px] text-slate-500 text-center m-0">
+                      Chỉ cần quét QR 1 lần — các buổi sau của môn này sẽ tự động hiện thông báo điểm danh nhanh.
+                    </p>
                     <button
                       type="button"
                       onClick={() => navigate('/scan?mode=pin')}
-                      className="w-full py-1.5 bg-transparent border-none text-[#2563EB] hover:underline text-xs font-semibold cursor-pointer"
+                      className="w-full py-1 bg-transparent border-none text-[#2563EB] hover:underline text-xs font-semibold cursor-pointer"
                     >
                       Camera hỏng? Nhập Mã PIN 6 số
                     </button>

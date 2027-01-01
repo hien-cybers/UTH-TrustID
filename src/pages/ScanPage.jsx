@@ -45,6 +45,7 @@ import {
 } from '../utils/webauthnHelper';
 import { getSocketUrl, smartFetch, retargetSocket, SERVER_URL, getCustomServerUrl, setCustomServerUrl } from '../utils/backendUrl';
 import { getOrCreateDeviceId, signWithDecryptedKey } from '../utils/identityManager';
+import { markCourseAttendanceVerified } from '../utils/courseAutoAttendance';
 import { getItem } from '../utils/db';
 import { getPreciseLocation } from '../utils/geoManager';
 
@@ -975,6 +976,13 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
               timestamp: Date.now()
             };
             sessionStorage.setItem('uth_checked_in_session', JSON.stringify(checkedInMeta));
+            markCourseAttendanceVerified({
+              courseCode: recCourseCode,
+              classId: checkedInMeta.classId,
+              courseName: recCourseName,
+              room: recRoom,
+              sessionId: checkedInMeta.sessionId
+            });
             window.dispatchEvent(new CustomEvent('uth-student-checked-in', { detail: checkedInMeta }));
           } catch {}
           setLivenessStampData({

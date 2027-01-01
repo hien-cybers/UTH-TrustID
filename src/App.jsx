@@ -13,24 +13,37 @@ import LiveClock from './components/LiveClock';
 import StudentAuthEnrollment from './components/StudentAuthEnrollment';
 import FaceIDModal from './components/FaceIDModal';
 import StudentThemeTuner from './components/StudentThemeTuner';
+import QuickCourseCheckInModal from './components/QuickCourseCheckInModal';
 import { loadStudentTheme, applyStudentTheme } from './utils/studentThemeTuner';
+import {
+  markCourseAttendanceVerified,
+  isCourseEnrolledForQuickCheckIn,
+  hasAlreadyCheckedInSession
+} from './utils/courseAutoAttendance';
 import { useAutoLock } from './hooks/useAutoLock';
-import { preWarmGPS } from './utils/gpsDriftFilter';
+import { preWarmGPS, getSmoothedGpsPosition } from './utils/gpsDriftFilter';
 import { toggleTheme as applyRootTheme } from './utils/theme';
 import { clearActiveWallet } from './utils/sessionKeyVault';
 import { getSocketUrl, smartFetch, retargetSocket } from './utils/backendUrl';
 import { getItem } from './utils/db';
-import { signWithDecryptedKey } from './utils/identityManager';
+import { getOrCreateDeviceId, signWithDecryptedKey } from './utils/identityManager';
 import { signAuthChallenge } from './services/did';
 import { triggerScanSuccessFeedback, triggerSessionTerminatedFeedback } from './utils/hapticAudioFeedback';
 import './styles/appPro.css';
 
-import { ShieldCheck, Lock, Fingerprint, CheckCircle2, Minimize2, ExternalLink, Palette } from 'lucide-react';
+import { ShieldCheck, Lock, Fingerprint, CheckCircle2, Minimize2, ExternalLink, Palette, BellRing } from 'lucide-react';
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [studentTheme, setStudentTheme] = useState(() => loadStudentTheme());
   const [showThemeTuner, setShowThemeTuner] = useState(false);
+  // Thông báo điểm danh nhanh 1 chạm khi cùng môn mở buổi mới (không cần quét lại QR)
+  const [quickCheckInOpen, setQuickCheckInOpen] = useState(false);
+  const [quickCheckInMinimized, setQuickCheckInMinimized] = useState(false);
+  const [showQuickCheckInFaceId, setShowQuickCheckInFaceId] = useState(false);
+  const [quickCheckInLoading, setQuickCheckInLoading] = useState(false);
+  const [quickCheckInError, setQuickCheckInError] = useState('');
+  const quickCheckInPromptedRef = useRef(new Set());
   // Tự động kích hoạt màn hình khóa nếu rời app quá 30 giây (Zero-Trust Session)
   const { isLocked, unlock, lockNow } = useAutoLock(30000);
   // Trạng thái xác thực phiên 2 giai đoạn (Stage 1: Gmail OTP Claim -> Stage 2: Daily FaceID/PIN)
@@ -246,6 +259,13 @@ export default function App() {
                   timestamp: Date.now()
                 })
               );
+              markCourseAttendanceVerified({
+                courseCode: s.courseCode || 'IT402.N01',
+                classId: s.classId || '',
+                courseName: s.courseName || '',
+                room: s.room || 'A2-301',
+                sessionId: s.sessionId
+              });
             }
             // Kích hoạt ngay nếu có lệnh Tái điểm danh (Spot-Check) đang hiệu lực từ Giảng viên
             if (s.activeSpotCheck) {
@@ -343,6 +363,17 @@ export default function App() {
 
       const handleStudentCheckedIn = (e) => {
         if (e?.detail?.sessionId) {
+          if (e.detail.courseCode) {
+            markCourseAttendanceVerified({
+              courseCode: e.detail.courseCode,
+              classId: e.detail.classId,
+              courseName: e.detail.courseName,
+              room: e.detail.room,
+              sessionId: e.detail.sessionId
+            });
+          }
+          setQuickCheckInOpen(false);
+          setQuickCheckInMinimized(false);
           socket.emit('join-session', {
             sessionId: e.detail.sessionId,
             role: 'STUDENT',
@@ -407,6 +438,152 @@ export default function App() {
       };
     }
   }, []);
+
+  // Tự động hiện thông báo điểm danh nhanh 1 chạm khi cùng môn (đã quét QR ít nhất 1 lần) mở buổi mới
+  useEffect(() => {
+    if (!isAuthenticated || isLocked || showSplash || spotCheckState.isActive) return;
+    if (!activeCourseSession?.isOpen || !activeCourseSession?.sessionId || !activeCourseSession?.courseCode) {
+      setQuickCheckInOpen(false);
+      setQuickCheckInMinimized(false);
+      return;
+    }
+
+    const { courseCode, sessionId } = activeCourseSession;
+    if (!isCourseEnrolledForQuickCheckIn(courseCode)) return;
+    if (hasAlreadyCheckedInSession(courseCode, sessionId)) {
+      setQuickCheckInOpen(false);
+      setQuickCheckInMinimized(false);
+      return;
+    }
+    if (quickCheckInPromptedRef.current.has(sessionId)) return;
+
+    quickCheckInPromptedRef.current.add(sessionId);
+    setQuickCheckInError('');
+    if (typeof navigator !== 'undefined' && navigator.vibrate) {
+      navigator.vibrate([120, 60, 120]);
+    }
+    setQuickCheckInOpen(true);
+    setQuickCheckInMinimized(false);
+  }, [
+    isAuthenticated,
+    isLocked,
+    showSplash,
+    spotCheckState.isActive,
+    activeCourseSession
+  ]);
+
+  // Thực hiện ký số EIP-191 & gửi điểm danh 1 chạm (không cần mở camera quét QR)
+  const executeQuickCourseCheckIn = async () => {
+    setShowQuickCheckInFaceId(false);
+    if (!activeCourseSession?.isOpen || !activeCourseSession?.sessionId) return;
+
+    setQuickCheckInLoading(true);
+    setQuickCheckInError('');
+
+    try {
+      const vc = (await getItem('uth_student_vc')) || {};
+      const studentId = vc.studentId || studentIdentityRef.current.studentId || '2251120000';
+      const fullName = vc.fullName || studentIdentityRef.current.fullName || 'Nguyễn Đức Hiển';
+      const major = vc.major || 'An toàn Thông tin';
+      const privateKey =
+        vc.privateKey || '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80';
+      const address = vc.address || '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266';
+
+      const deviceId = getOrCreateDeviceId();
+      const timestamp = Date.now();
+      const smoothedPos = getSmoothedGpsPosition() || {
+        lat: 10.79921,
+        lon: 106.70561,
+        accuracy: 8,
+        isMock: false
+      };
+
+      const sid = activeCourseSession.sessionId;
+      const nonce = activeCourseSession.nonce || 'NONCE_LIVE';
+      const rawChallenge = `${sid}:${nonce}:${Number(smoothedPos.lat).toFixed(6)}:${Number(smoothedPos.lon).toFixed(6)}:${deviceId}:${timestamp}`;
+
+      let signature = '';
+      let signingAddress = address;
+      try {
+        const signVault = await signWithDecryptedKey('123456', rawChallenge);
+        signature = signVault.signature;
+        signingAddress = signVault.address || address;
+      } catch {
+        const sigRes = await signAuthChallenge({ privateKey, address }, rawChallenge);
+        signature = sigRes.signature || '';
+        if (sigRes.signerAddress) signingAddress = sigRes.signerAddress;
+      }
+
+      const submitRes = await smartFetch('/api/attendance/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sessionId: sid,
+          nonce,
+          timestamp,
+          deviceId,
+          clientNetwork: activeCourseSession.networkMode === 'CAMPUS_WIFI' ? 'WIFI' : '4G',
+          gpsTelemetry: {
+            accuracy: smoothedPos.accuracy || 8,
+            isMock: Boolean(smoothedPos.isMock)
+          },
+          studentCoords: {
+            lat: smoothedPos.lat,
+            lon: smoothedPos.lon,
+            accuracy: smoothedPos.accuracy || 8,
+            isMock: Boolean(smoothedPos.isMock)
+          },
+          studentData: {
+            studentId,
+            fullName,
+            name: fullName,
+            major,
+            avatar: vc.avatar,
+            address: signingAddress,
+            merkleRoot: vc.merkleRoot
+          },
+          signature,
+          merkleProof:
+            vc.merkleProof || ['0xc20012ebb83fb968595ea40941c9a7393e8f36616ddc90df8db9cf50bb0baf85']
+        })
+      });
+
+      const submitData = await submitRes.json().catch(() => ({}));
+      if (!submitRes.ok || !submitData?.success) {
+        setQuickCheckInError(submitData?.error || 'Không thể điểm danh nhanh. Vui lòng thử lại hoặc quét QR.');
+        setQuickCheckInOpen(true);
+        return;
+      }
+
+      const checkedInMeta = {
+        sessionId: submitData.record?.sessionId || sid,
+        classId: activeCourseSession.classId,
+        courseCode: activeCourseSession.courseCode,
+        courseName: activeCourseSession.courseName,
+        room: activeCourseSession.room,
+        sessionNumber: activeCourseSession.sessionNumber,
+        studentId,
+        fullName,
+        timestamp
+      };
+      sessionStorage.setItem('uth_checked_in_session', JSON.stringify(checkedInMeta));
+      markCourseAttendanceVerified(checkedInMeta);
+      window.dispatchEvent(new CustomEvent('uth-student-checked-in', { detail: checkedInMeta }));
+
+      triggerScanSuccessFeedback();
+      setQuickCheckInOpen(false);
+      setQuickCheckInMinimized(false);
+      setSpotVerifiedNotice(
+        `✓ Đã điểm danh nhanh thành công ${activeCourseSession.courseCode} (Buổi ${activeCourseSession.sessionNumber || 1}) — không cần quét lại QR!`
+      );
+      setTimeout(() => setSpotVerifiedNotice(''), 6000);
+    } catch {
+      setQuickCheckInError('Lỗi kết nối máy chủ. Bạn có thể bấm Quét bằng Camera để điểm danh.');
+      setQuickCheckInOpen(true);
+    } finally {
+      setQuickCheckInLoading(false);
+    }
+  };
 
   // Kích hoạt quét Face ID cho Spot-Check từ bất kỳ màn hình nào (Banner, Modal hoặc Thẻ Sinh Viên)
   const handleTriggerSpotCheckFaceID = useCallback(() => {
@@ -722,6 +899,38 @@ export default function App() {
           </div>
         )}
 
+        {/* 2.5 BANNER ĐIỂM DANH NHANH 1 CHẠM KHI THU GỌN THÔNG BÁO MÔN ĐÃ LƯU */}
+        {!spotCheckState.isActive &&
+          quickCheckInMinimized &&
+          activeCourseSession?.isOpen &&
+          !hasAlreadyCheckedInSession(activeCourseSession.courseCode, activeCourseSession.sessionId) && (
+            <div
+              onClick={() => {
+                setQuickCheckInMinimized(false);
+                setQuickCheckInOpen(true);
+              }}
+              className="sticky top-[53px] z-40 mx-3 mt-2 p-3 rounded-2xl bg-emerald-50 border border-emerald-300 flex items-center justify-between gap-2 cursor-pointer shadow-sm"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <BellRing size={16} className="text-emerald-600 flex-shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-emerald-900 m-0 truncate">
+                    {activeCourseSession.courseCode} (Buổi {activeCourseSession.sessionNumber || 1}) đang mở điểm danh
+                  </p>
+                  <p className="text-[11px] text-emerald-800 m-0 truncate">
+                    Chạm để điểm danh nhanh 1 chạm (không cần mở camera)
+                  </p>
+                </div>
+              </div>
+              <span
+                className="px-3 py-1.5 rounded-xl text-white font-bold text-xs flex-shrink-0"
+                style={{ backgroundColor: 'var(--student-primary, #1E3A5F)' }}
+              >
+                Điểm danh
+              </span>
+            </div>
+          )}
+
         {/* Thông báo hoàn tất Spot-check toàn cục */}
         {spotVerifiedNotice && (
           <div className="mx-3 mt-2 p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-600 text-xs font-bold flex items-center gap-2">
@@ -747,6 +956,10 @@ export default function App() {
                   coursesCatalog={coursesCatalog}
                   spotCheckState={spotCheckState}
                   onTriggerSpotCheckFaceID={handleTriggerSpotCheckFaceID}
+                  onTriggerQuickCourseCheckIn={() => {
+                    setQuickCheckInError('');
+                    setShowQuickCheckInFaceId(true);
+                  }}
                 />
               }
             />
@@ -759,6 +972,10 @@ export default function App() {
                   coursesCatalog={coursesCatalog}
                   spotCheckState={spotCheckState}
                   onTriggerSpotCheckFaceID={handleTriggerSpotCheckFaceID}
+                  onTriggerQuickCourseCheckIn={() => {
+                    setQuickCheckInError('');
+                    setShowQuickCheckInFaceId(true);
+                  }}
                 />
               }
             />
@@ -965,6 +1182,36 @@ export default function App() {
         studentId={studentIdentityRef.current.studentId}
         reason={`Xác thực lại hiện diện Spot-Check (Còn ${spotCheckState.countdown}s)`}
       />
+      {/* Thông báo điểm danh nhanh 1 chạm cho môn đã quét QR trước đó */}
+      <QuickCourseCheckInModal
+        isOpen={quickCheckInOpen}
+        session={activeCourseSession}
+        loading={quickCheckInLoading}
+        errorMsg={quickCheckInError}
+        onConfirmQuickCheckIn={() => {
+          setQuickCheckInOpen(false);
+          setShowQuickCheckInFaceId(true);
+        }}
+        onMinimize={() => {
+          setQuickCheckInOpen(false);
+          setQuickCheckInMinimized(true);
+        }}
+      />
+
+      {/* Modal Face ID cho Điểm danh nhanh 1 chạm (không cần quét lại QR) */}
+      <FaceIDModal
+        isOpen={showQuickCheckInFaceId}
+        onSuccess={executeQuickCourseCheckIn}
+        onCancel={() => {
+          setShowQuickCheckInFaceId(false);
+          setQuickCheckInMinimized(true);
+        }}
+        onFallbackPin={executeQuickCourseCheckIn}
+        studentName={studentIdentityRef.current.fullName}
+        studentId={studentIdentityRef.current.studentId}
+        reason={`Điểm danh nhanh ${activeCourseSession.courseCode || ''} (Buổi ${activeCourseSession.sessionNumber || 1})`}
+      />
+
       {/* Bộ tinh chỉnh màu giao diện trực tiếp */}
       <StudentThemeTuner
         isOpen={showThemeTuner}
