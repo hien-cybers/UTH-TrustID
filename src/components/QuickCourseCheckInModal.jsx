@@ -1,12 +1,14 @@
-// src/components/QuickCourseCheckInModal.jsx - Thông báo điểm danh nhanh 1 chạm khi cùng môn mở buổi mới
+// src/components/QuickCourseCheckInModal.jsx - Mở nhanh điểm danh cho môn đã lưu, yêu cầu nhập PIN 6 số trên màn chiếu (chống điểm danh ngoài hành lang)
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { BellRing, Fingerprint, QrCode, Minimize2, MapPin, Wifi, Radio, Loader2 } from 'lucide-react';
+import { BellRing, Fingerprint, QrCode, Minimize2, MapPin, Wifi, Radio, Loader2, KeyRound } from 'lucide-react';
 
 export default function QuickCourseCheckInModal({
   isOpen,
   session,
+  classroomPin = '',
+  onClassroomPinChange,
   loading = false,
   errorMsg = '',
   onConfirmQuickCheckIn,
@@ -26,6 +28,8 @@ export default function QuickCourseCheckInModal({
   };
 
   const isCampusWifi = session.networkMode === 'CAMPUS_WIFI';
+  const cleanPin = String(classroomPin || '').replace(/\D/g, '').slice(0, 6);
+  const canSubmit = cleanPin.length === 6 && !loading;
 
   return createPortal(
     <div
@@ -47,10 +51,10 @@ export default function QuickCourseCheckInModal({
 
         {/* Icon */}
         <div
-          className="w-15 h-15 rounded-[20px] mx-auto flex items-center justify-center text-white shadow-md"
-          style={{ backgroundColor: 'var(--student-primary, #1E3A5F)' }}
+          className="w-14 h-14 rounded-[18px] mx-auto flex items-center justify-center text-white shadow-md"
+          style={{ backgroundColor: 'var(--student-primary, #2563EB)' }}
         >
-          <BellRing size={26} />
+          <BellRing size={24} />
         </div>
 
         {/* Course info */}
@@ -62,14 +66,14 @@ export default function QuickCourseCheckInModal({
             {session.courseName || 'Lớp học phần đang mở'}
           </p>
           <p className="text-xs text-slate-500 m-0 pt-1 leading-relaxed">
-            Bạn đã quét QR môn này ở buổi trước — bấm xác nhận bên dưới để điểm danh ngay mà không cần mở camera.
+            Nhập <strong>Mã PIN 6 số trên màn chiếu</strong> để điểm danh nhanh mà không cần mở camera.
           </p>
         </div>
 
         {/* Info Chips */}
         <div className="flex flex-wrap items-center justify-center gap-2 text-[11.5px] font-semibold">
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8FAFC] border border-slate-200 text-slate-700">
-            <MapPin size={12} className="text-[var(--student-primary,#1E3A5F)]" />
+            <MapPin size={12} className="text-[var(--student-primary,#2563EB)]" />
             <span>
               Phòng {session.room || 'A2-301'} (≤ {session.radius || 35}m)
             </span>
@@ -84,23 +88,48 @@ export default function QuickCourseCheckInModal({
           </span>
         </div>
 
+        {/* Mandatory 6-digit Projector PIN input (closes remote 1-tap attendance gap) */}
+        <div className="text-left space-y-1.5">
+          <label
+            htmlFor="quick-checkin-pin-input"
+            className="text-[11.5px] font-semibold text-slate-600 flex items-center gap-1.5"
+          >
+            <KeyRound size={13} className="text-[var(--student-primary,#2563EB)]" />
+            <span>Mã PIN 6 số trên màn chiếu phòng học</span>
+          </label>
+          <input
+            id="quick-checkin-pin-input"
+            type="tel"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={6}
+            value={cleanPin}
+            onChange={(e) => {
+              const next = e.target.value.replace(/\D/g, '').slice(0, 6);
+              if (onClassroomPinChange) onClassroomPinChange(next);
+            }}
+            placeholder="Nhập 6 chữ số trên bảng…"
+            className="w-full h-12 px-4 rounded-2xl bg-[#F8FAFC] border-2 border-slate-200 focus:border-[var(--student-primary,#2563EB)] focus:bg-white text-center font-mono text-xl font-bold tracking-[0.35em] text-[#0F172A] outline-none transition-colors"
+          />
+        </div>
+
         {errorMsg && (
           <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
             {errorMsg}
           </div>
         )}
 
-        {/* Primary 1-tap CTA */}
+        {/* Primary CTA */}
         <div className="space-y-2 pt-1">
           <button
             type="button"
-            disabled={loading}
+            disabled={!canSubmit}
             onClick={onConfirmQuickCheckIn}
-            className="btn-press w-full h-12 px-4 rounded-2xl text-white text-[13.5px] font-bold border-none shadow-md cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-65 transition-opacity"
-            style={{ backgroundColor: 'var(--student-primary, #1E3A5F)' }}
+            className="btn-press w-full h-12 px-4 rounded-2xl text-white text-[13.5px] font-bold border-none shadow-md cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+            style={{ backgroundColor: 'var(--student-primary, #2563EB)' }}
           >
             {loading ? <Loader2 size={17} className="animate-spin" /> : <Fingerprint size={18} />}
-            <span>{loading ? 'Đang gửi điểm danh…' : 'Điểm danh nhanh ngay (1 chạm)'}</span>
+            <span>{loading ? 'Đang xác nhận…' : 'Xác nhận PIN & Điểm danh ngay'}</span>
           </button>
 
           <div className="grid grid-cols-2 gap-2">

@@ -47,10 +47,9 @@ import { getSocketUrl, smartFetch, retargetSocket, SERVER_URL, getCustomServerUr
 import { getOrCreateDeviceId, signWithDecryptedKey } from '../utils/identityManager';
 import {
   markCourseAttendanceVerified,
-  computeSessionPinFromNonce,
-  formatSessionPinDisplay,
   getActiveStudentProfile
 } from '../utils/courseAutoAttendance';
+import { IS_DEMO_MODE } from '../config/demoMode';
 import { getItem } from '../utils/db';
 import { getPreciseLocation } from '../utils/geoManager';
 
@@ -64,7 +63,8 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
   // Cấu hình SERVER_URL LocalTunnel & Chế độ Mạng Điện Thoại (Thực nghiệm 1 & 2 trước Hội đồng NCKH)
   const [serverUrlInput, setServerUrlInput] = useState(() => getCustomServerUrl());
   const [showServerUrlBar, setShowServerUrlBar] = useState(false);
-  const [phoneNetworkMode, setPhoneNetworkMode] = useState('WIFI'); // 'WIFI' | '4G' (mặc định WIFI đồng bộ mạng trường, có thể đổi sang 4G để test chặn)
+  const [phoneNetworkMode, setPhoneNetworkMode] = useState('WIFI'); // Chỉ dùng để mô phỏng kiểm thử khi IS_DEMO_MODE=true; Backend xác thực bằng IP thực tế
+  const enteredManualPinRef = useRef('');
   const [sessionNetworkMode, setSessionNetworkMode] = useState(
     () => activeCourseSession?.networkMode || 'CELLULAR_ANY'
   ); // Đồng bộ với Giảng viên ('CAMPUS_WIFI' | 'CELLULAR_ANY')
@@ -530,41 +530,21 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
   };
 
   const handleConfirmPinValue = async (candidatePin) => {
-    const code = String(candidatePin ?? pinDigits.join('') ?? pinInput).trim();
+    const code = String(candidatePin ?? pinDigits.join('') ?? pinInput).replace(/\D/g, '').trim();
     if (pinAttempts >= 5) {
       setPinError('Bạn đã nhập sai quá 5 lần. Vui lòng chờ 5 phút.');
       return;
     }
 
-    const liveNonce = activeSessionRef.current?.nonce || activeCourseSession?.nonce || '';
-    const liveClassroomPin = liveNonce ? computeSessionPinFromNonce(liveNonce) : '';
-    const savedPersonalPin = localStorage.getItem('trustid_pin') || '123456';
-    const isClassroomPinMatch = Boolean(liveClassroomPin && code === liveClassroomPin);
-    const isPersonalPinMatch = code === savedPersonalPin || code === '123456';
-
-    if (!isClassroomPinMatch && !isPersonalPinMatch) {
-      const nextAttempts = pinAttempts + 1;
-      setPinAttempts(nextAttempts);
-      const hintText = liveClassroomPin
-        ? `Nhập Mã PIN trên màn chiếu (${formatSessionPinDisplay(liveClassroomPin)}) hoặc PIN cá nhân`
-        : 'Nhập Mã PIN cá nhân 6 số của bạn';
-      setPinError(`Mã PIN chưa khớp! (${hintText} • Lần ${nextAttempts}/5)`);
-      setPinInput('');
-      setPinDigits(['', '', '', '', '', '']);
-      setTimeout(() => pinBoxRefs.current[0]?.focus(), 40);
+    if (code.length !== 6) {
+      setPinError('Vui lòng nhập đủ 6 chữ số Mã PIN trên màn chiếu phòng học.');
       return;
     }
 
-    if (!isClassroomPinMatch && code === '123456') {
-      const check = await verifyRecoveryPinAndUnwrap(code);
-      if (!check.valid) {
-        const nextAttempts = pinAttempts + 1;
-        setPinAttempts(nextAttempts);
-        setPinError(`Mã PIN không chính xác! (${nextAttempts}/5)`);
-        setPinInput('');
-        setPinDigits(['', '', '', '', '', '']);
-        return;
-      }
+    // Mã PIN phòng học 6 số chỉ được kiểm chứng bằng HMAC-SHA256 tại Backend (tuyệt đối không tự tính tại Client)
+    enteredManualPinRef.current = code;
+    if (IS_DEMO_MODE && code === '123456') {
+      await verifyRecoveryPinAndUnwrap(code).catch(() => {});
     }
 
     if (typeof navigator !== 'undefined' && navigator.vibrate) {
@@ -681,7 +661,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
       rawStr.startsWith('UTH_ID:') ||
       rawStr.startsWith('UTH:');
 
-    if (isAttendanceScan && effectiveRoomNetMode === 'CAMPUS_WIFI' && phoneNetworkMode === '4G') {
+    if (IS_DEMO_MODE && isAttendanceScan && effectiveRoomNetMode === 'CAMPUS_WIFI' && phoneNetworkMode === '4G') {
       setIsScanning(false);
       setLivenessStampData(null);
       if (typeof navigator !== 'undefined' && navigator.vibrate) {
@@ -990,9 +970,10 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
           body: JSON.stringify({
             sessionId,
             nonce,
+            manualPin: enteredManualPinRef.current || undefined,
             timestamp,
             deviceId: currentDeviceId,
-            clientNetwork: phoneNetworkMode,
+            ...(IS_DEMO_MODE ? { simulatedNetworkMode: phoneNetworkMode } : {}),
             gpsTelemetry: {
               accuracy: smoothedPos.accuracy,
               isMock: Boolean(smoothedPos.isMock)
@@ -1305,41 +1286,48 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
           )}
         </div>
 
-        {/* Đồng bộ trực quan Chế độ Mạng thiết bị vs Yêu cầu phòng học */}
+        {/* Đồng bộ trực quan Chế độ Mạng phòng học (Nút chuyển mạng chỉ hiển thị ở chế độ mô phỏng kiểm thử DEMO_MODE) */}
         <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
           <span className="text-[11px] text-slate-500 font-medium">
             Phòng học:{' '}
             <strong className={effectiveSessionNetMode === 'CAMPUS_WIFI' ? 'text-[#2563EB]' : 'text-emerald-700'}>
-              {effectiveSessionNetMode === 'CAMPUS_WIFI' ? 'Chỉ Wi-Fi Trường' : 'Mạng tự do (4G/5G)'}
+              {effectiveSessionNetMode === 'CAMPUS_WIFI' ? 'Chỉ Wi-Fi Trường (Xác thực IP)' : 'Mạng tự do (4G/5G)'}
             </strong>
           </span>
 
-          <div className="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
-            <button
-              type="button"
-              onClick={() => setPhoneNetworkMode('WIFI')}
-              className={`px-2.5 py-1 rounded-full text-[10.5px] font-semibold border-none cursor-pointer inline-flex items-center gap-1 transition-colors ${
-                phoneNetworkMode === 'WIFI'
-                  ? 'bg-[var(--student-primary,#1E3A5F)] text-white shadow-2xs'
-                  : 'bg-transparent text-slate-600'
-              }`}
-            >
-              <Wifi size={11} aria-hidden="true" />
-              <span>Wi-Fi UTH</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setPhoneNetworkMode('4G')}
-              className={`px-2.5 py-1 rounded-full text-[10.5px] font-semibold border-none cursor-pointer inline-flex items-center gap-1 transition-colors ${
-                phoneNetworkMode === '4G'
-                  ? 'bg-amber-500 text-white shadow-2xs'
-                  : 'bg-transparent text-slate-600'
-              }`}
-            >
-              <WifiOff size={11} aria-hidden="true" />
-              <span>4G/5G</span>
-            </button>
-          </div>
+          {IS_DEMO_MODE && (
+            <div className="inline-flex items-center gap-1.5">
+              <span className="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-md">
+                Mô phỏng (Demo)
+              </span>
+              <div className="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+                <button
+                  type="button"
+                  onClick={() => setPhoneNetworkMode('WIFI')}
+                  className={`px-2.5 py-1 rounded-full text-[10.5px] font-semibold border-none cursor-pointer inline-flex items-center gap-1 transition-colors ${
+                    phoneNetworkMode === 'WIFI'
+                      ? 'bg-[var(--student-primary,#2563EB)] text-white shadow-2xs'
+                      : 'bg-transparent text-slate-600'
+                  }`}
+                >
+                  <Wifi size={11} aria-hidden="true" />
+                  <span>Wi-Fi UTH</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhoneNetworkMode('4G')}
+                  className={`px-2.5 py-1 rounded-full text-[10.5px] font-semibold border-none cursor-pointer inline-flex items-center gap-1 transition-colors ${
+                    phoneNetworkMode === '4G'
+                      ? 'bg-amber-500 text-white shadow-2xs'
+                      : 'bg-transparent text-slate-600'
+                  }`}
+                >
+                  <WifiOff size={11} aria-hidden="true" />
+                  <span>4G/5G</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
@@ -1398,30 +1386,8 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
           </div>
 
           <p className="text-xs text-slate-600 m-0 leading-relaxed">
-            Nhập <strong>Mã PIN 6 số trên màn chiếu Giảng viên</strong> hoặc mã PIN khôi phục cá nhân của bạn (hỗ trợ dán nhanh 6 số).
+            Nhập <strong>Mã PIN 6 số đang hiển thị trên màn chiếu Giảng viên</strong> (hỗ trợ dán nhanh 6 số). Mã PIN thay đổi tự động mỗi 35 giây từ máy chủ.
           </p>
-
-          {(activeSessionRef.current?.nonce || activeCourseSession?.nonce) && (
-            <div className="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2 text-[11px]">
-              <span className="text-emerald-800 font-medium">
-                Mã PIN màn chiếu hiện tại:
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  const livePin = computeSessionPinFromNonce(
-                    activeSessionRef.current?.nonce || activeCourseSession?.nonce
-                  );
-                  setPinDigits(livePin.split(''));
-                  setPinInput(livePin);
-                  setPinError('');
-                }}
-                className="px-2.5 py-0.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 font-mono font-bold cursor-pointer hover:bg-emerald-100 transition-colors"
-              >
-                Điền {formatSessionPinDisplay(computeSessionPinFromNonce(activeSessionRef.current?.nonce || activeCourseSession?.nonce))}
-              </button>
-            </div>
-          )}
 
           {/* 6 Ô SỐ SÁNG VIỀN MẢNH CÓ HIỆU ỨNG NẢY & DÁN NHANH */}
           <div className="grid grid-cols-6 gap-2 pt-1">
@@ -1470,18 +1436,9 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
                   handleConfirmPinValue(currentTyped);
                   return;
                 }
-                const liveNonce = activeSessionRef.current?.nonce || activeCourseSession?.nonce;
-                const autoPin = liveNonce
-                  ? computeSessionPinFromNonce(liveNonce)
-                  : (localStorage.getItem('trustid_pin') || '123456');
-                setPinDigits(autoPin.split(''));
-                setPinInput(autoPin);
-                if (typeof navigator !== 'undefined' && navigator.vibrate) {
-                  navigator.vibrate(100);
-                }
-                handleConfirmPinValue(autoPin);
+                setPinError('Vui lòng nhập đủ 6 chữ số Mã PIN đang hiển thị trên màn chiếu.');
               }}
-              className="btn-press flex-1 min-h-[44px] py-2.5 rounded-xl border-none bg-[var(--student-primary,#1E3A5F)] hover:bg-[var(--student-primary-hover,#162C4A)] text-white font-bold text-xs cursor-pointer transition-colors"
+              className="btn-press flex-1 min-h-[44px] py-2.5 rounded-xl border-none bg-[var(--student-primary,#2563EB)] hover:bg-[var(--student-primary-hover,#1D4ED8)] text-white font-bold text-xs cursor-pointer transition-colors"
             >
               Xác thực Face ID &amp; Nộp điểm danh
             </button>

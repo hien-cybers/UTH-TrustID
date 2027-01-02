@@ -588,7 +588,7 @@ export function generateShamirRecoveryShares(address) {
   const shares = [
     {
       id: 1,
-      name: 'Mảnh 1 - Email Nhà Trường (@uth.edu.vn)',
+      name: 'Mảnh 1 - Email Nhà Trường (@ut.edu.vn)',
       shareCode: `UTH-SHARD-1-EDU-${addrShort}-${salt}01`,
       holder: 'Email Sinh viên UTH',
       description: 'Gửi về hòm thư trường khi yêu cầu cấp lại'

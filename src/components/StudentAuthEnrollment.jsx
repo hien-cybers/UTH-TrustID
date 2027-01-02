@@ -1,5 +1,6 @@
 // src/components/StudentAuthEnrollment.jsx - Luồng Onboarding 2 Giai Đoạn (FIDO2 Claim & Gmail OTP Enrollment + Mở Khóa Hàng Ngày)
 import React, { useState } from 'react';
+import { IS_DEMO_MODE } from '../config/demoMode';
 import { ethers } from 'ethers';
 import { Lock, Fingerprint, Mail, CheckCircle2, RefreshCw } from 'lucide-react';
 import { smartFetch } from '../utils/backendUrl';
@@ -572,18 +573,20 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
                 autoFocus
                 required
               />
-              <div className="flex items-center justify-between mt-1.5">
-                <span className="text-[10px] text-slate-500">
-                  Mã OTP từ email: <strong className="text-[#2563EB]">889901</strong>
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setOtp('889901')}
-                  className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#2563EB] text-[10px] font-mono font-bold cursor-pointer"
-                >
-                  Điền nhanh 889901
-                </button>
-              </div>
+              {IS_DEMO_MODE && (
+                <div className="flex items-center justify-between mt-1.5">
+                  <span className="text-[10px] text-slate-500">
+                    Mã OTP thử nghiệm (Demo): <strong className="text-[#2563EB]">889901</strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setOtp('889901')}
+                    className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#2563EB] text-[10px] font-mono font-bold cursor-pointer"
+                  >
+                    Điền nhanh 889901
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="flex gap-2">

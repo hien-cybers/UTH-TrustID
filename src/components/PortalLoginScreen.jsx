@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { IS_DEMO_MODE } from '../config/demoMode';
 import { motion, useReducedMotion } from 'motion/react';
 import { QRCodeCanvas } from 'qrcode.react';
 import {
@@ -65,22 +66,24 @@ export default function PortalLoginScreen({
     return () => clearInterval(timer);
   }, [otpCooldown]);
 
-  const roleEmail = selectedRole === 'ADMIN' ? 'admin@uth.edu.vn' : 'giangvien@uth.edu.vn';
-  const rolePlaceholder = selectedRole === 'ADMIN' ? 'admin@uth.edu.vn' : 'tengv@uth.edu.vn';
+  const roleEmail = selectedRole === 'ADMIN' ? 'admin@ut.edu.vn' : 'giangvien@ut.edu.vn';
+  const rolePlaceholder = selectedRole === 'ADMIN' ? 'admin@ut.edu.vn' : 'tengv@ut.edu.vn';
 
   const handleSelectRole = (role) => {
     setSelectedRole(role);
     setLocalError('');
     if (authError) setAuthError('');
-    const targetMail = role === 'ADMIN' ? 'admin@uth.edu.vn' : 'giangvien@uth.edu.vn';
+    const targetMail = role === 'ADMIN' ? 'admin@ut.edu.vn' : 'giangvien@ut.edu.vn';
     const shouldReplaceEmail =
       !loginForm.email ||
+      loginForm.email === 'giangvien@ut.edu.vn' ||
+      loginForm.email === 'admin@ut.edu.vn' ||
       loginForm.email === 'giangvien@uth.edu.vn' ||
       loginForm.email === 'admin@uth.edu.vn';
     setLoginForm({
       ...loginForm,
       email: shouldReplaceEmail ? targetMail : loginForm.email,
-      password: loginForm.password || 'Admin@2026'
+      password: loginForm.password || (IS_DEMO_MODE ? 'Admin@2026' : '')
     });
   };
 
@@ -586,38 +589,40 @@ export default function PortalLoginScreen({
             </button>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-2.5 text-[13.5px]">
-            <div className="font-semibold text-[#0F172A]">Tài khoản dùng thử (Demo):</div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedRole('FACULTY');
-                  setLoginForm({ email: 'giangvien@uth.edu.vn', password: 'Admin@2026' });
-                  setShowSupportModal(false);
-                }}
-                className="p-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-left cursor-pointer transition-colors"
-              >
-                <div className="font-bold text-[#1E3A5F] text-[13px]">Giảng viên mẫu</div>
-                <div className="text-xs text-slate-500 font-mono truncate">giangvien@uth.edu.vn</div>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedRole('ADMIN');
-                  setLoginForm({ email: 'admin@uth.edu.vn', password: 'Admin@2026' });
-                  setShowSupportModal(false);
-                }}
-                className="p-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-left cursor-pointer transition-colors"
-              >
-                <div className="font-bold text-[#1E3A5F] text-[13px]">Quản trị viên mẫu</div>
-                <div className="text-xs text-slate-500 font-mono truncate">admin@uth.edu.vn</div>
-              </button>
+          {IS_DEMO_MODE && (
+            <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-2.5 text-[13.5px]">
+              <div className="font-semibold text-[#0F172A]">Tài khoản dùng thử (DEMO_MODE):</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedRole('FACULTY');
+                    setLoginForm({ email: 'giangvien@ut.edu.vn', password: 'Admin@2026' });
+                    setShowSupportModal(false);
+                  }}
+                  className="p-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-left cursor-pointer transition-colors"
+                >
+                  <div className="font-bold text-[#1E3A5F] text-[13px]">Giảng viên mẫu</div>
+                  <div className="text-xs text-slate-500 font-mono truncate">giangvien@ut.edu.vn</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedRole('ADMIN');
+                    setLoginForm({ email: 'admin@ut.edu.vn', password: 'Admin@2026' });
+                    setShowSupportModal(false);
+                  }}
+                  className="p-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-left cursor-pointer transition-colors"
+                >
+                  <div className="font-bold text-[#1E3A5F] text-[13px]">Quản trị viên mẫu</div>
+                  <div className="text-xs text-slate-500 font-mono truncate">admin@ut.edu.vn</div>
+                </button>
+              </div>
+              <div className="text-xs text-slate-500">
+                Mật khẩu chung: <strong className="font-mono text-[#0F172A]">Admin@2026</strong>
+              </div>
             </div>
-            <div className="text-xs text-slate-500">
-              Mật khẩu chung: <strong className="font-mono text-[#0F172A]">Admin@2026</strong>
-            </div>
-          </div>
+          )}
 
           <div className="flex justify-end">
             <button

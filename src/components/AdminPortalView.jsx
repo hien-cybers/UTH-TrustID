@@ -54,7 +54,7 @@ const INITIAL_USERS = [
     name: 'Nguyễn Văn An',
     role: 'Sinh viên',
     roleKey: 'STUDENT',
-    email: 'an.nv@uth.edu.vn',
+    email: 'an.nv@ut.edu.vn',
     status: 'ACTIVE',
     did: 'did:uth:7f3e...9a22',
     didDate: '19/11/2026'
@@ -64,7 +64,7 @@ const INITIAL_USERS = [
     name: 'Trần Thị Mai',
     role: 'Giảng viên',
     roleKey: 'FACULTY',
-    email: 'mai.tt@uth.edu.vn',
+    email: 'mai.tt@ut.edu.vn',
     status: 'ACTIVE',
     did: 'did:uth:4c1b...8d0f',
     didDate: '19/11/2026'
@@ -74,7 +74,7 @@ const INITIAL_USERS = [
     name: 'Phạm Quốc Bảo',
     role: 'Quản trị viên',
     roleKey: 'ADMIN',
-    email: 'bao.pq@uth.edu.vn',
+    email: 'bao.pq@ut.edu.vn',
     status: 'ACTIVE',
     did: 'did:uth:9d2a...e71c',
     didDate: '19/11/2026'
@@ -84,7 +84,7 @@ const INITIAL_USERS = [
     name: 'Lê Minh Cường',
     role: 'Sinh viên',
     roleKey: 'STUDENT',
-    email: 'cuong.lm@uth.edu.vn',
+    email: 'cuong.lm@ut.edu.vn',
     status: 'LOCKED',
     did: 'did:uth:8b4f...c91f',
     didDate: '18/11/2026'
@@ -402,7 +402,7 @@ export default function AdminPortalView({
         role: roleLabel,
         roleKey: newUserForm.roleKey,
         email:
-          newUserForm.email.trim() || `${newUserForm.code.trim().toLowerCase()}@uth.edu.vn`,
+          newUserForm.email.trim() || `${newUserForm.code.trim().toLowerCase()}@ut.edu.vn`,
         status: 'ACTIVE',
         did: randomDid,
         didDate: '19/11/2026'
@@ -656,7 +656,7 @@ export default function AdminPortalView({
             <button
               type="button"
               onClick={() =>
-                handleQuickSwitchAccount && handleQuickSwitchAccount('giangvien@uth.edu.vn')
+                handleQuickSwitchAccount && handleQuickSwitchAccount('giangvien@ut.edu.vn')
               }
               className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-[13.5px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
             >
@@ -2666,7 +2666,7 @@ export default function AdminPortalView({
               </select>
               <input
                 type="email"
-                placeholder="Email UTH (VD: ten@uth.edu.vn)"
+                placeholder="Email UTH (VD: ten@ut.edu.vn)"
                 value={newUserForm.email}
                 onChange={(e) => setNewUserForm({ ...newUserForm, email: e.target.value })}
                 className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-800 outline-none focus:bg-white focus:border-blue-500"

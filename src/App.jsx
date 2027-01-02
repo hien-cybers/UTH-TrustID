@@ -45,6 +45,7 @@ export default function App() {
   const [showQuickCheckInFaceId, setShowQuickCheckInFaceId] = useState(false);
   const [quickCheckInLoading, setQuickCheckInLoading] = useState(false);
   const [quickCheckInError, setQuickCheckInError] = useState('');
+  const [quickCheckInPin, setQuickCheckInPin] = useState('');
   const quickCheckInPromptedRef = useRef(new Set());
   // Tự động kích hoạt màn hình khóa nếu rời app quá 30 giây (Zero-Trust Session)
   const { isLocked, unlock, lockNow } = useAutoLock(30000);
@@ -542,8 +543,13 @@ export default function App() {
       };
 
       const sid = activeCourseSession.sessionId;
-      const nonce = activeCourseSession.nonce || 'NONCE_LIVE';
-      const rawChallenge = `${sid}:${nonce}:${Number(smoothedPos.lat).toFixed(6)}:${Number(smoothedPos.lon).toFixed(6)}:${deviceId}:${timestamp}`;
+      const cleanPin = String(quickCheckInPin || '').replace(/\D/g, '').trim();
+      if (cleanPin.length !== 6) {
+        setQuickCheckInError('Vui lòng nhập đủ 6 chữ số Mã PIN trên màn chiếu phòng học!');
+        setQuickCheckInLoading(false);
+        return;
+      }
+      const rawChallenge = `${sid}:PIN_${cleanPin}:${Number(smoothedPos.lat).toFixed(6)}:${Number(smoothedPos.lon).toFixed(6)}:${deviceId}:${timestamp}`;
 
       let signature = '';
       let signingAddress = address;
@@ -562,10 +568,10 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           sessionId: sid,
-          nonce,
+          manualPin: cleanPin,
+          isQuickCheckIn: true,
           timestamp,
           deviceId,
-          clientNetwork: activeCourseSession.networkMode === 'CAMPUS_WIFI' ? 'WIFI' : '4G',
           gpsTelemetry: {
             accuracy: smoothedPos.accuracy || 8,
             isMock: Boolean(smoothedPos.isMock)
@@ -593,10 +599,11 @@ export default function App() {
 
       const submitData = await submitRes.json().catch(() => ({}));
       if (!submitRes.ok || !submitData?.success) {
-        setQuickCheckInError(submitData?.error || 'Không thể điểm danh nhanh. Vui lòng thử lại hoặc quét QR.');
+        setQuickCheckInError(submitData?.error || 'Không thể điểm danh nhanh. Vui lòng kiểm tra lại Mã PIN hoặc quét QR.');
         setQuickCheckInOpen(true);
         return;
       }
+      setQuickCheckInPin('');
 
       const checkedInMeta = {
         sessionId: submitData.record?.sessionId || sid,
@@ -1199,10 +1206,15 @@ export default function App() {
         studentId={studentIdentity.studentId}
         reason={`Xác nhận có mặt trên lớp (Còn ${spotCheckState.countdown}s)`}
       />
-      {/* Thông báo điểm danh nhanh 1 chạm cho môn đã quét QR trước đó */}
+      {/* Thông báo điểm danh nhanh cho môn đã quét QR trước đó (yêu cầu Mã PIN 6 số trên màn chiếu) */}
       <QuickCourseCheckInModal
         isOpen={quickCheckInOpen && isQuickCheckInSessionValid}
         session={activeCourseSession}
+        classroomPin={quickCheckInPin}
+        onClassroomPinChange={(val) => {
+          setQuickCheckInPin(val);
+          setQuickCheckInError('');
+        }}
         loading={quickCheckInLoading}
         errorMsg={quickCheckInError}
         onConfirmQuickCheckIn={() => {

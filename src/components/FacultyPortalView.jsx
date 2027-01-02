@@ -40,7 +40,6 @@ import {
 } from 'lucide-react';
 import { exportAttendanceToExcel } from '../utils/exportAttendanceReport';
 import {
-  computeSessionPinFromNonce,
   formatSessionPinDisplay
 } from '../utils/courseAutoAttendance';
 
@@ -243,6 +242,8 @@ export default function FacultyPortalView({
   sessionId,
   sessionConfig,
   currentNonce,
+  serverClassroomPin = '',
+  isDemoMode = true,
   timerProgress,
   rotateInterval,
   qrPayloadString,
@@ -877,7 +878,7 @@ export default function FacultyPortalView({
 
             <button
               type="button"
-              onClick={() => handleQuickSwitchAccount && handleQuickSwitchAccount('admin@uth.edu.vn')}
+              onClick={() => handleQuickSwitchAccount && handleQuickSwitchAccount('admin@ut.edu.vn')}
               className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-[13.5px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
             >
               ⇄ Cổng Quản trị
@@ -2133,24 +2134,25 @@ export default function FacultyPortalView({
                               </div>
                               <div className="px-4 py-2.5 rounded-xl bg-[#F4F7FA] border border-slate-200/90 space-y-1">
                                 <div className="text-[10.5px] font-bold text-slate-500 uppercase tracking-wider">
-                                  Mã PIN dự phòng (Đồng bộ App SV)
+                                  Mã PIN phòng học (HMAC Server)
                                 </div>
                                 <div className="flex items-center justify-center gap-2">
                                   <span className="text-xl font-mono font-bold text-[#0F172A] tracking-[0.2em] tabular-nums">
-                                    {formatSessionPinDisplay(computeSessionPinFromNonce(currentNonce))}
+                                    {formatSessionPinDisplay(serverClassroomPin)}
                                   </span>
-                                  <button
-                                    type="button"
-                                    title="Sao chép Mã PIN 6 số"
-                                    onClick={() => {
-                                      const pin = computeSessionPinFromNonce(currentNonce);
-                                      navigator.clipboard?.writeText(pin).catch(() => {});
-                                      showToast(`✓ Đã sao chép Mã PIN phòng học: ${formatSessionPinDisplay(pin)}`);
-                                    }}
-                                    className="px-2 py-0.5 rounded-md bg-white hover:bg-blue-50 border border-slate-200 text-[10.5px] font-semibold text-[#2563EB] cursor-pointer"
-                                  >
-                                    Chép
-                                  </button>
+                                  {serverClassroomPin && (
+                                    <button
+                                      type="button"
+                                      title="Sao chép Mã PIN 6 số"
+                                      onClick={() => {
+                                        navigator.clipboard?.writeText(serverClassroomPin).catch(() => {});
+                                        showToast(`✓ Đã sao chép Mã PIN phòng học: ${formatSessionPinDisplay(serverClassroomPin)}`);
+                                      }}
+                                      className="px-2 py-0.5 rounded-md bg-white hover:bg-blue-50 border border-slate-200 text-[10.5px] font-semibold text-[#2563EB] cursor-pointer"
+                                    >
+                                      Chép
+                                    </button>
+                                  )}
                                 </div>
                                 <div className="text-[10.5px] text-slate-500">
                                   Mã Nonce: <span className="font-mono font-semibold text-[#2563EB]">{currentNonce}</span>

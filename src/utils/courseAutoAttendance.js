@@ -97,19 +97,12 @@ export function removeVerifiedCourse(courseCode) {
   }
 }
 
-// Tính Mã PIN phòng học 6 số đồng bộ tất định giữa Màn chiếu Giảng viên và App Sinh viên từ currentNonce
-export function computeSessionPinFromNonce(nonce = '849201') {
-  const s = String(nonce || '849201');
-  let h = 0;
-  for (let i = 0; i < s.length; i += 1) {
-    h = (h * 31 + s.charCodeAt(i)) % 900000;
-  }
-  return String(100000 + Math.abs(h)).padStart(6, '0');
-}
-
+// Mã PIN phòng học 6 số được sinh hoàn toàn tại Backend bằng HMAC-SHA256 (tuyệt đối không tính tại Frontend).
+// Hàm dưới chỉ định dạng hiển thị "XXX XXX" cho màn chiếu Giảng viên.
 export function formatSessionPinDisplay(pin) {
-  const clean = String(pin || '').replace(/\D/g, '').padStart(6, '0').slice(0, 6);
-  return `${clean.slice(0, 3)} ${clean.slice(3)}`;
+  const digits = String(pin || '').replace(/\D/g, '');
+  if (digits.length < 6) return '--- ---';
+  return `${digits.slice(0, 3)} ${digits.slice(3, 6)}`;
 }
 
 // Đọc hồ sơ sinh viên đang đăng nhập an toàn từ localStorage để đồng bộ tên & MSSV trên toàn App

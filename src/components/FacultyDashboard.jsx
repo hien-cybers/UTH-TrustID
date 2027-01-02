@@ -42,9 +42,9 @@ import { saveCredentialToStorage } from '../utils/credentialStorage';
 import { toggleTheme } from '../utils/theme';
 import PortalLoginScreen from './PortalLoginScreen';
 import {
-  computeSessionPinFromNonce,
   formatSessionPinDisplay
 } from '../utils/courseAutoAttendance';
+import { IS_DEMO_MODE } from '../config/demoMode';
 
 const GoogleMapsLiveView = lazy(() => import('./GoogleMapsLiveView'));
 const FacultyPortalView = lazy(() => import('./FacultyPortalView'));
@@ -65,7 +65,7 @@ export default function FacultyDashboard({
         const parsed = JSON.parse(raw);
         if (parsed?.role === 'AUDITOR') {
           return {
-            email: 'giangvien@uth.edu.vn',
+            email: 'giangvien@ut.edu.vn',
             fullName: 'TS. Trần Thế Vinh',
             department: 'Khoa Công nghệ Thông tin',
             role: 'FACULTY'
@@ -74,20 +74,21 @@ export default function FacultyDashboard({
         return parsed;
       }
       return {
-        email: 'giangvien@uth.edu.vn',
+        email: 'giangvien@ut.edu.vn',
         fullName: 'TS. Trần Thế Vinh',
         department: 'Khoa Công nghệ Thông tin',
         role: 'FACULTY'
       };
     } catch {
       return {
-        email: 'giangvien@uth.edu.vn',
+        email: 'giangvien@ut.edu.vn',
         fullName: 'TS. Trần Thế Vinh',
         department: 'Khoa Công nghệ Thông tin',
         role: 'FACULTY'
       };
     }
   });
+  const [serverClassroomPin, setServerClassroomPin] = useState('');
   const [loginForm, setLoginForm] = useState({ email: '', password: '' });
   const [authError, setAuthError] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
@@ -459,7 +460,20 @@ export default function FacultyDashboard({
           const s = d.session;
           setSessionId(s.sessionId || 'SES_A2301');
           if (s.nonce) setCurrentNonce(s.nonce);
-          socket.emit('join-session', { sessionId: s.sessionId, role: 'FACULTY' });
+          socket.emit('join-session', {
+            sessionId: s.sessionId,
+            role: 'FACULTY',
+            token: localStorage.getItem('faculty_token') || ''
+          });
+          // Lấy Mã PIN 6 số HMAC từ endpoint xác thực JWT của Server
+          smartFetch(`/api/faculty/session/pin/${encodeURIComponent(s.sessionId)}`)
+            .then((pr) => pr.json())
+            .then((pd) => {
+              if (pd?.success && pd?.classroomPin) {
+                setServerClassroomPin(pd.classroomPin);
+              }
+            })
+            .catch(() => {});
         }
       })
       .catch(() => {});
@@ -679,6 +693,17 @@ export default function FacultyDashboard({
       if (payload?.nonce) {
         setCurrentNonce(payload.nonce);
         setTimerProgress(rotateIntervalRef.current);
+      }
+    });
+
+    // Kênh xác thực JWT riêng cho Màn chiếu Giảng viên nhận Mã PIN 6 số HMAC từ Server
+    socket.on('faculty-nonce-updated', (payload) => {
+      if (payload?.nonce) {
+        setCurrentNonce(payload.nonce);
+        setTimerProgress(rotateIntervalRef.current);
+      }
+      if (payload?.classroomPin) {
+        setServerClassroomPin(payload.classroomPin);
       }
     });
 
@@ -1169,7 +1194,12 @@ export default function FacultyDashboard({
       if (data?.success) {
         if (data.sessionId) setSessionId(data.sessionId);
         if (data.initialNonce) setCurrentNonce(data.initialNonce);
-        socketRef.current?.emit('join-session', { sessionId: data.sessionId || newSid, role: 'FACULTY' });
+        if (data.classroomPin) setServerClassroomPin(data.classroomPin);
+        socketRef.current?.emit('join-session', {
+          sessionId: data.sessionId || newSid,
+          role: 'FACULTY',
+          token: localStorage.getItem('faculty_token') || ''
+        });
       }
     } catch {}
   };
@@ -2264,6 +2294,8 @@ export default function FacultyDashboard({
           sessionId={sessionId}
           sessionConfig={sessionConfig}
           currentNonce={currentNonce}
+          serverClassroomPin={serverClassroomPin}
+          isDemoMode={IS_DEMO_MODE}
           timerProgress={timerProgress}
           rotateInterval={rotateInterval}
           qrPayloadString={qrPayloadString}
@@ -2426,7 +2458,7 @@ export default function FacultyDashboard({
                     Mã PIN dự phòng (Nhập trên App Sinh viên)
                   </div>
                   <div className="text-4xl sm:text-5xl font-mono font-extrabold tracking-[0.18em] text-white tabular-nums py-2">
-                    {formatSessionPinDisplay(computeSessionPinFromNonce(currentNonce))}
+                    {formatSessionPinDisplay(serverClassroomPin)}
                   </div>
                   <p className="text-xs text-slate-200 m-0">
                     Sinh viên ngồi cuối giảng đường hoặc hỏng camera có thể mở mục <strong>Quét QR → Nhập PIN</strong> để điểm danh.
@@ -2786,7 +2818,7 @@ export default function FacultyDashboard({
               type="button"
               onClick={() =>
                 handleQuickSwitchAccount(
-                  staffRole === 'ADMIN' ? 'giangvien@uth.edu.vn' : 'admin@uth.edu.vn'
+                  staffRole === 'ADMIN' ? 'giangvien@ut.edu.vn' : 'admin@ut.edu.vn'
                 )
               }
               className="faculty-pill-btn px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-700 bg-[#0B1C38] text-sky-200 hover:border-sky-400 hover:text-white cursor-pointer transition-all"
