@@ -848,8 +848,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Đồng hồ thời gian thực (<LiveClock />) + Tinh chỉnh màu + Khóa phiên + Huy hiệu FIDO2 */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexShrink: 0 }}>
+            {/* Đồng hồ thời gian thực + Tinh chỉnh màu + Khóa phiên */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
               <LiveClock />
 
               <button
@@ -872,24 +872,6 @@ export default function App() {
               >
                 <Lock size={14} aria-hidden="true" />
               </button>
-
-              <span
-                title="Thiết bị Sinh viên đã tách biệt hoàn toàn khỏi quyền Giảng viên (Zero-Trust Holder Node)"
-                className="bg-emerald-50 border border-emerald-200 text-[#10B981]"
-                style={{
-                  padding: '4px 9px',
-                  borderRadius: '999px',
-                  fontSize: '10px',
-                  fontWeight: 800,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '3px',
-                  letterSpacing: '0.3px'
-                }}
-              >
-                <ShieldCheck size={11} />
-                <span>FIDO2</span>
-              </span>
             </div>
 
           </div>
