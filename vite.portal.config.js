@@ -9,8 +9,17 @@ export default defineConfig({
   cacheDir: 'node_modules/.vite-portal',
   build: {
     outDir: 'dist-portal',
-    rollupOptions: {
-      input: 'portal.html'
+    rolldownOptions: {
+      input: 'portal.html',
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-crypto', test: /node_modules[\\/](ethers|merkletreejs|keccak256|@noble|@scure)/ },
+            { name: 'vendor-motion', test: /node_modules[\\/](motion|framer-motion|@animate-ui)/ },
+            { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|scheduler)/ }
+          ]
+        }
+      }
     }
   },
   plugins: [

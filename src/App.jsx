@@ -124,6 +124,7 @@ export default function App() {
   const [showGlobalSpotFaceId, setShowGlobalSpotFaceId] = useState(false);
   const [spotVerifiedNotice, setSpotVerifiedNotice] = useState('');
   const globalSocketRef = useRef(null);
+  const [studentIdentity, setStudentIdentity] = useState(() => getActiveStudentProfile());
   const studentIdentityRef = useRef(getActiveStudentProfile());
   const completedSpotChallengesRef = useRef(new Set());
   const activeSpotChallengeRef = useRef('');
@@ -140,10 +141,12 @@ export default function App() {
     getItem('uth_student_vc')
       .then((vc) => {
         if (vc?.studentId) {
-          studentIdentityRef.current = {
+          const nextId = {
             studentId: vc.studentId,
             fullName: vc.fullName || savedProf.fullName || 'Nguyễn Đức Hiển'
           };
+          studentIdentityRef.current = nextId;
+          setStudentIdentity(nextId);
         }
       })
       .catch(() => {});
@@ -477,36 +480,38 @@ export default function App() {
     }
   }, []);
 
+  const isQuickCheckInSessionValid =
+    Boolean(activeCourseSession?.isOpen) &&
+    Boolean(activeCourseSession?.sessionId) &&
+    Boolean(activeCourseSession?.courseCode) &&
+    isCourseEnrolledForQuickCheckIn(activeCourseSession.courseCode) &&
+    !hasAlreadyCheckedInSession(activeCourseSession.courseCode, activeCourseSession.sessionId);
+
   // Tự động hiện thông báo điểm danh nhanh 1 chạm khi cùng môn (đã quét QR ít nhất 1 lần) mở buổi mới
   useEffect(() => {
-    if (!isAuthenticated || isLocked || showSplash || spotCheckState.isActive) return;
-    if (!activeCourseSession?.isOpen || !activeCourseSession?.sessionId || !activeCourseSession?.courseCode) {
-      setQuickCheckInOpen(false);
-      setQuickCheckInMinimized(false);
-      return;
-    }
+    if (!isAuthenticated || isLocked || showSplash || spotCheckState.isActive) return undefined;
+    if (!isQuickCheckInSessionValid) return undefined;
 
-    const { courseCode, sessionId } = activeCourseSession;
-    if (!isCourseEnrolledForQuickCheckIn(courseCode)) return;
-    if (hasAlreadyCheckedInSession(courseCode, sessionId)) {
-      setQuickCheckInOpen(false);
-      setQuickCheckInMinimized(false);
-      return;
-    }
-    if (quickCheckInPromptedRef.current.has(sessionId)) return;
+    const { sessionId } = activeCourseSession;
+    if (quickCheckInPromptedRef.current.has(sessionId)) return undefined;
 
     quickCheckInPromptedRef.current.add(sessionId);
-    setQuickCheckInError('');
-    if (typeof navigator !== 'undefined' && navigator.vibrate) {
-      navigator.vibrate([120, 60, 120]);
-    }
-    setQuickCheckInOpen(true);
-    setQuickCheckInMinimized(false);
+    const promptTimer = setTimeout(() => {
+      setQuickCheckInError('');
+      if (typeof navigator !== 'undefined' && navigator.vibrate) {
+        navigator.vibrate([120, 60, 120]);
+      }
+      setQuickCheckInOpen(true);
+      setQuickCheckInMinimized(false);
+    }, 80);
+
+    return () => clearTimeout(promptTimer);
   }, [
     isAuthenticated,
     isLocked,
     showSplash,
     spotCheckState.isActive,
+    isQuickCheckInSessionValid,
     activeCourseSession
   ]);
 
@@ -786,10 +791,12 @@ export default function App() {
           forceEnroll={forceEnrollStage1}
           onAuthSuccess={(profile) => {
             if (profile?.studentId) {
-              studentIdentityRef.current = {
+              const nextId = {
                 studentId: profile.studentId,
                 fullName: profile.fullName || profile.name || 'Nguyễn Đức Hiển'
               };
+              studentIdentityRef.current = nextId;
+              setStudentIdentity(nextId);
             }
             setForceEnrollStage1(false);
             setIsAuthenticated(true);
@@ -1188,13 +1195,13 @@ export default function App() {
           setShowGlobalSpotFaceId(false);
         }}
         onFallbackPin={handleCompleteGlobalSpotCheck}
-        studentName={studentIdentityRef.current.fullName}
-        studentId={studentIdentityRef.current.studentId}
+        studentName={studentIdentity.fullName}
+        studentId={studentIdentity.studentId}
         reason={`Xác nhận có mặt trên lớp (Còn ${spotCheckState.countdown}s)`}
       />
       {/* Thông báo điểm danh nhanh 1 chạm cho môn đã quét QR trước đó */}
       <QuickCourseCheckInModal
-        isOpen={quickCheckInOpen}
+        isOpen={quickCheckInOpen && isQuickCheckInSessionValid}
         session={activeCourseSession}
         loading={quickCheckInLoading}
         errorMsg={quickCheckInError}
@@ -1217,8 +1224,8 @@ export default function App() {
           setQuickCheckInMinimized(true);
         }}
         onFallbackPin={executeQuickCourseCheckIn}
-        studentName={studentIdentityRef.current.fullName}
-        studentId={studentIdentityRef.current.studentId}
+        studentName={studentIdentity.fullName}
+        studentId={studentIdentity.studentId}
         reason={`Điểm danh nhanh ${activeCourseSession.courseCode || ''} (Buổi ${activeCourseSession.sessionNumber || 1})`}
       />
 
