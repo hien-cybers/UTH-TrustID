@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import {
+  FileSpreadsheet,
   Home,
   Users,
   IdCard,
@@ -47,6 +48,8 @@ const OVERVIEW_7D_SERIES = [
   { day: 'T7', users: 11300, did: 8600, vc: 6200 },
   { day: 'CN', users: 12100, did: 9300, vc: 6800 }
 ];
+
+const BulkStudentImportModal = lazy(() => import('./BulkStudentImportModal'));
 
 const INITIAL_USERS = [
   {
@@ -314,6 +317,7 @@ export default function AdminPortalView({
   const [userStatusFilter, setUserStatusFilter] = useState('ALL');
   const [userSearch, setUserSearch] = useState('');
   const [showAddUserModal, setShowAddUserModal] = useState(false);
+  const [showBulkImportModal, setShowBulkImportModal] = useState(false);
   const [newUserForm, setNewUserForm] = useState({
     code: '',
     name: '',
@@ -1057,14 +1061,24 @@ export default function AdminPortalView({
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setShowAddUserModal(true)}
-                    className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold border-none shadow-sm cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    <Plus className="w-4 h-4" />
-                    <span>Thêm người dùng</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowBulkImportModal(true)}
+                      className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold border-none shadow-sm cursor-pointer inline-flex items-center gap-1.5"
+                    >
+                      <FileSpreadsheet className="w-4 h-4" />
+                      <span>Nhập Excel / CSV</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowAddUserModal(true)}
+                      className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold border-none shadow-sm cursor-pointer inline-flex items-center gap-1.5"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>Thêm người dùng</span>
+                    </button>
+                  </div>
                 </div>
 
                 <div className="overflow-x-auto rounded-xl border border-slate-200/80">
@@ -2693,6 +2707,21 @@ export default function AdminPortalView({
             </div>
           </form>
       </AnimatedModal>
+
+      {showBulkImportModal && (
+        <Suspense fallback={null}>
+          <BulkStudentImportModal
+            isOpen={showBulkImportModal}
+            onClose={() => setShowBulkImportModal(false)}
+            onImportCompleted={(summary) => {
+              if (handleRefreshAdminLogs) handleRefreshAdminLogs();
+              if (summary?.inserted) {
+                setUsersList((prev) => prev);
+              }
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
