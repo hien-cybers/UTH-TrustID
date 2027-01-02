@@ -274,15 +274,9 @@ export default function LoginPortal() {
             </div>
 
             <div className="text-xs space-y-2">
-              <div className="text-slate-600 font-mono break-all">
-                DID:{' '}
-                <span className="text-[var(--student-primary,#1E3A5F)] font-semibold">
-                  {authenticatedSession.user?.address || authenticatedSession.signerAddress}
-                </span>
-              </div>
-              <div className="flex justify-between items-center pt-2 border-t border-slate-200 text-xs">
-                <span className="text-slate-600">Chữ ký EIP-191</span>
-                <span className="text-emerald-700 font-semibold">Hợp lệ ✓</span>
+              <div className="flex justify-between items-center text-xs">
+                <span className="text-slate-600">Trạng thái đăng nhập</span>
+                <span className="text-emerald-700 font-semibold">Đã xác nhận ✓</span>
               </div>
             </div>
           </div>
@@ -346,7 +340,7 @@ export default function LoginPortal() {
             className="btn-press w-full h-12 mt-3 px-4 rounded-2xl bg-[var(--student-primary,#1E3A5F)] hover:bg-[var(--student-primary-hover,#162C4A)] text-white text-[13.5px] font-semibold shadow-[0_8px_20px_-6px_rgba(15,23,42,0.28)] flex items-center justify-center gap-2 border-none cursor-pointer transition-colors"
           >
             <Zap size={15} />
-            <span>Ký số EIP-191 đăng nhập ngay</span>
+            <span>Xác nhận đăng nhập ngay</span>
           </button>
 
           <div className="flex items-center gap-4 mt-3.5">
@@ -386,7 +380,7 @@ export default function LoginPortal() {
                 <div className="flex items-center gap-2 text-rose-600">
                   <ShieldAlert size={18} />
                   <h4 className="font-bold text-[15px] text-[#0F172A] m-0">
-                    Báo mất thiết bị / Thu hồi khóa
+                    Báo mất điện thoại / Khóa tài khoản
                   </h4>
                 </div>
                 <button
@@ -400,7 +394,7 @@ export default function LoginPortal() {
               </div>
 
               <p className="text-[13px] text-slate-600 leading-relaxed m-0">
-                Dành cho sinh viên mất điện thoại: nhập mã khẩn cấp (Emergency Token) được cấp khi khởi tạo ví để vô hiệu hóa tài khoản ngay lập tức.
+                Nếu bạn làm mất điện thoại, nhập mã khóa khẩn cấp để tạm khóa thẻ sinh viên ngay lập tức.
               </p>
 
               <div className="space-y-1.5">

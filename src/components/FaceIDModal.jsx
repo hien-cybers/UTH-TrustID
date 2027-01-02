@@ -15,7 +15,7 @@ export default function FaceIDModal({
   onFallbackPin,
   studentName = 'Nguyễn Đức Hiển',
   studentId = '2251120000',
-  reason = 'Mở khóa khóa riêng tư trên thiết bị để ký điểm danh EIP-191'
+  reason = 'Xác nhận khuôn mặt để điểm danh'
 }) {
   const [scanState, setScanState] = useState('SCANNING'); // 'SCANNING' | 'SUCCESS'
 
@@ -47,8 +47,8 @@ export default function FaceIDModal({
         if (available && available.isAvailable) {
           await NativeBiometric.verifyIdentity({
             reason,
-            title: 'Xác thực Face ID / Sinh trắc học',
-            subtitle: 'Cổng xác thực sinh trắc học FIDO2',
+            title: 'Xác thực Face ID / Vân tay',
+            subtitle: 'Xác nhận danh tính sinh viên',
             description: `Xác nhận danh tính sinh viên ${studentName} (${studentId})`
           });
           if (isMounted) {
@@ -217,7 +217,7 @@ export default function FaceIDModal({
         >
           {isSuccess ? (
             <span className="text-emerald-700 font-semibold">
-              ✓ Đã mở khóa chữ ký số EIP-191 an toàn trên thiết bị
+              ✓ Đã xác nhận danh tính thành công
             </span>
           ) : (
             <span>{reason}</span>
@@ -241,7 +241,7 @@ export default function FaceIDModal({
           </div>
           <div className="flex justify-between items-center gap-2">
             <span className="text-slate-500">Bảo mật:</span>
-            <span className="text-emerald-700 font-semibold">Secure Enclave • FIDO2</span>
+            <span className="text-emerald-700 font-semibold">Xác thực trên thiết bị</span>
           </div>
         </div>
 

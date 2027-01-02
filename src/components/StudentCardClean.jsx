@@ -154,10 +154,10 @@ export default function StudentCardClean({
             <button
               type="button"
               onClick={handleCopy}
-              className="bg-transparent border-none text-white/95 hover:text-white p-0 cursor-pointer font-mono text-[11.5px] inline-flex items-center gap-1.5 shrink-0"
+              className="bg-transparent border-none text-white/95 hover:text-white p-0 cursor-pointer text-[11.5px] inline-flex items-center gap-1.5 shrink-0"
             >
               <Copy size={12} />
-              <span>{copied ? 'Đã chép ví!' : shortAddress}</span>
+              <span>{copied ? 'Đã chép mã thẻ!' : `Mã thẻ: ${shortAddress}`}</span>
             </button>
 
             <button
@@ -185,10 +185,10 @@ export default function StudentCardClean({
               </div>
               <div className="min-w-0">
                 <p className="text-[13.5px] font-bold text-[#0F172A] m-0 truncate">
-                  Mã QR Định Danh Cổng Trường
+                  Mã QR Thẻ Sinh Viên
                 </p>
-                <p className="text-[11px] font-mono text-slate-400 m-0 truncate">
-                  did:web:uth.edu.vn • W3C VC
+                <p className="text-[11px] text-slate-400 m-0 truncate">
+                  Dùng quét tại cổng trường &amp; thư viện
                 </p>
               </div>
             </div>
@@ -221,21 +221,21 @@ export default function StudentCardClean({
               <div className="p-2.5 rounded-xl bg-[#F7F9FC] space-y-1">
                 <div className="flex items-center justify-between text-[10.5px] text-slate-500">
                   <span className="inline-flex items-center gap-1">
-                    <KeyRound size={11} /> PubKey
+                    <KeyRound size={11} /> Mã thẻ điện tử
                   </span>
-                  <span className="text-emerald-600 font-semibold">Đã xác thực</span>
+                  <span className="text-emerald-600 font-semibold">Đã kích hoạt</span>
                 </div>
                 <p className="font-mono text-[11px] text-[#0F172A] font-semibold truncate m-0">
-                  {pubKeyFingerprint}
+                  {shortAddress}
                 </p>
               </div>
 
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="text-slate-500">
-                  Hạn: <strong className="text-[#0F172A]">{student.validUntil || '2027'}</strong>
+                  Hạn thẻ: <strong className="text-[#0F172A]">{student.validUntil || '2027'}</strong>
                 </span>
-                <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[var(--student-primary,#2563EB)] font-mono text-[10.5px] font-semibold">
-                  FIDO2
+                <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[var(--student-primary,#2563EB)] text-[10.5px] font-semibold">
+                  Face ID
                 </span>
               </div>
 
@@ -245,7 +245,7 @@ export default function StudentCardClean({
                 className="btn-press w-full py-2 px-3 rounded-xl bg-[var(--student-primary,#2563EB)] text-white text-[11.5px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer border-none"
               >
                 <Copy size={12} />
-                <span>{copiedDidUri ? 'Đã chép mã DID!' : 'Sao chép mã DID'}</span>
+                <span>{copiedDidUri ? 'Đã sao chép!' : 'Sao chép mã thẻ'}</span>
               </button>
             </div>
           </div>

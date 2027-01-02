@@ -177,9 +177,9 @@ export default function ProofOfLivenessStamp({
         </div>
 
         {/* Huy hiệu Sinh trắc học WebAuthn */}
-        <span className="flex items-center gap-1 text-[10px] font-semibold font-mono text-[#10B981] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full flex-shrink-0">
+        <span className="flex items-center gap-1 text-[10px] font-semibold text-[#10B981] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full flex-shrink-0">
           <Fingerprint size={11} />
-          <span>FaceID Live</span>
+          <span>Đã xác nhận Face ID</span>
         </span>
       </div>
 
@@ -258,8 +258,8 @@ export default function ProofOfLivenessStamp({
         />
       </svg>
 
-      <div className="relative z-10 flex justify-between items-center text-[10px] text-slate-600 font-mono">
-        <span className="truncate">Chữ ký EIP-191: <code className="text-[#10B981] font-semibold">{signatureHash}</code></span>
+      <div className="relative z-10 flex justify-between items-center text-[10.5px] text-slate-500">
+        <span className="truncate">Mã xác nhận: <code className="text-[#10B981] font-semibold">{signatureHash}</code></span>
         {onClose && (
           <button
             onClick={onClose}

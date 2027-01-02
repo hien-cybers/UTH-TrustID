@@ -64,11 +64,11 @@ export default function SplashScreen({ onFinish }) {
           style={{
             fontSize: '26px',
             fontWeight: 700,
-            color: 'var(--student-primary, #1E3A5F)',
+            color: 'var(--student-primary, #2563EB)',
             lineHeight: 1.2
           }}
         >
-          Ví Định Danh Sinh Viên
+          Ví Sinh Viên UTH
         </div>
         <div
           style={{
@@ -88,7 +88,7 @@ export default function SplashScreen({ onFinish }) {
       </div>
 
       <div className="splash-footer-note">
-        W3C DID • FIDO2 Passkey • Secure Enclave
+        Điểm danh nhanh • Bảo mật trên thiết bị
       </div>
     </div>
   );

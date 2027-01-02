@@ -339,17 +339,6 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
             <div className="inline-block px-3 py-1 rounded-full bg-[#F1F5F9] border border-slate-200 font-mono text-[11px] text-slate-600">
               MSSV: <strong className="text-[#0F172A]">{savedProfile.studentId || '2251120000'}</strong> • {savedProfile.major || 'An toàn Thông tin'}
             </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5">
-              {['ECDSA secp256k1', 'FIDO2 Passkey', 'Merkle Proof'].map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-0.5 rounded-md bg-[#F8FAFC] border border-slate-200 font-mono text-[10px] font-semibold text-[#1E3A5F]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
           </div>
 
           {errorMsg && (
@@ -479,8 +468,8 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
           <div className="grid grid-cols-3 gap-1.5 pt-1">
             {[
               { idx: 1, label: '1. Nhập MSSV' },
-              { idx: 2, label: '2. Gmail OTP' },
-              { idx: 3, label: '3. Khóa FIDO2' }
+              { idx: 2, label: '2. Mã Email' },
+              { idx: 3, label: '3. Tạo PIN' }
             ].map((s) => (
               <div
                 key={s.idx}
@@ -650,8 +639,8 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
                 placeholder="Ví dụ: 123456"
                 className="w-full text-center tracking-[0.4em] p-2.5 rounded-2xl bg-[#F4F7FA] border border-slate-200 text-sm font-mono text-[#2563EB] outline-none focus:border-[#2563EB]"
               />
-              <p className="text-[10px] text-slate-500 mt-1 m-0">
-                Dùng để bọc khóa AES-GCM &amp; mở khóa khi camera không nhận Face ID.
+              <p className="text-[10.5px] text-slate-500 mt-1 m-0">
+                Dùng để mở khóa ứng dụng khi không dùng Face ID / Vân tay.
               </p>
             </div>
 
@@ -660,10 +649,10 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
                 type="button"
                 onClick={() => handleCompleteEnrollment(true)}
                 disabled={loading}
-                className="w-full py-3.5 rounded-2xl bg-[#1E3A5F] hover:bg-[#162C4A] text-white font-bold text-xs tracking-wide shadow-[0_8px_20px_-6px_rgba(30,58,95,0.4)] active:scale-[0.985] transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
+                className="w-full py-3.5 rounded-2xl bg-[var(--student-primary,#2563EB)] hover:bg-[var(--student-primary-hover,#1D4ED8)] text-white font-bold text-xs tracking-wide shadow-[0_8px_20px_-6px_rgba(37,99,235,0.4)] active:scale-[0.985] transition-all flex items-center justify-center gap-2 border-none cursor-pointer"
               >
                 <Fingerprint size={16} />
-                <span>{loading ? 'Đang Sinh Khóa secp256k1...' : 'Bật Face ID & Hoàn Tất Kích Hoạt'}</span>
+                <span>{loading ? 'Đang kích hoạt thẻ…' : 'Bật Face ID & Hoàn tất'}</span>
               </button>
 
               <button
@@ -684,9 +673,9 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
             <div className="w-14 h-14 rounded-full bg-blue-50 border border-[#2563EB] text-[#2563EB] mx-auto flex items-center justify-center">
               <CheckCircle2 size={28} />
             </div>
-            <h3 className="text-sm font-black text-[#0F172A] m-0">ĐÃ KÍCH HOẠT THÀNH CÔNG!</h3>
-            <p className="text-xs font-mono text-[#2563EB] m-0">
-              Cặp khóa DID (secp256k1) đã được neo vào Secure Enclave.
+            <h3 className="text-sm font-bold text-[#0F172A] m-0">Kích hoạt thành công!</h3>
+            <p className="text-xs text-[#2563EB] font-medium m-0">
+              Thẻ sinh viên số của bạn đã được lưu an toàn trên điện thoại này.
             </p>
             <p className="text-[11px] text-slate-500 m-0">
               Từ lần sau, bạn chỉ cần mở Face ID hoặc gõ PIN để vào ví.
@@ -733,8 +722,8 @@ export default function StudentAuthEnrollment({ onAuthSuccess, forceEnroll = fal
         }
         reason={
           faceModalMode === 'ENROLL'
-            ? 'Liên kết Face ID phần cứng & neo khóa riêng tư secp256k1'
-            : 'Mở khóa Ví Danh Tính Sinh Viên'
+            ? 'Xác nhận Face ID để hoàn tất kích hoạt thẻ sinh viên'
+            : 'Mở khóa Ví Sinh Viên'
         }
       />
     </>

@@ -100,7 +100,7 @@ export default function QuickCourseCheckInModal({
             style={{ backgroundColor: 'var(--student-primary, #1E3A5F)' }}
           >
             {loading ? <Loader2 size={17} className="animate-spin" /> : <Fingerprint size={18} />}
-            <span>{loading ? 'Đang ký số EIP-191...' : 'Điểm danh nhanh ngay (1 chạm)'}</span>
+            <span>{loading ? 'Đang gửi điểm danh…' : 'Điểm danh nhanh ngay (1 chạm)'}</span>
           </button>
 
           <div className="grid grid-cols-2 gap-2">

@@ -693,7 +693,7 @@ export default function App() {
         challenge: ''
       });
       setSpotVerifiedNotice(
-        `Đã xác thực lại Face ID (Spot-Check) thành công lúc ${new Date().toLocaleTimeString('vi-VN')}!`
+        `Đã xác nhận lại có mặt thành công lúc ${new Date().toLocaleTimeString('vi-VN')}!`
       );
       setTimeout(() => setSpotVerifiedNotice(''), 6000);
     } catch (err) {
@@ -888,10 +888,10 @@ export default function App() {
               </span>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-amber-900 m-0 truncate">
-                  Hậu kiểm đột xuất đang diễn ra ({spotCheckState.countdown}s)
+                  Giảng viên kiểm tra có mặt ({spotCheckState.countdown}s)
                 </p>
                 <p className="text-[11px] text-amber-800 m-0 truncate">
-                  Chạm để xác thực Face ID ngay
+                  Chạm để xác nhận Face ID ngay
                 </p>
               </div>
             </div>
@@ -1082,7 +1082,7 @@ export default function App() {
               fontWeight: 700,
               marginBottom: '12px'
             }}>
-              <span>HẬU KIỂM ĐỘT XUẤT</span>
+              <span>KIỂM TRA CÓ MẶT</span>
               <span style={{
                 background: '#F59E0B',
                 color: '#FFFFFF',
@@ -1190,7 +1190,7 @@ export default function App() {
         onFallbackPin={handleCompleteGlobalSpotCheck}
         studentName={studentIdentityRef.current.fullName}
         studentId={studentIdentityRef.current.studentId}
-        reason={`Xác thực lại hiện diện Spot-Check (Còn ${spotCheckState.countdown}s)`}
+        reason={`Xác nhận có mặt trên lớp (Còn ${spotCheckState.countdown}s)`}
       />
       {/* Thông báo điểm danh nhanh 1 chạm cho môn đã quét QR trước đó */}
       <QuickCourseCheckInModal

@@ -130,20 +130,20 @@ export default function ServicePortal() {
     if (serviceName === 'library') {
       setServiceActionMsg({
         type: 'SUCCESS',
-        title: 'XÁC THỰC MƯỢN TÀI LIỆU THÀNH CÔNG',
-        detail: `Đã ký số EIP-191 lúc ${time}. Mã phiếu: UTH-LIB-${Math.random().toString(36).substring(2, 8).toUpperCase()} (Quầy B1-102).`
+        title: 'Xác thực mượn tài liệu thành công',
+        detail: `Đã xác nhận lúc ${time}. Mã phiếu mượn: UTH-LIB-${Math.random().toString(36).substring(2, 8).toUpperCase()} (Quầy B1-102).`
       });
     } else if (serviceName === 'student_cert') {
       setServiceActionMsg({
         type: 'SUCCESS',
-        title: 'CẤP GIẤY CHỨNG NHẬN ĐIỆN TỬ THÀNH CÔNG',
-        detail: `Bản PDF có mã QR đối soát Merkle Root đã được lưu vào Ví Sinh Viên lúc ${time}.`
+        title: 'Cấp giấy xác nhận sinh viên thành công',
+        detail: `Bản điện tử có mã QR xác thực đã được lưu vào tài khoản của bạn lúc ${time}.`
       });
     } else if (serviceName === 'exam_pass') {
       setServiceActionMsg({
         type: 'SUCCESS',
-        title: 'ĐỒNG BỘ THẺ DỰ THI HỌC KỲ THÀNH CÔNG',
-        detail: `Thẻ dự thi điện tử (Phòng A2-301) đã được xác thực chữ ký số lúc ${time}.`
+        title: 'Đồng bộ thẻ dự thi học kỳ thành công',
+        detail: `Thẻ dự thi điện tử (Phòng A2-301) đã sẵn sàng sử dụng lúc ${time}.`
       });
     }
   };
@@ -157,8 +157,8 @@ export default function ServicePortal() {
             <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#1E3A5F] flex-shrink-0">
               <Building2 size={18} />
             </div>
-            <h2 className="font-academic text-[16px] font-bold text-[var(--student-primary,#1E3A5F)] m-0 truncate">
-              Dịch Vụ Số &amp; Thẩm Tra DID
+            <h2 className="text-[16px] font-bold text-[#0F172A] m-0 truncate">
+              Dịch Vụ &amp; Tra Cứu
             </h2>
           </div>
 
@@ -209,7 +209,7 @@ export default function ServicePortal() {
             <div className="flex items-center gap-2">
               <Search size={15} style={{ color: 'var(--student-primary, #1E3A5F)' }} aria-hidden="true" />
               <h3 className="text-[13px] font-bold text-[#0F172A] m-0">
-                Tra Cứu Thẻ Sinh Viên Số (DID)
+                Tra cứu thông tin sinh viên
               </h3>
             </div>
             <button
@@ -232,8 +232,8 @@ export default function ServicePortal() {
           <div className="flex gap-2">
             <input
               type="text"
-              aria-label="Nhập mã số sinh viên hoặc địa chỉ ví DID cần tra cứu"
-              placeholder="Nhập MSSV hoặc địa chỉ ví 0x…"
+              aria-label="Nhập mã số sinh viên cần tra cứu"
+              placeholder="Nhập mã số sinh viên (VD: 2251120000)…"
               value={searchMssv}
               onChange={(e) => {
                 setSearchMssv(e.target.value);
@@ -308,21 +308,18 @@ export default function ServicePortal() {
                     </span>
                   </div>
 
-                  <div className="space-y-1 text-[11px]">
+                  <div className="space-y-1 text-[11.5px]">
                     <div>
                       Ngành: <b className="text-[#0F172A]">{searchResult.major}</b> • {searchResult.faculty}
                     </div>
-                    <div className="font-mono text-[10.5px] text-slate-500 break-all">
-                      DID: <span className="text-[#2563EB]">{searchResult.walletAddress}</span>
-                    </div>
-                    <div className="font-mono text-[10.5px] text-slate-500">
-                      Merkle Root: <span className="text-emerald-600">{searchResult.merkleRoot.slice(0, 24)}...</span>
+                    <div className="text-[11px] text-slate-500">
+                      Niên khóa: <strong className="text-[#0F172A]">{searchResult.cohort || '2022 - 2026'}</strong>
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-200 flex items-center gap-1.5 text-[11px] font-bold text-[#2563EB]">
+                  <div className="pt-2 border-t border-slate-200 flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
                     <CheckCircle2 size={14} />
-                    <span>Đã xác thực Merkle Registry UTH</span>
+                    <span>Thông tin chính thức từ hệ thống trường UTH</span>
                   </div>
                 </>
               )}
@@ -342,12 +339,12 @@ export default function ServicePortal() {
                   <ShieldCheck size={18} />
                 </div>
                 <div>
-                  <div className="text-[13px] font-bold text-[#0F172A]">Bảo Mật Phần Cứng • Secure Enclave</div>
-                  <div className="text-[11px] text-slate-500">Khóa riêng tư được bảo vệ cục bộ trên thiết bị</div>
+                  <div className="text-[13px] font-bold text-[#0F172A]">Bảo vệ tài khoản trên máy</div>
+                  <div className="text-[11px] text-slate-500">Mở khóa an toàn bằng Face ID / Vân tay</div>
                 </div>
               </div>
               <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#10B981] text-[10.5px] font-semibold shrink-0">
-                FIDO2 Bật
+                Đang bật
               </span>
             </div>
           </div>
@@ -443,9 +440,9 @@ export default function ServicePortal() {
             <div className="flex items-start gap-2.5">
               <AlertTriangle size={18} className="text-[#F59E0B] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <div className="text-[13px] font-bold text-amber-900">Bảo Mật Thiết Bị &amp; Báo Mất Điện Thoại</div>
+                <div className="text-[13px] font-bold text-amber-900">Báo mất điện thoại</div>
                 <p className="text-[11.5px] text-amber-800 m-0 mt-0.5 leading-relaxed">
-                  Gửi yêu cầu khóa tạm thời thiết bị hiện tại tới Phòng Quản trị nếu bạn làm mất máy hoặc nghi ngờ lộ khóa.
+                  Gửi yêu cầu khóa tạm thời thẻ sinh viên trên máy này nếu bạn làm mất điện thoại.
                 </p>
               </div>
             </div>
@@ -455,7 +452,7 @@ export default function ServicePortal() {
                 onClick={() => setConfirmEmergencyLock(true)}
                 className="btn-press w-full min-h-[42px] py-2 px-4 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white text-xs font-bold border-none cursor-pointer transition-colors"
               >
-                Báo mất thiết bị / Yêu cầu thu hồi khóa
+                Báo mất điện thoại / Khóa thẻ
               </button>
             ) : (
               <div className="p-3 rounded-xl bg-white border border-amber-300 space-y-2">

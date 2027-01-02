@@ -107,7 +107,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
 
   // Trạng thái Xác thực Sinh trắc học Face ID (Apple Laser Scan & Native Biometric)
   const [showFaceIdModal, setShowFaceIdModal] = useState(false);
-  const [faceIdReason, setFaceIdReason] = useState('Mở khóa Private Key trong RAM để ký điểm danh EIP-191');
+  const [faceIdReason, setFaceIdReason] = useState('Xác nhận khuôn mặt để hoàn tất điểm danh');
   const [pendingQrPayload, setPendingQrPayload] = useState(null);
   const [isSpotCheckFaceId, setIsSpotCheckFaceId] = useState(false);
 
@@ -187,7 +187,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
       setIsOfflineMode(false);
       setOfflineQueue([]);
       setSyncMessage(
-        `Đã tự động đồng bộ ${result.syncedCount || 1} gói điểm danh từ IndexedDB (Nguồn: ${triggerSource})!`
+        `Đã tự động gửi ${result.syncedCount || 1} lượt điểm danh đã lưu khi mất mạng!`
       );
       triggerScanSuccessFeedback();
     });
@@ -692,7 +692,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
       const blockMsg = 'Từ chối: Thiết bị không thuộc mạng Wi-Fi chỉ định của phòng học!';
       setScanStatus({
         type: 'ERROR',
-        title: 'CHẶN KẾT NỐI 4G/5G (NETWORK ENFORCEMENT)',
+        title: 'YÊU CẦU DÙNG WI-FI TRƯỜNG',
         message: blockMsg,
         details: {
           sessionId: qrResult?.sessionId || activeSessionRef.current?.sessionId || 'SES_A2301',
@@ -720,7 +720,7 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
     // [THỰC NGHIỆM 2 - CHẾ ĐỘ 4G / TỰ DO]: Mở xác thực Face ID tức thì!
     setIsScanning(false);
     setPendingQrPayload(qrResult);
-    setFaceIdReason('Mở khóa Private Key trong RAM để ký điểm danh EIP-191');
+    setFaceIdReason('Xác nhận khuôn mặt để điểm danh');
     setIsSpotCheckFaceId(false);
     setShowFaceIdModal(true);
   };
@@ -757,8 +757,8 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
 
     setScanStatus({
       type: 'PROCESSING',
-      title: 'ĐANG XỬ LÝ ĐIỂM DANH MẬT MÃ...',
-      message: 'Đang trích xuất toạ độ GPS, đối soát chữ ký EIP-191 và Merkle Proof...'
+      title: 'Đang xác nhận điểm danh…',
+      message: 'Đang kiểm tra vị trí lớp học và gửi kết quả lên hệ thống.'
     });
 
     let identity = getSavedIdentity();
@@ -1071,8 +1071,8 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
 
           setScanStatus({
             type: 'SUCCESS',
-            title: 'ĐIỂM DANH THÀNH CÔNG (UNIFIED PIPELINE)',
-            message: `Sinh viên ${studentFullName} (${targetMssv}) đã điểm danh lớp ${recCourseCode} (${recRoom} • Buổi ${recSessionNum}) và đồng bộ trực tiếp lên Web Portal Giảng viên!`,
+            title: 'Điểm danh thành công!',
+            message: `Bạn đã điểm danh lớp ${recCourseCode} (${recRoom} • Buổi ${recSessionNum}) và đã ghi nhận trên hệ thống.`,
             details: {
               sessionId,
               distance: `${submitData.record?.dist ?? distance}m (Pre-warm GPS ${gpsLatencyMs}ms)`,
@@ -1125,8 +1125,8 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
 
         setScanStatus({
           type: 'SUCCESS',
-          title: 'ĐÃ LƯU NGOẠI TUYẾN VÀO INDEXEDDB',
-          message: `Chưa có kết nối máy chủ. Gói tin điểm danh đã được ký số EIP-191 và lưu vào IndexedDB an toàn để tự động đồng bộ khi có mạng.`,
+          title: 'Đã lưu điểm danh ngoại tuyến',
+          message: 'Hiện chưa có mạng. Kết quả điểm danh đã được lưu trên điện thoại và sẽ tự gửi khi có mạng lại.',
           details: {
             sessionId,
             distance: `${distance}m`,
@@ -1260,10 +1260,10 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
           <button
             type="button"
             onClick={() => navigate('/wallet')}
-            className="btn-press min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#F4F7FA] border border-slate-200 text-slate-700 hover:text-[var(--student-primary,#1E3A5F)] flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
+            className="btn-press min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#F4F7FA] border border-slate-200 text-slate-700 hover:text-[var(--student-primary,#2563EB)] flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
           >
             <ArrowLeft size={14} aria-hidden="true" />
-            <span>Về Ví DID</span>
+            <span>Trang chủ</span>
           </button>
 
           {effectiveIsOpen ? (

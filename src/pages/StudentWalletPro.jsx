@@ -270,7 +270,7 @@ export default function StudentWalletPro({
     } catch {}
 
     setCredential(defaultInitialVC);
-    setPinSavedNotice(`Đã sinh ví ngẫu nhiên (${address.slice(0, 6)}...${address.slice(-4)}), mã hóa AES-GCM (PIN: ${cleanPin}) & liên kết WebAuthn FaceID!`);
+    setPinSavedNotice('Đã kích hoạt thẻ sinh viên thành công! Bạn đã sẵn sàng điểm danh.');
     triggerScanSuccessFeedback();
   };
 
@@ -297,7 +297,7 @@ export default function StudentWalletPro({
 
   const handleFaceTestSuccess = () => {
     setShowFaceTestModal(false);
-    setBioTestSuccessMsg('✓ Đã xác thực Face ID từ phần cứng thành công! Cảm biến Apple / Keystore sẵn sàng.');
+    setBioTestSuccessMsg('✓ Xác thực Face ID thành công! Thiết bị đã sẵn sàng điểm danh.');
     triggerScanSuccessFeedback();
     setTimeout(() => setBioTestSuccessMsg(''), 5000);
   };
@@ -327,9 +327,9 @@ export default function StudentWalletPro({
           })
         });
         const data = await res.json();
-        setZkpVerifiedBadge(data.verifierBadge || 'Hợp lệ: Sinh viên UTH (Active)');
+        setZkpVerifiedBadge('Đã bật chế độ ẩn thông tin cá nhân');
       } catch {
-        setZkpVerifiedBadge('Hợp lệ: Sinh viên UTH (Active)');
+        setZkpVerifiedBadge('Đã bật chế độ ẩn thông tin cá nhân');
       }
       triggerScanSuccessFeedback();
     }
@@ -610,18 +610,18 @@ export default function StudentWalletPro({
               <StudentCardClean
                 student={{
                   name: zkpMode
-                    ? 'SINH VIÊN UTH (ẨN DANH)'
+                    ? 'SINH VIÊN UTH (ĐÃ ẨN TÊN)'
                     : (credential.fullName || 'NGUYỄN ĐỨC HIỂN').toUpperCase(),
                   studentId: zkpMode ? 'Đã xác thực' : credential.studentId,
-                  major: zkpMode ? 'Chế độ ẩn danh ZKP' : credential.major,
+                  major: zkpMode ? 'Chế độ riêng tư' : credential.major,
                   faculty: 'Công nghệ Thông tin',
                   avatar:
                     credential.avatar ||
                     'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-                  address: zkpMode ? '0x0000...ZKP' : credential.address,
+                  address: zkpMode ? 'Đã ẩn mã thẻ' : credential.address,
                   merkleRoot: credential.merkleRoot,
                   validUntil: '2027',
-                  status: zkpMode ? 'ZKP' : 'ACTIVE'
+                  status: zkpMode ? 'Riêng tư' : 'ACTIVE'
                 }}
                 onAvatarChange={!zkpMode ? handleAvatarUpload : undefined}
               />
@@ -827,10 +827,10 @@ export default function StudentWalletPro({
                       </div>
                       <div className="min-w-0">
                         <div className="text-[13px] font-bold text-[#0F172A] truncate">
-                          Chế độ ẩn danh ZKP
+                          Chế độ riêng tư (ẩn họ tên)
                         </div>
                         <div className="text-[11px] text-slate-500 truncate">
-                          {zkpMode ? (zkpVerifiedBadge || 'Đang che thông tin cá nhân trên thẻ') : 'Che họ tên khi xác thực cổng trường'}
+                          {zkpMode ? (zkpVerifiedBadge || 'Đang che thông tin cá nhân trên thẻ') : 'Che họ tên & MSSV khi đưa thẻ ra ngoài'}
                         </div>
                       </div>
                     </div>
@@ -857,7 +857,7 @@ export default function StudentWalletPro({
                       </div>
                       <div className="min-w-0">
                         <div className="text-[13px] font-bold text-[#0F172A] truncate">
-                          Khóa sinh trắc học Face ID
+                          Khóa bằng Face ID / Vân tay
                         </div>
                         <div className="text-[11px] text-slate-500 truncate">
                           Yêu cầu xác nhận khuôn mặt khi điểm danh
@@ -1142,9 +1142,9 @@ export default function StudentWalletPro({
 
                                     {myRec && (
                                       <div className="pt-1.5 border-t border-slate-200/70 space-y-1">
-                                        <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                                        <div className="flex items-center justify-between gap-2 text-[10.5px]">
                                           <span className="text-slate-500 truncate">
-                                            EIP-191: <code className="text-[#2563EB]">{receiptSig.slice(0, 12)}…{receiptSig.slice(-6)}</code>
+                                            Mã xác nhận: <code className="font-mono text-[#2563EB]">{receiptSig.slice(0, 12)}…{receiptSig.slice(-6)}</code>
                                           </span>
                                           <button
                                             type="button"
@@ -1153,19 +1153,19 @@ export default function StudentWalletPro({
                                                 isReceiptOpen ? null : `${ses.sessionId}_${myMssv}`
                                               )
                                             }
-                                            className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[var(--student-primary,#2563EB)] font-sans font-semibold text-[10px] cursor-pointer shrink-0"
+                                            className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[var(--student-primary,#2563EB)] font-semibold text-[10px] cursor-pointer shrink-0"
                                           >
-                                            {isReceiptOpen ? 'Ẩn' : 'Xem biên lai'}
+                                            {isReceiptOpen ? 'Ẩn' : 'Chi tiết'}
                                           </button>
                                         </div>
 
                                         {isReceiptOpen && (
-                                          <div className="p-2.5 rounded-xl bg-white border border-slate-200 font-mono text-[9.5px] space-y-1 text-slate-600">
-                                            <div className="text-emerald-700 font-sans font-bold">
-                                              ✓ Biên lai chữ ký số hợp lệ &amp; khớp sổ chốt buổi
+                                          <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-[10px] space-y-1 text-slate-600">
+                                            <div className="text-emerald-700 font-bold">
+                                              ✓ Đã ghi nhận hợp lệ vào sổ điểm danh lớp
                                             </div>
-                                            <div className="break-all">Chữ ký: {receiptSig}</div>
-                                            <div className="break-all">Session Hash: {sessionRootHash}</div>
+                                            <div className="font-mono break-all">Mã biên lai: {receiptSig}</div>
+                                            <div className="font-mono break-all">Mã buổi học: {sessionRootHash}</div>
                                           </div>
                                         )}
                                       </div>
