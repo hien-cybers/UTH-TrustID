@@ -64,17 +64,28 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
   // Cấu hình SERVER_URL LocalTunnel & Chế độ Mạng Điện Thoại (Thực nghiệm 1 & 2 trước Hội đồng NCKH)
   const [serverUrlInput, setServerUrlInput] = useState(() => getCustomServerUrl());
   const [showServerUrlBar, setShowServerUrlBar] = useState(false);
-  const [phoneNetworkMode, setPhoneNetworkMode] = useState('4G'); // '4G' | 'WIFI'
-  const [sessionNetworkMode, setSessionNetworkMode] = useState('CAMPUS_WIFI'); // Đồng bộ với Giảng viên ('CAMPUS_WIFI' | 'CELLULAR_ANY')
-  const [sessionRadius, setSessionRadius] = useState(35); // Bán kính Geofencing hiện tại của phòng học (mét)
+  const [phoneNetworkMode, setPhoneNetworkMode] = useState('WIFI'); // 'WIFI' | '4G' (mặc định WIFI đồng bộ mạng trường, có thể đổi sang 4G để test chặn)
+  const [sessionNetworkMode, setSessionNetworkMode] = useState(
+    () => activeCourseSession?.networkMode || 'CELLULAR_ANY'
+  ); // Đồng bộ với Giảng viên ('CAMPUS_WIFI' | 'CELLULAR_ANY')
+  const [sessionRadius, setSessionRadius] = useState(() => Number(activeCourseSession?.radius) || 35); // Bán kính Geofencing hiện tại của phòng học (mét)
   const [simDistanceMeters, setSimDistanceMeters] = useState('8'); // Khoảng cách GPS thực nghiệm ('8', '85', 'FAKE_GPS', 'REAL_GPS', hoặc số mét bất kỳ)
   const [courseMeta, setCourseMeta] = useState({
-    classId: activeCourseSession?.classId || 'CLS_IT402_N01',
-    courseCode: activeCourseSession?.courseCode || 'IT402.N01',
-    courseName: activeCourseSession?.courseName || 'An toàn Mạng máy tính & Ứng dụng',
-    room: activeCourseSession?.room || 'A2-301',
-    sessionNumber: activeCourseSession?.sessionNumber || 4
+    classId: activeCourseSession?.classId || '',
+    courseCode: activeCourseSession?.courseCode || '',
+    courseName: activeCourseSession?.courseName || '',
+    room: activeCourseSession?.room || '',
+    sessionNumber: activeCourseSession?.sessionNumber || 1
   });
+
+  // Đồng bộ trực tiếp thông số lớp đang mở từ prop activeCourseSession (tránh dữ liệu cũ khi giảng viên đổi lớp/chế độ mạng)
+  const effectiveIsOpen = Boolean(activeCourseSession?.isOpen);
+  const effectiveCourseCode = activeCourseSession?.courseCode || courseMeta.courseCode || '';
+  const effectiveCourseName = activeCourseSession?.courseName || courseMeta.courseName || '';
+  const effectiveRoom = activeCourseSession?.room || courseMeta.room || 'A2-301';
+  const effectiveSessionNumber = activeCourseSession?.sessionNumber || courseMeta.sessionNumber || 1;
+  const effectiveRadius = Number(activeCourseSession?.radius) || sessionRadius || 35;
+  const effectiveSessionNetMode = activeCourseSession?.networkMode || sessionNetworkMode || 'CELLULAR_ANY';
 
   // Trạng thái Offline Proof-of-Presence (IndexedDB)
   const [isOfflineMode, setIsOfflineMode] = useState(() => !navigator.onLine);
@@ -1244,8 +1255,8 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
   return (
     <div className="page-enter space-y-3.5" style={{ width: '100%' }}>
       {/* 1. THANH ĐIỀU HƯỚNG & THÔNG TIN BUỔI HỌC GỌN GÀNG TRÊN ĐẦU (LIGHT ACADEMIC) */}
-      <div className="rounded-2xl p-4 border bg-white border-slate-200 shadow-xs">
-        <div className="flex items-center justify-between gap-2 mb-2">
+      <div className="rounded-2xl p-4 border bg-white border-slate-200 shadow-xs space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => navigate('/wallet')}
@@ -1255,33 +1266,80 @@ export default function ScanPage({ activeCourseSession, spotCheckState, onTrigge
             <span>Về Ví DID</span>
           </button>
 
-          <div className="flex items-center gap-1.5 flex-wrap justify-end">
-            <span
-              className="px-2.5 py-1 rounded-full border text-[10.5px] font-mono font-bold"
-              style={{
-                backgroundColor: 'var(--student-primary-soft, #EFF6FF)',
-                borderColor: 'var(--student-primary-border, #BFDBFE)',
-                color: 'var(--student-primary, #1E3A5F)'
-              }}
-            >
-              {courseMeta.courseCode || activeCourseSession?.courseCode || 'IT402.N01'} • Buổi {courseMeta.sessionNumber || activeCourseSession?.sessionNumber || 3}
+          {effectiveIsOpen ? (
+            <div className="flex items-center gap-1.5 flex-wrap justify-end">
+              <span
+                className="px-2.5 py-1 rounded-full border text-[10.5px] font-mono font-bold"
+                style={{
+                  backgroundColor: 'var(--student-primary-soft, #EFF6FF)',
+                  borderColor: 'var(--student-primary-border, #BFDBFE)',
+                  color: 'var(--student-primary, #1E3A5F)'
+                }}
+              >
+                {effectiveCourseCode} • Buổi {effectiveSessionNumber}
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#059669] text-[10.5px] font-mono font-bold">
+                {effectiveRoom}
+              </span>
+            </div>
+          ) : (
+            <span className="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[10.5px] font-semibold">
+              Chưa có phiên điểm danh mở
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#059669] text-[10.5px] font-mono font-bold">
-              {courseMeta.room || activeCourseSession?.room || 'A2-301'}
-            </span>
-          </div>
+          )}
         </div>
 
         <div className="flex items-center justify-between gap-2 text-xs">
           <span className="font-bold text-[#0F172A] truncate">
-            {courseMeta.courseName || activeCourseSession?.courseName || 'An toàn Mạng máy tính & Ứng dụng'}
+            {effectiveIsOpen
+              ? effectiveCourseName || 'Phiên điểm danh đang mở'
+              : 'Sẵn sàng quét mã QR điểm danh hoặc Đăng nhập Web'}
           </span>
-          <span
-            className="text-[11px] font-mono font-semibold flex-shrink-0"
-            style={{ color: 'var(--student-primary, #1E3A5F)' }}
-          >
-            R ≤ {sessionRadius}m
+          {effectiveIsOpen && (
+            <span
+              className="text-[11px] font-mono font-semibold flex-shrink-0"
+              style={{ color: 'var(--student-primary, #1E3A5F)' }}
+            >
+              R ≤ {effectiveRadius}m
+            </span>
+          )}
+        </div>
+
+        {/* Đồng bộ trực quan Chế độ Mạng thiết bị vs Yêu cầu phòng học */}
+        <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+          <span className="text-[11px] text-slate-500 font-medium">
+            Phòng học:{' '}
+            <strong className={effectiveSessionNetMode === 'CAMPUS_WIFI' ? 'text-[#2563EB]' : 'text-emerald-700'}>
+              {effectiveSessionNetMode === 'CAMPUS_WIFI' ? 'Chỉ Wi-Fi Trường' : 'Mạng tự do (4G/5G)'}
+            </strong>
           </span>
+
+          <div className="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+            <button
+              type="button"
+              onClick={() => setPhoneNetworkMode('WIFI')}
+              className={`px-2.5 py-1 rounded-full text-[10.5px] font-semibold border-none cursor-pointer inline-flex items-center gap-1 transition-colors ${
+                phoneNetworkMode === 'WIFI'
+                  ? 'bg-[var(--student-primary,#1E3A5F)] text-white shadow-2xs'
+                  : 'bg-transparent text-slate-600'
+              }`}
+            >
+              <Wifi size={11} aria-hidden="true" />
+              <span>Wi-Fi UTH</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPhoneNetworkMode('4G')}
+              className={`px-2.5 py-1 rounded-full text-[10.5px] font-semibold border-none cursor-pointer inline-flex items-center gap-1 transition-colors ${
+                phoneNetworkMode === '4G'
+                  ? 'bg-amber-500 text-white shadow-2xs'
+                  : 'bg-transparent text-slate-600'
+              }`}
+            >
+              <WifiOff size={11} aria-hidden="true" />
+              <span>4G/5G</span>
+            </button>
+          </div>
         </div>
       </div>
 

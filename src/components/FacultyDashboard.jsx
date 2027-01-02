@@ -1094,19 +1094,36 @@ export default function FacultyDashboard({
       attendees: []
     };
 
-    // Cập nhật buổi học mới trực tiếp vào mảng sessions của lớp đó (Kiến trúc 1 - N)
-    const updatedCourses = sourceCourses.map((c) =>
-      (c.courseId || c.id) === targetId
-        ? {
-            ...c,
+    // Cập nhật buổi học mới trực tiếp vào mảng sessions của lớp đó (nếu lớp mẫu chưa có trong sourceCourses thì tự thêm vào để đồng bộ 100% sang Backend & App Sinh viên)
+    const courseExistsInList = sourceCourses.some(
+      (c) => (c.courseId || c.id) === targetId || c.courseCode === targetCourse.courseCode
+    );
+    const updatedCourses = courseExistsInList
+      ? sourceCourses.map((c) =>
+          (c.courseId || c.id) === targetId || c.courseCode === targetCourse.courseCode
+            ? {
+                ...c,
+                defaultCoords: inheritedCoords,
+                defaultRadius: inheritedRadius,
+                defaultNetworkMode: inheritedNetworkMode,
+                enrolledStudents: inheritedRoster,
+                sessions: [...(c.sessions || []), newSession]
+              }
+            : c
+        )
+      : [
+          {
+            ...targetCourse,
+            id: targetId,
+            courseId: targetId,
             defaultCoords: inheritedCoords,
             defaultRadius: inheritedRadius,
             defaultNetworkMode: inheritedNetworkMode,
             enrolledStudents: inheritedRoster,
-            sessions: [...(c.sessions || []), newSession]
-          }
-        : c
-    );
+            sessions: [...existingSessions, newSession]
+          },
+          ...sourceCourses
+        ];
     saveCoursesToStorage(updatedCourses);
 
     const nextConfig = {

@@ -118,11 +118,27 @@ const DEFAULT_DEMO_COURSES = [
 
 const INITIAL_STUDENT_ROSTER = [
   {
-    studentId: '23510001',
+    studentId: '2251120000',
+    name: 'Nguyễn Đức Hiển',
+    dob: '18/10/2004',
+    major: 'An toàn Thông tin',
+    email: '2251120000@ut.edu.vn',
+    studyStatus: 'ACTIVE',
+    did: 'did:uth:91fe...ed1d',
+    didStatus: 'VERIFIED',
+    vcType: 'Điểm danh',
+    vcDate: '19/11/2026',
+    vcStatus: 'ISSUED',
+    attendanceRate: 100,
+    checkInTime: '08:00:48',
+    presentInDemo: false
+  },
+  {
+    studentId: '2251120001',
     name: 'Nguyễn Văn An',
     dob: '12/06/2005',
-    major: 'Công nghệ Thông tin',
-    email: '23510001@ut.edu.vn',
+    major: 'An toàn Thông tin',
+    email: '2251120001@ut.edu.vn',
     studyStatus: 'ACTIVE',
     did: 'did:uth:7f3e...9a22',
     didStatus: 'VERIFIED',
@@ -131,30 +147,30 @@ const INITIAL_STUDENT_ROSTER = [
     vcStatus: 'ISSUED',
     attendanceRate: 98,
     checkInTime: '08:01:24',
-    presentInDemo: true
+    presentInDemo: false
   },
   {
-    studentId: '23510002',
-    name: 'Trần Thị Bình',
-    dob: '28/09/2005',
-    major: 'Khoa học Dữ liệu & AI',
-    email: '23510002@ut.edu.vn',
+    studentId: '2251120002',
+    name: 'Trần Thị Mai',
+    dob: '05/04/2004',
+    major: 'Khoa học Máy tính',
+    email: '2251120002@ut.edu.vn',
     studyStatus: 'ACTIVE',
-    did: 'did:uth:4c1b...8d0f',
+    did: 'did:uth:44cb...77e1',
     didStatus: 'VERIFIED',
     vcType: 'Hoàn thành môn học',
     vcDate: '15/11/2026',
     vcStatus: 'ISSUED',
     attendanceRate: 96,
     checkInTime: '08:02:11',
-    presentInDemo: true
+    presentInDemo: false
   },
   {
-    studentId: '23510003',
-    name: 'Lê Minh Cường',
+    studentId: '2251120003',
+    name: 'Lê Hoàng Quân',
     dob: '14/03/2005',
-    major: 'An toàn Thông tin',
-    email: '23510003@ut.edu.vn',
+    major: 'Hệ thống Thông tin',
+    email: '2251120003@ut.edu.vn',
     studyStatus: 'ACTIVE',
     did: 'did:uth:9d2a...e71c',
     didStatus: 'VERIFIED',
@@ -166,11 +182,11 @@ const INITIAL_STUDENT_ROSTER = [
     presentInDemo: false
   },
   {
-    studentId: '23510004',
-    name: 'Phạm Thị Duyên',
+    studentId: '2251120004',
+    name: 'Phạm Minh Tuấn',
     dob: '21/07/2005',
-    major: 'Công nghệ Thông tin',
-    email: '23510004@ut.edu.vn',
+    major: 'Kỹ thuật Phần mềm',
+    email: '2251120004@ut.edu.vn',
     studyStatus: 'ACTIVE',
     did: '',
     didStatus: 'UNVERIFIED',
@@ -179,39 +195,23 @@ const INITIAL_STUDENT_ROSTER = [
     vcStatus: 'PENDING',
     attendanceRate: 94,
     checkInTime: '08:03:05',
-    presentInDemo: true
+    presentInDemo: false
   },
   {
-    studentId: '2251120000',
-    name: 'Nguyễn Đức Hiển',
-    dob: '18/10/2004',
+    studentId: '2251120005',
+    name: 'Hoàng Bảo Ngọc',
+    dob: '28/09/2005',
     major: 'An toàn Thông tin',
-    email: '2251120000@ut.edu.vn',
+    email: '2251120005@ut.edu.vn',
     studyStatus: 'ACTIVE',
-    did: 'did:uth:91fe...ed1d',
+    did: 'did:uth:4c1b...8d0f',
     didStatus: 'VERIFIED',
     vcType: 'Hoàn thành môn học',
     vcDate: '18/11/2026',
     vcStatus: 'ISSUED',
-    attendanceRate: 100,
-    checkInTime: '08:00:48',
-    presentInDemo: true
-  },
-  {
-    studentId: '2251120002',
-    name: 'Trần Thị Mai',
-    dob: '05/04/2004',
-    major: 'An toàn Thông tin',
-    email: '2251120002@ut.edu.vn',
-    studyStatus: 'ACTIVE',
-    did: 'did:uth:44cb...77e1',
-    didStatus: 'VERIFIED',
-    vcType: 'Điểm danh',
-    vcDate: '14/11/2026',
-    vcStatus: 'REVOKED',
-    attendanceRate: 92,
+    attendanceRate: 95,
     checkInTime: '08:04:19',
-    presentInDemo: true
+    presentInDemo: false
   }
 ];
 
@@ -566,21 +566,29 @@ export default function FacultyPortalView({
 
     const rosterRows = studentRecords.map((st, idx) => {
       const liveRec = liveMap.get(String(st.studentId));
-      const isPresent = Boolean(liveRec) || st.presentInDemo;
+      const isPresent = Boolean(liveRec);
       return {
         stt: newLiveRows.length + idx + 1,
         studentId: st.studentId,
         name: st.name,
         major: st.major,
         isPresent,
-        checkInTime: liveRec?.checkInTime || liveRec?.time || (isPresent ? st.checkInTime : '–'),
-        distance: liveRec?.distance ?? (isPresent ? 4 + idx : null),
+        checkInTime: liveRec?.checkInTime || liveRec?.time || '–',
+        distance: liveRec?.distance ?? null,
         signatureHash: liveRec?.signature || liveRec?.signatureHash || null
       };
     });
 
     return [...newLiveRows, ...rosterRows];
   }, [attendees, studentRecords]);
+
+  // Danh sách hiện diện trực tiếp trong phiên LIVE_SESSION (luôn khớp 100% với attendees thực tế)
+  const sessionStudentRows = useMemo(() => {
+    return combinedResultsRoster.map((row) => ({
+      ...row,
+      attStatus: row.isPresent ? 'PRESENT' : 'PENDING'
+    }));
+  }, [combinedResultsRoster]);
 
   // Xuất file Excel (.xlsx) chuẩn khảo thí có chữ ký số EIP-191
   const handleExportNativeExcel = async () => {
@@ -617,14 +625,18 @@ export default function FacultyPortalView({
     }
   };
 
-  const classTotalSize = Number(activeCourseObj?.totalStudents) || 45;
-  const liveAuthenticatedCount =
-    attendees && attendees.length > 0 ? attendees.length : Math.min(42, classTotalSize);
-  const liveNotCheckedCount = Math.max(0, classTotalSize - liveAuthenticatedCount);
-  const liveAuthenticatedPct = Math.min(
-    100,
-    Number(((liveAuthenticatedCount / classTotalSize) * 100).toFixed(1))
+  const classTotalSize = Math.max(
+    sessionStudentRows.length,
+    Number(activeCourseObj?.totalStudents) || sessionStudentRows.length || 6
   );
+  const liveAuthenticatedCount = isCreated
+    ? (attendees?.length || 0)
+    : sessionStudentRows.filter((s) => s.attStatus === 'PRESENT').length;
+  const liveNotCheckedCount = Math.max(0, classTotalSize - liveAuthenticatedCount);
+  const liveAuthenticatedPct =
+    classTotalSize > 0
+      ? Math.min(100, Number(((liveAuthenticatedCount / classTotalSize) * 100).toFixed(1)))
+      : 0;
 
   const lecturerDisplayName =
     facultyUser?.fullName && facultyUser.fullName !== 'TS. Trần Thế Vinh'

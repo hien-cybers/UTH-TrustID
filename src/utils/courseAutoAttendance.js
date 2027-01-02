@@ -7,9 +7,14 @@ function normalizeCode(courseCode) {
   return String(courseCode || '').trim().toUpperCase();
 }
 
+function getScopedStorageKey() {
+  const sid = getActiveStudentProfile()?.studentId || '2251120000';
+  return `${STORAGE_KEY}_${sid}`;
+}
+
 export function getVerifiedCourses() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(getScopedStorageKey());
     if (!raw) return {};
     const parsed = JSON.parse(raw);
     return parsed && typeof parsed === 'object' ? parsed : {};
@@ -42,7 +47,7 @@ export function markCourseAttendanceVerified({
 
   map[code] = nextRecord;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    localStorage.setItem(getScopedStorageKey(), JSON.stringify(map));
   } catch {}
   return nextRecord;
 }
@@ -60,6 +65,7 @@ export function isCourseEnrolledForQuickCheckIn(courseCode) {
 
 export function hasAlreadyCheckedInSession(courseCode, sessionId) {
   if (!sessionId) return false;
+  const currentStudentId = getActiveStudentProfile()?.studentId || '2251120000';
   const record = getVerifiedCourseRecord(courseCode);
   if (record?.lastSessionId && record.lastSessionId === sessionId) {
     return true;
@@ -68,7 +74,12 @@ export function hasAlreadyCheckedInSession(courseCode, sessionId) {
     const raw = sessionStorage.getItem('uth_checked_in_session');
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed?.sessionId === sessionId) return true;
+      if (
+        parsed?.sessionId === sessionId &&
+        (!parsed?.studentId || String(parsed.studentId) === String(currentStudentId))
+      ) {
+        return true;
+      }
     }
   } catch {}
   return false;
@@ -81,7 +92,7 @@ export function removeVerifiedCourse(courseCode) {
   if (map[code]) {
     delete map[code];
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      localStorage.setItem(getScopedStorageKey(), JSON.stringify(map));
     } catch {}
   }
 }
