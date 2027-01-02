@@ -1,7 +1,7 @@
 // src/utils/backendUrl.js - Bộ Định Tuyến Kết Nối Backend & Socket.io Đa Môi Trường (iPhone IPA, LAN Wi-Fi, 4G LocalTunnel & Localhost)
 
 // 1. Địa chỉ IPv4 mạng LAN của máy tính Windows (ipconfig) & Cổng 5000
-export const DEFAULT_LAN_IP = '192.168.88.200';
+export const DEFAULT_LAN_IP = '192.168.1.7';
 export const HOTSPOT_LAN_IP = '192.168.137.1';
 export const LAN_BACKEND_URL = `http://${DEFAULT_LAN_IP}:5000`;
 
@@ -205,11 +205,21 @@ export async function smartFetch(path, options = {}) {
   }
   const primaryBase = getBackendBaseUrl();
 
+  // Nếu đang chạy qua Vite Dev Proxy (5173 App SV / 5174 Web Portal), ưu tiên gọi trực tiếp same-origin proxy (0ms CORS/Mixed Content)
+  if (!isNativeShell() && primaryBase === '') {
+    try {
+      const { res } = await fetchCandidate(cleanPath, options, 4000);
+      return res;
+    } catch {
+      // Fallback sang cổng Backend cục bộ nếu dev proxy vừa khởi động lại
+    }
+  }
+
   const candidates = [
     activeWorkingBase ? `${activeWorkingBase}${cleanPath}` : null,
     `${primaryBase}${cleanPath}`,
-    `http://127.0.0.1:5000${cleanPath}`,
     `http://127.0.0.1:4000${cleanPath}`,
+    `http://127.0.0.1:5000${cleanPath}`,
     `http://${DEFAULT_LAN_IP}:5000${cleanPath}`,
     `http://${HOTSPOT_LAN_IP}:5000${cleanPath}`,
     PUBLIC_TUNNEL_URL ? `${PUBLIC_TUNNEL_URL}${cleanPath}` : null
@@ -217,13 +227,12 @@ export async function smartFetch(path, options = {}) {
 
   const uniqueUrls = [...new Set(candidates)];
 
-  // Thử ngay URL đầu tiên (thường là working base hoặc origin hiện tại) với timeout ngắn
+  // Thử ngay URL đầu tiên (thường là working base hoặc origin hiện tại) với timeout hợp lý
   const firstUrl = uniqueUrls[0];
   try {
-    const { res } = await fetchCandidate(firstUrl, options, 1500);
+    const { res } = await fetchCandidate(firstUrl, options, 2200);
     return res;
   } catch {
-    // Nếu URL đầu tiên lỗi, reset activeWorkingBase nếu nó trùng
     if (activeWorkingBase && firstUrl.startsWith(activeWorkingBase)) {
       activeWorkingBase = null;
     }

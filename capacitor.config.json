@@ -1,6 +1,6 @@
 {
   "appId": "vn.edu.uth.trustid",
-  "appName": "UTH TrustID",
+  "appName": "Ví Định Danh",
   "webDir": "dist",
   "bundledWebRuntime": false,
   "ios": {

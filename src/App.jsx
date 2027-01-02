@@ -241,7 +241,7 @@ export default function App() {
         .then((d) => {
           if (d?.success && d?.active && d?.session && d.session.isOpen !== false) {
             const s = d.session;
-            setActiveCourseSession({
+            const nextSession = {
               isOpen: s.isOpen !== false && s.status !== 'CLOSED' && s.status !== 'FINALIZED',
               sessionId: s.sessionId || 'SES_A2301',
               classId: s.classId || 'CLS_IT402_N01',
@@ -252,7 +252,17 @@ export default function App() {
               radius: Number(s.radius || s.maxRadius || 35),
               networkMode: s.networkMode || 'CELLULAR_ANY',
               nonce: s.nonce || 'NONCE_LIVE'
-            });
+            };
+            setActiveCourseSession((prev) =>
+              prev.isOpen === nextSession.isOpen &&
+              prev.sessionId === nextSession.sessionId &&
+              prev.nonce === nextSession.nonce &&
+              prev.networkMode === nextSession.networkMode &&
+              prev.radius === nextSession.radius &&
+              prev.courseCode === nextSession.courseCode
+                ? prev
+                : nextSession
+            );
             const myMssv = studentIdentityRef.current?.studentId || '2251120000';
             if (socketInstance) {
               socketInstance.emit('join-session', {
@@ -316,11 +326,23 @@ export default function App() {
         }
       });
 
-      // Đồng bộ tức thì khi mở app + Polling mỗi 2.5s để đảm bảo trên 4G / LocalTunnel / Safari iOS luôn nhận được lệnh Tái điểm danh
+      // Đồng bộ tức thì khi mở app, khi Socket tái kết nối hoặc khi sinh viên quay lại tab;
+      // chỉ poll dự phòng mỗi 6s nếu Socket tạm mất kết nối (giảm re-render thừa giúp App mượt 60-120fps)
       syncActiveSessionFromServer(socket);
+      socket.on('connect', () => {
+        syncActiveSessionFromServer(socket);
+      });
+      const handleVisibilitySync = () => {
+        if (document.visibilityState === 'visible') {
+          syncActiveSessionFromServer(socket);
+        }
+      };
+      document.addEventListener('visibilitychange', handleVisibilitySync);
       pollTimer = setInterval(() => {
-        syncActiveSessionFromServer(null);
-      }, 2500);
+        if (!socket.connected) {
+          syncActiveSessionFromServer(null);
+        }
+      }, 6000);
 
       socket.on('session-created', (payload) => {
         if (payload?.sessionId) {
@@ -444,6 +466,7 @@ export default function App() {
 
       return () => {
         if (pollTimer) clearInterval(pollTimer);
+        document.removeEventListener('visibilitychange', handleVisibilitySync);
         window.removeEventListener('uth-student-checked-in', handleStudentCheckedIn);
         socket.disconnect();
       };
