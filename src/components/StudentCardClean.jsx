@@ -1,7 +1,7 @@
-// src/components/StudentCardClean.jsx - Thẻ Sinh Viên Số 2 Mặt Lật 3D (UI/UX Pro Max — Institutional Academic Clean)
+// src/components/StudentCardClean.jsx - Thẻ Sinh Viên Số 2 Mặt Lật 3D Phong Cách Fresh Blue iOS
 import React, { useState } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
-import { ShieldCheck, KeyRound, CheckCircle2, Copy, RotateCw } from 'lucide-react';
+import { ShieldCheck, KeyRound, CheckCircle2, Copy, QrCode, Camera, RotateCw } from 'lucide-react';
 
 export default function StudentCardClean({
   student = {
@@ -42,7 +42,7 @@ export default function StudentCardClean({
 
   const shortAddress = rawAddress
     ? rawAddress.length > 14
-      ? `${rawAddress.slice(0, 6)}...${rawAddress.slice(-4)}`
+      ? `${rawAddress.slice(0, 6)}…${rawAddress.slice(-4)}`
       : rawAddress
     : '';
 
@@ -61,38 +61,32 @@ export default function StudentCardClean({
   const isActive = student.status === 'ACTIVE' || !student.status;
 
   return (
-    <div className="w-full mx-auto transition-colors duration-200 stagger-1 card-3d-scene select-none">
+    <div className="w-full mx-auto stagger-1 card-3d-scene select-none">
       <div
         onClick={() => setIsFlipped((prev) => !prev)}
         className={`card-3d-inner cursor-pointer ${isFlipped ? 'is-flipped' : ''}`}
       >
-        {/* ==================== MẶT TRƯỚC: TỐI GIẢN, SẠCH ĐẸP, ĐỘ TƯƠNG PHẢN CAO ==================== */}
+        {/* ==================== MẶT TRƯỚC: THẺ HERO XANH HIỆN ĐẠI, THOÁNG SẠCH ==================== */}
         <div
-          className="card-3d-face relative rounded-[24px] border border-slate-200/90 bg-white text-[#0F172A] shadow-[0_12px_32px_-12px_rgba(15,23,42,0.10)] overflow-hidden"
-          style={{ contain: 'layout paint' }}
+          className="card-3d-face relative rounded-[26px] text-white overflow-hidden p-4.5"
+          style={{
+            contain: 'layout paint',
+            background:
+              'linear-gradient(135deg, var(--student-primary-light, #3B82F6) 0%, var(--student-primary, #2563EB) 100%)',
+            boxShadow: '0 18px 34px -12px rgba(37, 99, 235, 0.42)'
+          }}
         >
-          {/* Dải đầu thẻ Navy học thuật đồng bộ — không ảnh nền, không chi tiết thừa */}
-          <div className="bg-[var(--student-primary,#1E3A5F)] px-5 py-3.5 text-white flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-[12.5px] font-bold tracking-tight text-white m-0 truncate">
-                ĐH Giao thông Vận tải TP.HCM
-              </p>
-              <p className="text-[11px] font-medium text-slate-200/90 m-0 mt-0.5 truncate">
-                Thẻ sinh viên số • W3C DID
-              </p>
-            </div>
+          {/* Ánh sáng mềm tinh tế ở góc trên phải */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 -right-10 w-36 h-36 rounded-full bg-white/15 blur-xl"
+          />
 
-            <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 border border-emerald-400/35 text-emerald-100 flex items-center gap-1.5 flex-shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" />
-              {isActive ? 'Hợp lệ' : student.status}
-            </span>
-          </div>
-
-          {/* Thân thẻ trắng thoáng */}
-          <div className="p-5 space-y-4">
-            <div className="flex gap-4 items-center">
+          {/* Hàng trên: Ảnh đại diện + Họ tên & MSSV + Nút tròn mở QR */}
+          <div className="relative z-10 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3.5 min-w-0">
               <div
-                className="relative flex-shrink-0 text-center"
+                className="relative flex-shrink-0"
                 onClick={(e) => e.stopPropagation()}
               >
                 <img
@@ -101,15 +95,17 @@ export default function StudentCardClean({
                     'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
                   }
                   alt={student.name}
-                  className="w-[76px] h-[92px] rounded-2xl object-cover border border-slate-200 shadow-xs block bg-slate-100"
+                  className="w-[54px] h-[54px] rounded-full object-cover ring-2 ring-white/50 shadow-sm block bg-white/20"
                 />
                 {onAvatarChange && (
                   <>
                     <label
                       htmlFor="student-card-avatar-upload"
-                      className="block text-[11px] font-semibold text-[#1E3A5F] mt-1.5 cursor-pointer hover:underline"
+                      title="Đổi ảnh đại diện"
+                      aria-label="Đổi ảnh đại diện"
+                      className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-white text-[var(--student-primary,#2563EB)] shadow-sm flex items-center justify-center cursor-pointer"
                     >
-                      Đổi ảnh
+                      <Camera size={12} />
                     </label>
                     <input
                       id="student-card-avatar-upload"
@@ -122,131 +118,121 @@ export default function StudentCardClean({
                 )}
               </div>
 
-              <div className="min-w-0 flex-1 space-y-1.5">
-                <h3 className="text-[18px] font-bold truncate text-[#0F172A] m-0 tracking-tight leading-snug">
+              <div className="min-w-0">
+                <p className="text-[16px] font-bold text-white m-0 truncate tracking-tight leading-snug">
                   {student.name}
-                </h3>
-                <p className="text-[13px] font-mono font-bold text-[var(--student-primary,#1E3A5F)] m-0 tabular-nums">
-                  MSSV: {student.studentId}
                 </p>
-                <div className="pt-1 space-y-1 text-[12.5px]">
-                  <p className="truncate m-0 text-[#475569]">
-                    Ngành: <b className="text-[#0F172A] font-semibold">{student.major}</b>
-                  </p>
-                  <p className="truncate m-0 text-[#475569]">
-                    Khoa:{' '}
-                    <b className="text-[#0F172A] font-semibold">
-                      {student.faculty || 'Công nghệ Thông tin'}
-                    </b>
-                  </p>
-                </div>
+                <p className="text-[12px] text-white/85 m-0 mt-0.5 truncate font-medium">
+                  MSSV {student.studentId} • {student.major}
+                </p>
               </div>
             </div>
 
-            {/* Footer sạch, dễ đọc */}
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 text-slate-500 hover:text-[#1E3A5F] transition-colors bg-transparent border-none p-0 cursor-pointer font-mono"
-              >
-                <span>{shortAddress}</span>
-                <span className="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200/80 text-[11px] font-sans font-semibold text-[#1E3A5F]">
-                  {copied ? 'Đã chép' : 'Chép'}
-                </span>
-              </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsFlipped(true);
+              }}
+              aria-label="Lật mặt sau xem mã QR thẻ sinh viên"
+              title="Xem mã QR mặt sau"
+              className="btn-press w-10 h-10 rounded-full bg-white text-[var(--student-primary,#2563EB)] border-none shadow-sm flex items-center justify-center cursor-pointer shrink-0"
+            >
+              <QrCode size={18} />
+            </button>
+          </div>
 
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-[#1E3A5F] text-[11px] font-semibold">
-                <RotateCw size={11} />
-                <span>Lật mặt sau</span>
-              </span>
-            </div>
+          {/* Thanh thông tin kính mờ bên dưới (đúng phong cách thanh Fri, 3 Oct • 10:30 AM • Confirmed) */}
+          <div className="relative z-10 mt-4 rounded-2xl bg-white/16 backdrop-blur-xs px-3.5 py-2.5 flex items-center justify-between gap-2 text-[11.5px] font-medium text-white">
+            <span className="truncate">
+              {student.faculty || 'Công nghệ Thông tin'}
+            </span>
+            <span className="text-white/50">•</span>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="bg-transparent border-none text-white/95 hover:text-white p-0 cursor-pointer font-mono text-[11px] shrink-0"
+            >
+              {copied ? 'Đã chép ví' : shortAddress}
+            </button>
+            <span className="text-white/50">•</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-white shrink-0">
+              <CheckCircle2 size={13} className="text-emerald-200" />
+              <span>{isActive ? 'Hợp lệ' : student.status}</span>
+            </span>
           </div>
         </div>
 
-        {/* ==================== MẶT SAU: QR ĐỊNH DANH & THÔNG SỐ MẬT MÃ ==================== */}
+        {/* ==================== MẶT SAU: QR CỔNG TRƯỜNG & THÔNG SỐ DID ==================== */}
         <div
-          className="card-3d-back rounded-[24px] border border-slate-200/90 bg-[#F8FAFC] text-[#0F172A] shadow-[0_12px_32px_-12px_rgba(15,23,42,0.10)] overflow-hidden flex flex-col justify-between"
+          className="card-3d-back rounded-[26px] border border-slate-100 bg-white text-[#0F172A] shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)] overflow-hidden p-4 flex flex-col justify-between gap-3"
           style={{ contain: 'layout paint' }}
         >
-          {/* Header mặt sau đồng bộ Navy học thuật */}
-          <div className="bg-[var(--student-primary,#1E3A5F)] px-5 py-3 text-white flex items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <ShieldCheck size={16} className="text-emerald-300 flex-shrink-0" />
+              <div className="w-8 h-8 rounded-full bg-blue-50 text-[var(--student-primary,#2563EB)] flex items-center justify-center shrink-0">
+                <ShieldCheck size={16} />
+              </div>
               <div className="min-w-0">
-                <p className="text-[12px] font-bold tracking-tight text-white m-0 truncate">
-                  Chứng thực định danh số
+                <p className="text-[13px] font-bold text-[#0F172A] m-0 truncate">
+                  Mã QR Thẻ Sinh Viên
                 </p>
-                <p className="text-[10.5px] font-mono text-slate-200/85 m-0 truncate">
+                <p className="text-[10.5px] font-mono text-slate-400 m-0 truncate">
                   did:web:uth.edu.vn
                 </p>
               </div>
             </div>
 
-            <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-semibold bg-emerald-500/20 border border-emerald-400/35 text-emerald-100 flex-shrink-0">
-              VERIFIED
-            </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsFlipped(false);
+              }}
+              className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10.5px] font-semibold border-none cursor-pointer inline-flex items-center gap-1 shrink-0"
+            >
+              <RotateCw size={11} />
+              <span>Mặt trước</span>
+            </button>
           </div>
 
-          <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
-            <div className="flex items-center gap-3.5">
-              <div className="flex flex-col items-center flex-shrink-0">
-                <div className="p-2 rounded-2xl bg-white shadow-2xs border border-slate-200">
-                  <QRCodeCanvas
-                    value={vcQrPayload}
-                    size={92}
-                    level="M"
-                    bgColor="#FFFFFF"
-                    fgColor="#1E3A5F"
-                  />
-                </div>
-                <span className="text-[10.5px] font-semibold text-[#1E3A5F] mt-1">
-                  QR cổng trường
-                </span>
-              </div>
-
-              <div className="min-w-0 flex-1 space-y-2">
-                <div className="p-2.5 rounded-xl bg-white border border-slate-200/80 space-y-1">
-                  <div className="flex items-center justify-between gap-1 text-[11px]">
-                    <span className="text-[#475569] inline-flex items-center gap-1 font-medium">
-                      <KeyRound size={11} className="text-[#1E3A5F]" />
-                      <span>PubKey</span>
-                    </span>
-                    <span className="text-[10.5px] font-semibold text-[#0D9488] inline-flex items-center gap-0.5">
-                      <CheckCircle2 size={10} /> On-Chain
-                    </span>
-                  </div>
-                  <p className="font-mono text-[11px] text-[#0F172A] font-semibold truncate m-0">
-                    {pubKeyFingerprint}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 text-[11px]">
-                  <div className="p-2 rounded-xl bg-white border border-slate-200/80">
-                    <span className="text-slate-500 block text-[10px]">Thuật toán</span>
-                    <strong className="text-[#0F172A] font-mono">secp256k1</strong>
-                  </div>
-                  <div className="p-2 rounded-xl bg-white border border-slate-200/80">
-                    <span className="text-slate-500 block text-[10px]">Bảo vệ khóa</span>
-                    <strong className="text-[#1E3A5F] font-mono">FIDO2</strong>
-                  </div>
-                </div>
-              </div>
+          <div className="flex items-center gap-3.5">
+            <div className="p-2 rounded-2xl bg-[#F7F9FC] border border-slate-100 shrink-0">
+              <QRCodeCanvas
+                value={vcQrPayload}
+                size={84}
+                level="M"
+                bgColor="#F7F9FC"
+                fgColor="#0F172A"
+              />
             </div>
 
-            <div className="pt-2.5 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
-              <span className="text-[#475569] font-mono truncate">
-                Hạn: <strong className="text-[#0F172A]">{student.validUntil || '2027'}</strong>
-              </span>
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="p-2 rounded-xl bg-[#F7F9FC] space-y-0.5">
+                <div className="flex items-center justify-between text-[10px] text-slate-500">
+                  <span className="inline-flex items-center gap-1">
+                    <KeyRound size={10} /> PubKey
+                  </span>
+                  <span className="text-emerald-600 font-semibold">Đã xác thực</span>
+                </div>
+                <p className="font-mono text-[10.5px] text-[#0F172A] font-semibold truncate m-0">
+                  {pubKeyFingerprint}
+                </p>
+              </div>
 
-              <button
-                type="button"
-                onClick={handleCopyDidUri}
-                className="px-3 py-1.5 rounded-lg bg-[var(--student-primary,#1E3A5F)] hover:bg-[var(--student-primary-hover,#162C4A)] text-white text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer border-none flex-shrink-0 transition-colors"
-              >
-                <Copy size={11} />
-                <span>{copiedDidUri ? 'Đã chép' : 'Chép DID'}</span>
-              </button>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] text-slate-500">
+                  Hạn: <strong className="text-[#0F172A]">{student.validUntil || '2027'}</strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopyDidUri}
+                  className="px-3 py-1 rounded-full bg-[var(--student-primary,#2563EB)] text-white text-[10.5px] font-semibold flex items-center gap-1 cursor-pointer border-none"
+                >
+                  <Copy size={10} />
+                  <span>{copiedDidUri ? 'Đã chép' : 'Chép DID'}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -50,16 +50,17 @@
   --shadow-card: 0 8px 26px rgba(0, 10, 24, 0.55);
 }
 
-/* Light Mode chuẩn Design System (#F4F7FA / #FFFFFF / #0F172A / #2563EB / #10B981 / #F59E0B) */
+/* Light Mode chuẩn Fresh Clean iOS (#F7F9FC / #FFFFFF / #0F172A / #2563EB / #10B981 / #F59E0B) */
 html:not(.dark),
 [data-theme="light"] {
-  --student-primary: #1E3A5F;
-  --student-primary-hover: #162C4A;
+  --student-primary: #2563EB;
+  --student-primary-light: #3B82F6;
+  --student-primary-hover: #1D4ED8;
   --student-primary-soft: #EFF6FF;
-  --student-primary-border: #BFDBFE;
-  --student-accent: #0D9488;
-  --student-surface: #F4F7FA;
-  --student-backdrop-start: #EEF3F8;
+  --student-primary-border: #DBEAFE;
+  --student-accent: #10B981;
+  --student-surface: #F7F9FC;
+  --student-backdrop-start: #EEF4FF;
   --student-backdrop-end: #F8FAFC;
 
   --bg-page: var(--student-surface);

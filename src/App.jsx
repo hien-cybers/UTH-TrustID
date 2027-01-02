@@ -802,63 +802,61 @@ export default function App() {
       {/* Giao diện chính của ứng dụng Sinh viên (Holder Node) */}
       <BrowserRouter>
       {/* Khung Smartphone 430px Cố Định Chính Giữa + Tự Động Tụt Dưới Tai Thỏ / Dynamic Island (--sat) */}
-      <div className="mobile-viewport mobile-app-root bg-[#F4F7FA] text-[#0F172A]">
+      <div className="mobile-viewport mobile-app-root bg-[#F7F9FC] text-[#0F172A]">
         
-        {/* Top Header Chuẩn Light Mode Tinh Tế (UTH TrustID • Holder Node) */}
+        {/* Top Header Tối Giản Phong Cách iOS Hiện Đại (Không đường viền nặng) */}
         <header
-          className="border-b border-slate-200/90 transition-colors duration-200 bg-white/95 backdrop-blur-xs"
+          className="transition-colors duration-200"
           style={{
             flexShrink: 0,
             position: 'sticky',
             top: 0,
             zIndex: 50,
-            padding: '10px 14px',
-            width: '100%'
+            padding: '12px 16px 8px',
+            width: '100%',
+            backgroundColor: 'var(--student-surface, #F7F9FC)'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
             
-            {/* Logo Thương Hiệu Chính Thức UTH-TrustID */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: 0 }}>
+            {/* Avatar / Logo UTH + Lời chào gọn gàng */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
               <div
+                className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-white font-bold text-xs shadow-sm"
                 style={{
-                  background: '#F4F7FA',
-                  border: '1px solid #E2E8F0',
-                  padding: '3px 7px',
-                  borderRadius: '8px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0
+                  background:
+                    'linear-gradient(135deg, var(--student-primary-light, #3B82F6) 0%, var(--student-primary, #2563EB) 100%)'
                 }}
               >
-                <img
-                  src="/uth-logo.png"
-                  alt="UTH"
-                  style={{ height: '16px', width: 'auto', display: 'block', objectFit: 'contain' }}
-                />
+                {(() => {
+                  const prof = getActiveStudentProfile();
+                  const parts = String(prof.fullName || 'SV').trim().split(/\s+/);
+                  return parts.length >= 2
+                    ? `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+                    : String(prof.fullName || 'SV').slice(0, 2).toUpperCase();
+                })()}
               </div>
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontWeight: 700, fontSize: '14px', letterSpacing: '-0.2px', whiteSpace: 'nowrap', color: 'var(--student-primary, #1E3A5F)' }}>
-                  Ví Định Danh
+                <div className="text-slate-500 text-[11px] font-medium truncate leading-tight">
+                  Xin chào, {getActiveStudentProfile().fullName}
                 </div>
-                <div className="text-slate-500" style={{ fontSize: '10.5px', fontWeight: 500, whiteSpace: 'nowrap' }}>
-                  Sinh viên UTH
+                <div className="font-bold text-[15.5px] tracking-tight text-[#0F172A] truncate leading-snug">
+                  Ví Sinh Viên UTH
                 </div>
               </div>
             </div>
 
-            {/* Đồng hồ thời gian thực + Tinh chỉnh màu + Khóa phiên */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+            {/* Cụm nút tròn trắng mềm (Tinh chỉnh màu + Khóa phiên) */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '7px', flexShrink: 0 }}>
               <LiveClock />
 
               <button
                 type="button"
                 onClick={() => setShowThemeTuner(true)}
-                title="Tinh chỉnh màu giao diện"
-                aria-label="Tinh chỉnh màu giao diện"
-                className="btn-press w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center cursor-pointer transition-colors"
-                style={{ color: 'var(--student-primary, #1E3A5F)' }}
+                title="Đổi màu giao diện"
+                aria-label="Đổi màu giao diện"
+                className="btn-press w-9 h-9 rounded-full bg-white hover:bg-slate-50 border border-slate-100 shadow-[0_4px_12px_rgba(15,23,42,0.06)] flex items-center justify-center cursor-pointer transition-colors"
+                style={{ color: 'var(--student-primary, #2563EB)' }}
               >
                 <Palette size={15} aria-hidden="true" />
               </button>
@@ -866,9 +864,9 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleLockSession}
-                title="Khóa phiên bảo mật ngay"
-                aria-label="Khóa phiên bảo mật"
-                className="btn-press w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[#0F172A] flex items-center justify-center cursor-pointer transition-colors"
+                title="Khóa ứng dụng"
+                aria-label="Khóa ứng dụng"
+                className="btn-press w-9 h-9 rounded-full bg-white hover:bg-slate-50 border border-slate-100 shadow-[0_4px_12px_rgba(15,23,42,0.06)] text-slate-700 flex items-center justify-center cursor-pointer transition-colors"
               >
                 <Lock size={14} aria-hidden="true" />
               </button>

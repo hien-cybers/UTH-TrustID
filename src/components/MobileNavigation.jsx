@@ -1,7 +1,7 @@
-// src/components/MobileNavigation.jsx - Thanh Điều Hướng Đáy Kiểu iOS 18 + Nút Quét QR Nổi Ở Giữa
+// src/components/MobileNavigation.jsx - Thanh Điều Hướng Đáy Kiểu iOS Hiện Đại + Nút Quét QR Nổi Ở Giữa
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Wallet, ClipboardCheck, QrCode, Search, LayoutGrid } from 'lucide-react';
+import { Home, CalendarCheck2, QrCode, Search, LayoutGrid } from 'lucide-react';
 import { SlidingIndicator } from './AnimatePrimitives';
 
 export default function MobileNavigation({ activeCourseSession = null, spotCheckState = null }) {
@@ -15,15 +15,15 @@ export default function MobileNavigation({ activeCourseSession = null, spotCheck
   const leftTabs = [
     {
       to: '/student',
-      label: 'Ví DID',
+      label: 'Trang chủ',
       isActive: pathname === '/' || pathname === '/student' || pathname === '/wallet',
-      icon: Wallet
+      icon: Home
     },
     {
       to: '/history',
       label: 'Chuyên cần',
       isActive: pathname === '/history',
-      icon: ClipboardCheck
+      icon: CalendarCheck2
     }
   ];
 
@@ -36,7 +36,7 @@ export default function MobileNavigation({ activeCourseSession = null, spotCheck
     },
     {
       to: '/services?tab=services',
-      label: 'Dịch vụ',
+      label: 'Tiện ích',
       isActive: (pathname === '/services' || pathname === '/portal') && serviceTab !== 'lookup',
       icon: LayoutGrid
     }
@@ -48,26 +48,25 @@ export default function MobileNavigation({ activeCourseSession = null, spotCheck
       <NavLink
         key={tab.to}
         to={tab.to}
-        className={`relative flex-1 h-[50px] rounded-[16px] flex flex-col items-center justify-center gap-1 no-underline transition-colors ${
+        className={`relative flex-1 h-[48px] rounded-full flex flex-col items-center justify-center gap-0.5 no-underline transition-colors ${
           tab.isActive
-            ? 'text-[var(--student-primary,#1E3A5F)] font-bold'
-            : 'text-slate-500 hover:text-[#0F172A] font-medium'
+            ? 'text-white font-semibold'
+            : 'text-slate-400 hover:text-slate-700 font-medium'
         }`}
       >
         {tab.isActive && (
           <SlidingIndicator
             layoutId="student-bottom-nav-pill"
-            className="absolute inset-0 rounded-[16px] bg-[var(--student-primary-soft,#EFF6FF)] border border-[var(--student-primary-border,#BFDBFE)] shadow-[0_2px_8px_rgba(15,23,42,0.06)]"
+            className="absolute inset-0 rounded-full bg-[var(--student-primary,#2563EB)] shadow-[0_6px_16px_-4px_rgba(37,99,235,0.45)]"
           />
         )}
         <span className="relative z-10 inline-flex items-center justify-center">
           <Icon
             size={18}
             strokeWidth={tab.isActive ? 2.3 : 2}
-            className={tab.isActive ? 'text-[var(--student-primary,#1E3A5F)]' : ''}
           />
         </span>
-        <span className="relative z-10 text-[10.5px] leading-none whitespace-nowrap">
+        <span className="relative z-10 text-[10px] leading-none whitespace-nowrap">
           {tab.label}
         </span>
       </NavLink>
@@ -89,7 +88,7 @@ export default function MobileNavigation({ activeCourseSession = null, spotCheck
           width: calc(100% - 20px);
           max-width: 406px;
           height: 64px;
-          padding: 6px 8px;
+          padding: 7px 8px;
           z-index: 100;
           box-sizing: border-box;
         }
@@ -108,7 +107,7 @@ export default function MobileNavigation({ activeCourseSession = null, spotCheck
 
       <nav
         aria-label="Điều hướng Ví Sinh viên"
-        className="student-pill-dock rounded-[24px] bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.16)] flex items-center justify-between gap-1 overflow-visible"
+        className="student-pill-dock rounded-full bg-white/96 backdrop-blur-md border border-slate-100 shadow-[0_14px_36px_-8px_rgba(15,23,42,0.14)] flex items-center justify-between gap-1 overflow-visible"
       >
         {/* 2 Tab bên trái */}
         <div className="flex items-center flex-1 gap-1">
@@ -116,19 +115,19 @@ export default function MobileNavigation({ activeCourseSession = null, spotCheck
         </div>
 
         {/* Nút Quét QR Nổi Ở Giữa (Floating Center FAB) */}
-        <div className="relative flex flex-col items-center justify-center px-1.5 shrink-0">
+        <div className="relative flex flex-col items-center justify-center px-1 shrink-0">
           <NavLink
             to="/scan"
             aria-label="Quét mã QR điểm danh"
             title="Quét mã QR điểm danh"
-            className="btn-press relative -mt-7 w-[58px] h-[58px] rounded-full text-white flex items-center justify-center no-underline ring-4 ring-white shadow-[0_12px_26px_-6px_rgba(15,23,42,0.38)] transition-transform hover:scale-[1.04] active:scale-95"
+            className="btn-press relative -mt-7 w-[56px] h-[56px] rounded-full text-white flex items-center justify-center no-underline ring-4 ring-white shadow-[0_12px_26px_-6px_rgba(37,99,235,0.52)] transition-transform hover:scale-[1.04] active:scale-95"
             style={{
-              backgroundColor: isSpotCheckUrgent
-                ? '#F59E0B'
-                : 'var(--student-primary, #1E3A5F)'
+              background: isSpotCheckUrgent
+                ? 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)'
+                : 'linear-gradient(135deg, var(--student-primary-light, #3B82F6) 0%, var(--student-primary, #2563EB) 100%)'
             }}
           >
-            <QrCode size={26} strokeWidth={2.2} />
+            <QrCode size={25} strokeWidth={2.2} />
             {(isSessionLive || isSpotCheckUrgent) && (
               <span
                 className={`absolute top-0.5 right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white ${
@@ -140,10 +139,10 @@ export default function MobileNavigation({ activeCourseSession = null, spotCheck
             )}
           </NavLink>
           <span
-            className={`text-[10px] font-bold leading-none mt-1 whitespace-nowrap ${
+            className={`text-[9.5px] font-bold leading-none mt-1 whitespace-nowrap ${
               isScanActive
-                ? 'text-[var(--student-primary,#1E3A5F)]'
-                : 'text-slate-600'
+                ? 'text-[var(--student-primary,#2563EB)]'
+                : 'text-slate-500'
             }`}
           >
             Quét QR
